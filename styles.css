@@ -1,5 +1,6 @@
-/* woodenTAMPER — English bar menu
-   Dark espresso + warm gold. Mobile first, 390px and up. */
+/* woodenTAMPER — bar menu
+   Dark espresso + warm gold. Mobile first, 390px and up.
+   Eight languages, pick tabs. */
 
 @font-face {
   font-family: "Cormorant";
@@ -26,7 +27,8 @@
   --head: 0px;
   --serif: "Cormorant", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-          "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+          "Apple SD Gothic Neo", "Malgun Gothic", "Hiragino Sans", "Yu Gothic", "Noto Sans JP",
+          "PingFang TC", "PingFang SC", "Microsoft JhengHei", "Microsoft YaHei", sans-serif;
   color-scheme: dark;
 }
 
@@ -113,29 +115,82 @@ button { font: inherit; color: inherit; }
   text-overflow: ellipsis;
 }
 
-.lang {
-  flex: 0 0 auto;
-  display: flex;
-  gap: 2px;
-  padding: 2px;
+/* ---------------------------------------------- language picker (8 langs) */
+.langpick { position: relative; flex: 0 0 auto; }
+
+.langbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 11px 0 10px;
   border: 1px solid var(--line-2);
   border-radius: 999px;
-}
-.lang-btn {
-  border: 0;
   background: transparent;
   color: var(--fg-2);
   font-family: var(--sans);
   font-size: 12.5px;
   line-height: 1;
-  padding: 7px 9px;
-  min-height: 30px;
-  border-radius: 999px;
   cursor: pointer;
-  transition: background .16s, color .16s;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .16s, border-color .16s, color .16s;
 }
-.lang-btn[aria-pressed="true"] { background: var(--gold); color: #17130F; font-weight: 700; }
-html[data-theme="light"] .lang-btn[aria-pressed="true"] { color: #FFFDF8; }
+.langbtn:hover { background: var(--gold-soft); color: var(--fg); border-color: var(--gold); }
+.langbtn .globe { color: var(--gold); flex: 0 0 auto; }
+.langbtn .caret { color: var(--fg-3); flex: 0 0 auto; transition: transform .18s; }
+.langpick.open .langbtn { border-color: var(--gold); color: var(--fg); background: var(--gold-soft); }
+.langpick.open .langbtn .caret { transform: rotate(180deg); }
+#langbtn-label {
+  max-width: 5.4em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.langmenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  width: 208px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: var(--bg-2);
+  box-shadow: var(--shadow);
+  animation: pop .14s ease;
+}
+.langmenu[hidden] { display: none; }
+@keyframes pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+.langopt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--fg-2);
+  font-family: var(--sans);
+  font-size: 14.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.langopt:hover, .langopt:focus-visible { background: var(--gold-soft); color: var(--fg); outline: none; }
+.langopt[aria-selected="true"] { background: var(--gold); color: #17130F; font-weight: 700; }
+html[data-theme="light"] .langopt[aria-selected="true"] { color: #FFFDF8; }
+.langopt[aria-selected="true"]:hover { background: var(--gold); color: #17130F; }
+.langopt-code {
+  font-size: 10.5px;
+  letter-spacing: .08em;
+  opacity: .7;
+  font-variant-numeric: tabular-nums;
+}
 
 .icon-btn {
   flex: 0 0 auto;
@@ -441,6 +496,39 @@ html[lang="ko"] .price { font-family: var(--sans); font-size: 16px; }
 html[lang="ko"] .price .cur { font-size: .78em; font-weight: 500; margin-left: 1px; margin-right: 0; }
 html[lang="ko"] .desc { font-size: 14px; line-height: 1.65; }
 
+/* Japanese, Chinese and Mongolian have no serif face in this bundle — headings go sans */
+html[lang="ja"] .name, html[lang="zh-CN"] .name, html[lang="zh-TW"] .name, html[lang="mn"] .name {
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+html[lang="ja"] .blurb, html[lang="zh-CN"] .blurb, html[lang="zh-TW"] .blurb, html[lang="mn"] .blurb,
+html[lang="ja"] .loading, html[lang="zh-CN"] .loading, html[lang="zh-TW"] .loading, html[lang="mn"] .loading {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+html[lang="ja"] .sec-head h2, html[lang="zh-CN"] .sec-head h2, html[lang="zh-TW"] .sec-head h2, html[lang="mn"] .sec-head h2,
+html[lang="ja"] .group-head, html[lang="zh-CN"] .group-head, html[lang="zh-TW"] .group-head, html[lang="mn"] .group-head,
+html[lang="ja"] .info-card h3, html[lang="zh-CN"] .info-card h3, html[lang="zh-TW"] .info-card h3, html[lang="mn"] .info-card h3,
+html[lang="ja"] .sec-head-sm, html[lang="zh-CN"] .sec-head-sm, html[lang="zh-TW"] .sec-head-sm, html[lang="mn"] .sec-head-sm,
+html[lang="ja"] .pick-title, html[lang="zh-CN"] .pick-title, html[lang="zh-TW"] .pick-title, html[lang="mn"] .pick-title,
+html[lang="ja"] .foot-mark, html[lang="zh-CN"] .foot-mark, html[lang="zh-TW"] .foot-mark, html[lang="mn"] .foot-mark,
+html[lang="ja"] .step-body h4, html[lang="zh-CN"] .step-body h4, html[lang="zh-TW"] .step-body h4, html[lang="mn"] .step-body h4 {
+  font-family: var(--sans);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+html[lang="ja"] .sec-head h2, html[lang="zh-CN"] .sec-head h2, html[lang="zh-TW"] .sec-head h2, html[lang="mn"] .sec-head h2 { font-size: 22px; line-height: 1.35; }
+html[lang="ja"] .price, html[lang="zh-CN"] .price, html[lang="zh-TW"] .price, html[lang="mn"] .price { font-family: var(--sans); font-size: 16px; }
+html[lang="ja"] .price .cur, html[lang="zh-CN"] .price .cur, html[lang="zh-TW"] .price .cur, html[lang="mn"] .price .cur { font-size: .8em; }
+/* German and Spanish names run long — let them wrap without a ragged price line */
+html[lang="de"] .name, html[lang="es"] .name { font-size: 17.5px; line-height: 1.32; hyphens: auto; }
+
 .name .kr {
   font-family: var(--sans);
   font-size: 12.5px;
@@ -589,6 +677,161 @@ html[data-theme="light"] .chip.sig { color: #FFFDF8; }
 html[data-theme="light"] .rank { color: #FFFDF8; }
 .trophy { font-size: 13px; color: var(--gold); }
 
+/* --------------------------------------------------------------- guide */
+.guide-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 14px 16px 4px;
+}
+.guide-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 54px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 13px;
+  background: var(--card);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .16s, border-color .16s, transform .12s;
+}
+.guide-link:hover { border-color: var(--gold); background: var(--card-2); }
+.guide-link:active { transform: scale(.98); }
+.guide-emoji { font-size: 19px; line-height: 1; flex: 0 0 auto; }
+.guide-label { min-width: 0; }
+html[lang="ja"] .guide-label, html[lang="zh-CN"] .guide-label, html[lang="zh-TW"] .guide-label,
+html[lang="mn"] .guide-label { font-weight: 600; }
+
+/* --------------------------------------------------------------- picks */
+.pick { padding-bottom: 10px; }
+
+.pick-head { padding: 20px 16px 0; }
+.pick-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 1.15;
+  letter-spacing: .01em;
+  color: var(--fg);
+}
+.pick-title::after { display: none; }
+.pick-emoji { font-size: 21px; line-height: 1; }
+.pick-sub { margin: 10px 0 0; font-size: 14px; line-height: 1.55; color: var(--fg-2); }
+
+.pick-tools { padding: 4px 16px 0; }
+.pick-q { margin-top: 18px; }
+.pick-qlabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 9px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+html[lang="ja"] .pick-qlabel, html[lang="zh-CN"] .pick-qlabel, html[lang="zh-TW"] .pick-qlabel,
+html[lang="mn"] .pick-qlabel, html[lang="ko"] .pick-qlabel { text-transform: none; letter-spacing: .01em; font-size: 12.5px; }
+.pick-qn {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.pick-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.pchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 42px;
+  padding: 9px 13px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg-2);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .16s, color .16s, border-color .16s, transform .12s;
+}
+.pchip:hover { color: var(--fg); border-color: var(--gold); }
+.pchip:active { transform: scale(.97); }
+.pchip-emoji { font-size: 14px; line-height: 1; }
+.pchip[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #17130F;
+  font-weight: 600;
+}
+html[data-theme="light"] .pchip[aria-pressed="true"] { color: #FFFDF8; }
+
+.pick-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin-top: 18px;
+  padding: 9px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-family: var(--sans);
+  font-size: 13px;
+  cursor: pointer;
+}
+.pick-reset:hover { border-color: var(--gold); }
+.pick-reset[hidden] { display: none; }
+
+.pick-out { padding-top: 4px; }
+.pick-hint {
+  margin: 20px 16px 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--fg-3);
+}
+.pick-count {
+  padding: 22px 16px 10px;
+  margin: 0;
+  font-size: 12.5px;
+  letter-spacing: .04em;
+  color: var(--gold);
+  border-top: 1px solid var(--line);
+}
+.pick-items { border-top: 0; }
+.pick-why {
+  margin: 9px 0 0;
+  font-size: 12.8px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: .01em;
+  color: var(--gold-2);
+}
+html[lang="ja"] .pick-why, html[lang="zh-CN"] .pick-why, html[lang="zh-TW"] .pick-why,
+html[lang="mn"] .pick-why { font-weight: 600; letter-spacing: 0; }
+
 /* --------------------------------------------------------------- info */
 .info { padding: 8px 16px 0; }
 .info-inline { padding: 18px 16px 6px; }
@@ -656,6 +899,33 @@ html[data-theme="light"] .rank { color: #FFFDF8; }
 .foot-note { margin-top: 14px; font-size: 11px; color: var(--fg-3); opacity: .85; }
 .dot { color: var(--gold); margin: 0 3px; }
 
+/* ---------------------------------------------------------- PDF menu link */
+.foot-pdf { margin-top: 16px; }
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold-2);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .16s, color .16s, border-color .16s;
+}
+.pdf-btn:hover { background: var(--gold); color: #17130F; text-decoration: none; }
+html[data-theme="light"] .pdf-btn:hover { color: #FFFDF8; }
+.pdf-strip { padding: 16px 16px 2px; }
+.pdf-strip .pdf-btn { display: flex; width: 100%; }
+.pdf-ico { font-size: 15px; line-height: 1; }
+
 /* ------------------------------------------------------------- lightbox */
 .lightbox {
   position: fixed;
@@ -700,11 +970,27 @@ html[data-theme="light"] .rank { color: #FFFDF8; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
 /* ------------------------------------------------------------- desktop */
+/* very small phones: the brand needs the room more than the globe icon does */
+@media (max-width: 380px) {
+  .top-bar { padding: 10px 12px 6px; gap: 6px; }
+  .langbtn { height: 36px; padding: 0 10px 0 9px; gap: 5px; font-size: 12px; }
+  .langbtn .globe { display: none; }
+  #langbtn-label { max-width: 4.6em; }
+  .icon-btn { width: 38px; height: 38px; }
+  .mark { font-size: 16px; }
+  .sub { font-size: 9.5px; letter-spacing: .12em; }
+  .search { margin: 6px 12px 10px; }
+  .pdf-strip, .guide-links { padding-left: 12px; padding-right: 12px; }
+}
+
 @media (min-width: 640px) {
   .top-bar, .search, .sec-head, .results-head, .info { padding-left: 24px; padding-right: 24px; }
   .item { padding-left: 24px; padding-right: 24px; }
   .grp-head { padding-left: 24px; padding-right: 24px; }
   .group-head { padding-left: 24px; padding-right: 24px; }
+  .pick-head, .pick-tools, .pick-count, .pick-hint { padding-left: 24px; padding-right: 24px; }
+  .pdf-strip { padding-left: 24px; padding-right: 24px; }
+  .guide-links { padding-left: 24px; padding-right: 24px; grid-template-columns: repeat(4, 1fr); }
   .mark { font-size: 28px; }
   .sec-head h2 { font-size: 28px; }
   .name { font-size: 19px; }

@@ -1,5 +1,6 @@
 /* woodenTAMPER — bar menu
-   Renders data/menu.json · English / 한국어. No dependencies. */
+   Renders data/menu.json · 한국어 / English / Deutsch / 日本語 / 简体中文 / 繁體中文 / Монгол / Español.
+   Includes the 🍸 Cocktail Pick and 🥃 Whisky Pick tabs. No dependencies. */
 (() => {
   "use strict";
 
@@ -10,20 +11,40 @@
   const clearEl = $("#qclear");
   const themeBtn = $("#theme");
 
+  /* ------------------------------------------------------------- languages */
+  // order = the order shown in the picker
+  const LANGS = [
+    { id: "ko", native: "한국어", code: "KO" },
+    { id: "en", native: "English", code: "EN" },
+    { id: "de", native: "Deutsch", code: "DE" },
+    { id: "ja", native: "日本語", code: "JA" },
+    { id: "zh-CN", native: "简体中文", code: "简" },
+    { id: "zh-TW", native: "繁體中文", code: "繁" },
+    { id: "mn", native: "Монгол", code: "MN" },
+    { id: "ru", native: "Русский", code: "RU" },
+    { id: "es", native: "Español", code: "ES" },
+  ];
+  const LANG_IDS = LANGS.map((l) => l.id);
+  const PICK_TABS = new Set(["cocktail_pick", "whisky_pick"]);
+
   const state = {
-    tab: "all", q: "", data: null, lang: "en",
+    tab: "guide", q: "", data: null, lang: "en",
     itemsBySection: {}, itemsById: {}, sectionsById: {},
+    picks: { cocktail: {}, whisky: {} },
   };
 
   const SPIRIT_SECTIONS = new Set(["blended", "single_malt", "single_malt_other", "bourbon",
     "rye", "limited", "cognac", "rum", "tequila", "vodka", "traditional"]);
+  const COCKTAIL_PICK_SECTIONS = new Set(["signature", "long", "short", "highball", "mocktail"]);
+  const WHISKY_PICK_SECTIONS = new Set(["blended", "single_malt", "single_malt_other", "bourbon",
+    "rye", "limited", "tasting_set"]);
 
   /* ------------------------------------------------------------ helpers */
   const esc = (s) => String(s == null ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
-  const money = (n) => (isKo()
+  const money = (n) => (state.lang === "ko"
     ? Number(n).toLocaleString("en-US") + `<span class="cur">원</span>`
     : `<span class="cur">₩</span>` + Number(n).toLocaleString("en-US"));
 
@@ -34,14 +55,30 @@
     .replace(/[^\p{L}\p{N}%]+/gu, " ")
     .trim();
 
+  /* the localised block of any object — items, sections, info cards, best.
+     English lives in the base fields, so there is no `en` block. */
+  const blk = (o) => (o && state.lang !== "en" && o[state.lang]) ? o[state.lang] : null;
+
+  const uiTable = () => (state.data && state.data.ui) || {};
   const ui = (k) => {
-    const d = state.data && state.data.ui;
-    const table = (d && d[state.lang]) || (d && d.en) || {};
-    return table[k] != null ? table[k] : k;
+    const t = uiTable();
+    const cur = t[state.lang] || {};
+    const en = t.en || {};
+    return cur[k] != null ? cur[k] : (en[k] != null ? en[k] : k);
   };
 
-  const L = () => state.lang;
+  /* a string that exists in all eight languages: {en: "…", ko: "…", …} */
+  const t8 = (o) => {
+    if (!o) return "";
+    if (typeof o === "string") return o;
+    return o[state.lang] != null ? o[state.lang] : (o.en || "");
+  };
+
   const isKo = () => state.lang === "ko";
+  const abvNum = (it) => {
+    const m = String(it.abv == null ? "" : it.abv).match(/(\d+(?:\.\d+)?)/);
+    return m ? parseFloat(m[1]) : null;
+  };
 
   /* -------------------------------------------------------------- theme */
   function applyTheme(theme) {
@@ -66,48 +103,129 @@
   }
 
   /* ----------------------------------------------------------- language */
+  function detectLang() {
+    const tags = [];
+    if (navigator.languages && navigator.languages.length) tags.push(...navigator.languages);
+    if (navigator.language) tags.push(navigator.language);
+    for (const raw of tags) {
+      const t = String(raw).toLowerCase();
+      const base = t.split("-")[0];
+      if (base === "ko") return "ko";
+      if (base === "en") return "en";
+      if (base === "de") return "de";
+      if (base === "ja") return "ja";
+      if (base === "mn") return "mn";
+      if (base === "ru") return "ru";
+      if (base === "es") return "es";
+      if (base === "zh") {
+        if (/hant|tw|hk|mo/.test(t)) return "zh-TW";
+        return "zh-CN";
+      }
+    }
+    return "en";
+  }
+
+  function buildLangMenu() {
+    const menu = $("#langmenu");
+    menu.innerHTML = LANGS.map((l) => `
+      <button class="langopt" role="option" type="button" data-lang="${esc(l.id)}"
+              lang="${esc(l.id)}" aria-selected="false">
+        <span class="langopt-name">${esc(l.native)}</span>
+        <span class="langopt-code">${esc(l.code)}</span>
+      </button>`).join("");
+  }
+
+  function closeLangMenu(focusTrigger) {
+    const menu = $("#langmenu");
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    $("#langbtn").setAttribute("aria-expanded", "false");
+    $("#langpick").classList.remove("open");
+    if (focusTrigger) $("#langbtn").focus();
+  }
+
+  function openLangMenu() {
+    const menu = $("#langmenu");
+    menu.hidden = false;
+    $("#langbtn").setAttribute("aria-expanded", "true");
+    $("#langpick").classList.add("open");
+    const cur = menu.querySelector(`.langopt[data-lang="${state.lang}"]`);
+    if (cur) {
+      cur.scrollIntoView({ block: "nearest" });
+      cur.focus({ preventScroll: true });
+    }
+  }
+
   function initLang() {
     let saved = null;
     try { saved = localStorage.getItem("wdtp-lang"); } catch (e) { /* ignore */ }
-    if (saved === "ko" || saved === "en") state.lang = saved;
-    else if ((navigator.language || "").toLowerCase().startsWith("ko")) state.lang = "ko";
+    state.lang = LANG_IDS.includes(saved) ? saved : detectLang();
 
-    document.querySelectorAll(".lang-btn").forEach((b) => {
-      b.addEventListener("click", () => setLang(b.dataset.lang));
+    buildLangMenu();
+    const btn = $("#langbtn");
+    const menu = $("#langmenu");
+    btn.addEventListener("click", () => {
+      if (menu.hidden) openLangMenu(); else closeLangMenu(true);
+    });
+    menu.addEventListener("click", (e) => {
+      const b = e.target.closest(".langopt");
+      if (!b) return;
+      closeLangMenu(false);
+      setLang(b.dataset.lang);
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#langpick")) closeLangMenu(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (menu.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); closeLangMenu(true); return; }
+      const opts = [...menu.querySelectorAll(".langopt")];
+      const i = opts.indexOf(document.activeElement);
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const next = e.key === "ArrowDown" ? Math.min(opts.length - 1, i + 1) : Math.max(0, i - 1);
+        opts[next].focus();
+      }
     });
   }
 
   function setLang(lang) {
+    if (!LANG_IDS.includes(lang)) lang = "en";
     state.lang = lang;
-    const ko = lang === "ko";
     try { localStorage.setItem("wdtp-lang", lang); } catch (e) { /* ignore */ }
+    const L = LANGS.find((l) => l.id === lang);
     document.documentElement.lang = lang;
-    document.title = ko ? "woodenTAMPER — 바 메뉴" : "woodenTAMPER — Bar Menu";
-    document.querySelectorAll(".lang-btn").forEach((b) => {
-      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    document.title = ui("title");
+    const desc = $('meta[name="description"]');
+    if (desc && ui("metadesc") !== "metadesc") desc.setAttribute("content", ui("metadesc"));
+
+    $("#langbtn-label").textContent = L ? L.native : "English";
+    $("#langbtn").setAttribute("aria-label", ui("language"));
+    $("#langmenu").setAttribute("aria-label", ui("language"));
+    $("#langmenu").querySelectorAll(".langopt").forEach((b) => {
+      b.setAttribute("aria-selected", String(b.dataset.lang === lang));
     });
-    const langGroup = $(".lang");
-    if (langGroup) langGroup.setAttribute("aria-label", ko ? "언어" : "Language");
-    tabsEl.setAttribute("aria-label", ko ? "메뉴 분류" : "Menu sections");
+    tabsEl.setAttribute("aria-label", ui("menu_sections"));
     const lbClose = $("#lbclose");
-    if (lbClose) lbClose.setAttribute("aria-label", ko ? "사진 닫기" : "Close picture");
+    if (lbClose) lbClose.setAttribute("aria-label", ui("close_picture"));
     qEl.placeholder = ui("search");
     qEl.setAttribute("aria-label", ui("search"));
     clearEl.setAttribute("aria-label", ui("clear"));
     const loadingEl = $("#loading");
     if (loadingEl) loadingEl.textContent = ui("loading");
-    $("#brandsub").textContent = ko ? "BAR & Coffee · 메뉴" : "BAR & Coffee · Menu";
+    $("#brandsub").textContent = ui("brandsub");
+    const footPdf = $("#foot-pdf");
+    if (footPdf) footPdf.textContent = ui("pdf_menu");
     $("#foot-hours").textContent = ui("footer_hours");
     $("#foot-note").textContent = ui("footer_note");
     $("#foot-updated").textContent = ui("updated") + " " + (state.data ? state.data.meta.updated : "");
-    // the address reads Korean-first in Korean, English-first in English
     const addrEn = "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul";
     const addrKo = "서울특별시 강서구 강서로29길 11, 1층 101호";
-    $("#foot-addr").textContent = ko ? addrKo : addrEn;
-    $("#foot-addr2").textContent = ko ? addrEn : addrKo;
-    $("#foot-addr2").setAttribute("lang", ko ? "en" : "ko");
-    themeBtn.setAttribute("title", ko ? "라이트 / 다크" : "Light / dark");
-    if (state.data) { renderTabs(); render(); }
+    $("#foot-addr").textContent = isKo() ? addrKo : addrEn;
+    $("#foot-addr2").textContent = isKo() ? addrEn : addrKo;
+    $("#foot-addr2").setAttribute("lang", isKo() ? "en" : "ko");
+    themeBtn.setAttribute("title", ui("light_dark"));
+    if (state.data) { renderTabs(); render(); updateTabFade(); }
   }
 
   /* --------------------------------------------------------------- data */
@@ -117,15 +235,21 @@
     const data = await res.json();
 
     data.sections.forEach((s) => { state.sectionsById[s.id] = s; });
+    const langText = (o) => LANG_IDS.map((l) => {
+      const b = o[l];
+      if (!b) return "";
+      return [b.name, b.blurb, b.origin, b.note, b.grapes, b.group, b.group_meta,
+        (b.lines || []).join(" "), (b.pours || []).join(" ")].filter(Boolean).join(" ");
+    }).join(" ");
+
     data.items.forEach((it) => {
       it._search = norm([
         it.name, it.korean_name, it.description, it.note, it.blurb, it.origin,
         it.grapes, it.style, it.abv, it.price_label,
         (it.tags || []).join(" "),
-        it.ko ? it.ko.name + " " + (it.ko.lines || []).join(" ") : "",
+        langText(it),
         state.sectionsById[it.section] ? state.sectionsById[it.section].title : "",
-        state.sectionsById[it.section] && state.sectionsById[it.section].ko
-          ? state.sectionsById[it.section].ko.title : "",
+        state.sectionsById[it.section] ? langText(state.sectionsById[it.section]) : "",
       ].join(" "));
       state.itemsById[it.id] = it;
       (state.itemsBySection[it.section] = state.itemsBySection[it.section] || []).push(it);
@@ -142,12 +266,13 @@
 
   /* --------------------------------------------------------------- tabs */
   function tabLabel(t) {
+    if (t.labels) return t8(t.labels);
     return isKo() && t.label_ko ? t.label_ko : t.label;
   }
 
   function renderTabs() {
     tabsEl.innerHTML = state.data.tabs.map((t) => `
-      <button class="tab" role="tab" type="button" data-tab="${t.id}"
+      <button class="tab" role="tab" type="button" data-tab="${esc(t.id)}"
               aria-selected="${t.id === state.tab}">${esc(tabLabel(t))}</button>`).join("");
     // keep the active tab in view after a language switch
     revealActiveTab(false);
@@ -194,35 +319,68 @@
   }
 
   /* ------------------------------------------------------------- labels */
+  const STYLE_KEYS = {
+    "Blended whisky": "style_blended",
+    "Blended malt whisky": "style_blended_malt",
+    "Single malt whisky": "style_single_malt",
+    "Bourbon whisky": "style_bourbon",
+    "Rye whisky": "style_rye",
+    "Red wine": "style_red_wine",
+    "White wine": "style_white_wine",
+    "Stout": "style_stout",
+    "Lager": "style_lager",
+    "Cognac": "style_cognac",
+    "Dark rum": "style_dark_rum",
+    "White rum": "style_white_rum",
+    "Tequila": "style_tequila",
+    "Vodka": "style_vodka",
+    "Korean traditional spirit": "style_traditional",
+    "Craft gin": "style_gin",
+  };
+
+  const GLASS_KEYS = { Short: "glass_short", Long: "glass_long", Hot: "glass_hot" };
+
+  /* ABV badge: 2도 in Korean, ABV 2% everywhere else */
+  function abvLabel(raw) {
+    const s = String(raw == null ? "" : raw).trim();
+    if (!s) return "";
+    if (isKo()) {
+      const approx = /^[≈~∼]/.test(s);
+      const num = s.replace(/^[≈~∼]\s*/, "").replace(/%\s*$/, "").trim();
+      return (approx ? "약 " : "") + num + "도";
+    }
+    return "ABV " + s.replace(/^abv\s*/i, "");
+  }
+
   function glassLabel(g) {
-    return isKo() ? ({ Short: "숏", Long: "롱", Hot: "핫" }[g] || g) : g;
+    const k = GLASS_KEYS[g];
+    return k ? ui(k) : g;
   }
 
   function styleLabel(s) {
-    if (!isKo()) return s;
-    return {
-      "Blended whisky": "블렌디드 위스키", "Blended malt whisky": "블렌디드 몰트 위스키",
-      "Single malt whisky": "싱글몰트 위스키", "Bourbon whisky": "버번 위스키",
-      "Rye whisky": "라이 위스키", "Red wine": "레드 와인", "White wine": "화이트 와인",
-      "Stout": "흑맥주", "Lager": "라거", Cognac: "꼬냑", "Dark rum": "다크럼",
-      "White rum": "화이트럼", Tequila: "데킬라", Vodka: "보드카",
-      "Korean traditional spirit": "전통주", "Craft gin": "크래프트 진",
-    }[s] || s;
+    const k = STYLE_KEYS[s];
+    return k ? ui(k) : s;
   }
 
   function priceLabel(label) {
-    if (!label || !isKo()) return label;
+    if (!label) return label;
     let m;
-    if ((m = label.match(/^(\d+) ml can$/))) return m[1] + "ml 캔";
-    if ((m = label.match(/^can (\d+) ml$/))) return m[1] + "ml 캔";
-    if ((m = label.match(/^bottle (\d+) ml$/))) return "병 " + m[1] + "ml";
-    if ((m = label.match(/^(\d+) ml$/))) return m[1] + "ml";
-    if ((m = label.match(/^(\d+) drams$/))) return m[1] + "잔";
-    if (label === "bottle") return "병";
+    if ((m = label.match(/^bottle(?:\s+(\d+)\s*ml)?$/))) {
+      return ui("w_bottle") + (m[1] ? " " + m[1] + " ml" : "");
+    }
+    if ((m = label.match(/^(?:(\d+)\s*ml\s*can|can\s*(\d+)\s*ml)$/))) {
+      return ui("w_can").replace("{n}", m[1] || m[2]);
+    }
+    if ((m = label.match(/^(\d+)\s*drams$/))) {
+      return ui("w_dram").replace("{n}", m[1]);
+    }
     return label;
   }
 
-  const itemName = (it) => (isKo() && it.ko && it.ko.name ? it.ko.name : it.name);
+  const itemName = (it) => {
+    const b = blk(it);
+    return b && b.name ? b.name : it.name;
+  };
 
   /* -------------------------------------------------------------- items */
   function priceHTML(it) {
@@ -231,7 +389,6 @@
       const tw = it.price_takeaway
         ? ui("dinein") + " " + money(it.price_takeaway)
         : ui("dinein_only");
-
       return `${money(it.price)}<small>${tw}</small>`;
     }
     if (it.price_30 || it.second_price) {
@@ -247,6 +404,7 @@
   }
 
   function chipsHTML(it) {
+    const b = blk(it);
     const out = [];
     if (it.glass) {
       const s = [glassLabel(it.glass), it.strength].filter(Boolean).join(" ");
@@ -254,39 +412,47 @@
     } else if (it.style && !SPIRIT_SECTIONS.has(it.section)) {
       out.push(`<span class="chip">${esc(styleLabel(it.style))}</span>`);
     }
-    if (it.abv) out.push(`<span class="chip abv">${esc(it.abv)}</span>`);
+    if (it.abv) out.push(`<span class="chip abv">${esc(abvLabel(it.abv))}</span>`);
     if (!it.glass && it.strength) out.push(`<span class="chip">${esc(it.strength)}</span>`);
-    if (it.grapes) out.push(`<span class="chip">${esc(isKo() && it.grapes_ko ? it.grapes_ko : it.grapes)}</span>`);
+    const grapes = (b && b.grapes) || (isKo() && it.grapes_ko) || it.grapes;
+    if (grapes) out.push(`<span class="chip">${esc(grapes)}</span>`);
     if (it.price_30) out.push(`<span class="chip price-chip">${isKo() ? "30ml" : "30 ml"} ${money(it.price_30)}</span>`);
     if (it.second_price) out.push(`<span class="chip price-chip">${esc(priceLabel(it.second_price_label))} ${money(it.second_price)}</span>`);
-    if (it.flag === "Warning") out.push(`<span class="chip warn">⚠ ${isKo() ? "주의" : "Warning"}</span>`);
-    if (it.badge) out.push(`<span class="chip new">${esc(isKo() && it.badge_ko ? it.badge_ko : it.badge)}</span>`);
+    if (it.flag === "Warning") out.push(`<span class="chip warn">⚠ ${esc(ui("warn"))}</span>`);
+    const badge = (b && b.badge) || (isKo() && it.badge_ko) || it.badge;
+    if (badge) out.push(`<span class="chip new">${esc(badge)}</span>`);
     return out.length ? `<div class="chips">${out.join("")}</div>` : "";
   }
 
-  function bodyHTML(it, opts) {
-    const koPours = isKo() && it.ko && Array.isArray(it.ko.pours) ? it.ko.pours : null;
-    const poursHTML = Array.isArray(it.pours) && it.pours.length
-      ? `<ul class="pours">${(koPours || it.pours).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : "";
-    if (isKo() && it.ko && it.ko.lines && it.ko.lines.length) {
-      const ko = it.ko;
-      const lines = ko.lines.map((l) => `<p class="desc">${esc(l)}</p>`).join("");
-      const note = ko.note ? `<p class="note">${esc(ko.note)}</p>` : "";
-      const koOrigin = ko.origin && !opts.noOrigin ? `<p class="origin">${esc(ko.origin)}</p>` : "";
-      return koOrigin + lines + poursHTML + note;
-    }
-    const blurb = opts.blurb || it.blurb;
+  function bodyHTML(it, opts = {}) {
+    const b = blk(it);
+    const pours = (b && Array.isArray(b.pours) && b.pours.length) ? b.pours
+      : (Array.isArray(it.pours) ? it.pours : null);
+    const poursHTML = pours && pours.length
+      ? `<ul class="pours">${pours.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : "";
+
+    const origin = !opts.noOrigin ? ((b && b.origin) || it.origin) : null;
+    const originHTML = origin ? `<p class="origin">${esc(origin)}</p>` : "";
+
+    // in a translated language the block owns the blurb; the English one is never mixed in
+    const blurb = b ? b.blurb : (opts.blurb || it.blurb);
     const blurbHTML = blurb ? `<p class="blurb">${esc(blurb)}</p>` : "";
-    const origin = it.origin && !opts.noOrigin ? `<p class="origin">${esc(it.origin)}</p>` : "";
-    const desc = it.description ? `<p class="desc">${esc(it.description)}</p>` : "";
-    const pours = Array.isArray(it.pours) && it.pours.length
-      ? `<ul class="pours">${it.pours.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : "";
-    const note = it.note ? `<p class="note">${esc(it.note)}</p>` : "";
-    const rating = it.rating
-      ? `<p class="rating">${it.rating.split(/\s{2,}/).map((seg) =>
+
+    let descHTML = "";
+    if (b && Array.isArray(b.lines) && b.lines.length) {
+      descHTML = b.lines.map((l) => `<p class="desc">${esc(l)}</p>`).join("");
+    } else if (it.description) {
+      descHTML = `<p class="desc">${esc(it.description)}</p>`;
+    }
+
+    const note = b ? b.note : it.note;
+    const noteHTML = note ? `<p class="note">${esc(note)}</p>` : "";
+    const rating = b ? null : it.rating;
+    const ratingHTML = rating
+      ? `<p class="rating">${rating.split(/\s{2,}/).map((seg) =>
         `<span class="r">${esc(seg).replace(/ ([★])/g, "\u00a0$1")}</span>`).join("")}</p>`
       : "";
-    return origin + blurbHTML + desc + pours + note + rating;
+    return originHTML + blurbHTML + descHTML + poursHTML + noteHTML + ratingHTML;
   }
 
   function itemHTML(it, opts = {}) {
@@ -302,7 +468,7 @@
     const rank = opts.rank ? `<span class="rank">${esc(opts.rank)}</span>` : "";
     const kr = it.korean_name && !isKo() ? ` <span class="kr">${esc(it.korean_name)}</span>` : "";
     const rec = it.rec && !opts.noRec
-      ? ` <span class="rec" aria-label="${isKo() ? "추천" : "recommended"}">★</span>` : "";
+      ? ` <span class="rec" aria-label="${esc(ui("rec"))}">★</span>` : "";
 
     return `
       <article class="item" id="i-${esc(it.id)}">
@@ -313,6 +479,7 @@
             <div class="price">${priceHTML(it)}</div>
           </div>
           ${chipsHTML(it)}
+          ${opts.reason ? `<p class="pick-why">${esc(opts.reason)}</p>` : ""}
           ${bodyHTML(it, opts)}
         </div>
       </article>`;
@@ -323,9 +490,10 @@
     for (const it of items) {
       if (it.group && it.group !== group) {
         group = it.group;
-        const gname = isKo() && it.ko && it.ko.group ? it.ko.group : it.group;
-        const gmeta = isKo() && it.ko && it.ko.group_meta ? it.ko.group_meta : it.group_meta;
-        const gnote = isKo() && it.ko && it.ko.group_note ? it.ko.group_note : it.group_note;
+        const b = blk(it);
+        const gname = (b && b.group) || it.group;
+        const gmeta = (b && b.group_meta) || it.group_meta;
+        const gnote = (b && b.group_note) || it.group_note;
         const meta = gmeta ? `<span class="grp-meta">${esc(gmeta)}</span>` : "";
         const note = gnote ? `<p class="grp-note">${esc(gnote)}</p>` : "";
         out += `<div class="grp-head"><h3 class="grp">${esc(gname)}${meta}</h3>${note}</div>`;
@@ -340,7 +508,7 @@
   /* ------------------------------------------------------------ sections */
   function sectionHTML(sec, items, opts = {}) {
     if (!items.length) return "";
-    const sk = isKo() && sec.ko ? sec.ko : sec;
+    const sk = blk(sec) || sec;
     const title = sk.title;
     if (opts.compact) {
       return `<h2 class="sec-head-sm">${esc(title)}<span class="count">${items.length}</span></h2>
@@ -364,7 +532,7 @@
       only ? only.includes(c.id) : c.id !== "whisky-start");
     if (!cards.length) return "";
     const body = cards.map((c) => {
-      const k = isKo() && c.ko ? c.ko : c;
+      const k = blk(c) || c;
       const lines = (k.lines || []).map((l) => `<p>${esc(l)}</p>`).join("");
       const steps = (k.steps || []).map((s) => `
               <div class="step">
@@ -390,10 +558,10 @@
 
   function bestHTML() {
     const best = state.data.best;
-    const bk = isKo() && best.ko ? best.ko : best;
+    const bk = blk(best) || best;
     const groups = best.groups.map((g, i) => {
-      // best.ko.groups holds plain strings; best.groups holds objects with .title
-      const koTitle = isKo() && bk.groups && typeof bk.groups[i] === "string" ? bk.groups[i] : null;
+      // a translated best block carries plain strings for the group titles
+      const koTitle = bk.groups && typeof bk.groups[i] === "string" ? bk.groups[i] : null;
       const title = koTitle || g.title;
       const items = g.items.map((ref) => {
         const it = state.itemsById[ref.id];
@@ -411,6 +579,259 @@
         <h2>${esc(bk.title)}</h2>
         <p class="sec-sub">${esc(bk.subtitle)}</p>
       </header>${groups}`;
+  }
+
+  /* --------------------------------------------------------------- guide */
+  function guideHTML() {
+    const tab = state.data.tabs.find((t) => t.id === "guide");
+    const title = tab ? tabLabel(tab) : "";
+    const links = [
+      { id: "cocktail_pick", emoji: "🍸" },
+      { id: "whisky_pick", emoji: "🥃" },
+      { id: "best", emoji: "⭐" },
+      { id: "all", emoji: "📖" },
+    ].map((l) => {
+      const t = state.data.tabs.find((x) => x.id === l.id);
+      return `<button class="guide-link" type="button" data-goto="${esc(l.id)}">
+        <span class="guide-emoji" aria-hidden="true">${l.emoji}</span>
+        <span class="guide-label">${esc(t ? tabLabel(t) : l.id)}</span>
+      </button>`;
+    }).join("");
+    const cards = (state.data.info || []).filter((c) => c.id !== "whisky-start");
+    const body = cards.map((c) => {
+      const k = blk(c) || c;
+      const lines = (k.lines || []).map((l) => `<p>${esc(l)}</p>`).join("");
+      const steps = (k.steps || []).map((s) => `
+              <div class="step">
+                <span class="step-n">${esc(s.n)}</span>
+                <div class="step-body">
+                  <h4>${esc(s.title)}</h4>
+                  ${(s.lines || []).map((l) => `<p>${esc(l)}</p>`).join("")}
+                </div>
+              </div>`).join("");
+      const note = k.note ? `<p class="note">${esc(k.note)}</p>` : "";
+      return `<div class="info-card"><h3>${esc(k.title)}</h3>${lines}${steps}${note}</div>`;
+    }).join("");
+    return `
+      <section class="guide">
+        <header class="sec-head" style="padding-top:20px">
+          <h2>${esc(title)}</h2>
+          <p class="sec-sub">${esc(ui("guide_sub"))}</p>
+        </header>
+        <div class="guide-links">${links}</div>
+        ${pdfStrip()}
+        <div class="info">${body}</div>
+      </section>`;
+  }
+
+  /* --------------------------------------------------------------- picks */
+  const pickCfg = (kind) => {
+    const all = state.data.picks || {};
+    const cur = all[state.lang] || all.en || {};
+    return cur[kind] || (all.en || {})[kind] || null;
+  };
+  const pickSel = (kind) => state.picks[kind];
+
+  const STRENGTH_OF = (abv) => (abv === 0 ? "none" : abv <= 8 ? "light" : abv < 19 ? "mid" : "heavy");
+  const NEAR_STRENGTH = { none: ["light"], light: ["none", "mid"], mid: ["light", "heavy"], heavy: ["mid"] };
+
+  const FLAVOUR_TAGS = {
+    sweet: ["sweet", "fruity", "fruit", "tropical", "coconut", "lychee", "peach", "banana", "honey",
+      "chocolate", "coffee", "cream", "vanilla", "almond", "apricot", "grenadine", "cassis", "melon",
+      "mango", "pineapple", "dessert", "baileys", "kahlua", "amaretto", "malibu", "midori",
+      "strawberry", "raisin", "milk", "pumpkin"],
+    citrus: ["citrus", "lemon", "lime", "orange", "grapefruit", "tart", "sour", "refreshing", "fresh"],
+    bitter: ["bitter", "campari", "aperol", "herbal", "dry", "vermouth", "bitters", "tonic", "espresso",
+      "gentian", "spice", "spicy"],
+    fizz: ["soda", "tonic", "ginger ale", "sparkling", "highball", "beer", "bubbles", "fizzy", "carbonated"],
+  };
+
+  function cockProfile(it) {
+    if (it._cp) return it._cp;
+    const tags = new Set((it.tags || []).map((t) => String(t).toLowerCase()));
+    const text = norm([it.name, it.description, (it.tags || []).join(" "), it.blurb].join(" "));
+    const flavours = {};
+    for (const [k, words] of Object.entries(FLAVOUR_TAGS)) {
+      let n = 0;
+      for (const w of words) if (tags.has(w) || text.includes(" " + w + " ") || text.startsWith(w + " ")) n++;
+      flavours[k] = n;
+    }
+    const abv = abvNum(it);
+    const p = {
+      abv: abv == null ? 5 : abv,
+      strength: STRENGTH_OF(abv == null ? 5 : abv),
+      style: it.section === "signature" ? "signature"
+        : (it.glass === "Short" || it.section === "short") ? "short" : "long",
+      flavours,
+    };
+    it._cp = p;
+    return p;
+  }
+
+  const TRAIT_WORDS = {
+    peat: ["peat", "smoky", "smoke", "islay", "seaweed", "tar", "ash", "medicinal", "bonfire", "soot"],
+    sherry: ["sherry", "oloroso", "raisin", "fig", "dried fruit", "dark chocolate", "marmalade",
+      "plum", "date", "px", "fruit cake", "gingerbread", "walnut"],
+    vanilla: ["vanilla", "honey", "toffee", "caramel", "butter", "butterscotch", "cream", "soft",
+      "smooth", "malt", "biscuit", "apple", "pear"],
+    japanese: ["japanese", "japan", "hibiki", "hakushu", "yamazaki", "suntory", "mizunara"],
+  };
+
+  function whiskyProfile(it) {
+    if (it._wp) return it._wp;
+    const text = " " + norm([it.name, it.description, (it.tags || []).join(" "), it.origin].join(" ")) + " ";
+    const traits = {};
+    for (const [k, words] of Object.entries(TRAIT_WORDS)) {
+      let n = 0;
+      for (const w of words) if (text.includes(" " + w + " ")) n++;
+      traits[k] = n;
+    }
+    const abv = abvNum(it);
+    const p = {
+      abv,
+      traits,
+      body: abv != null && abv > 44 ? "bold" : "soft",
+      form: it.section === "tasting_set" ? "set" : "single",
+    };
+    it._wp = p;
+    return p;
+  }
+
+  function cocktailCandidates() {
+    return state.data.items.filter((it) => COCKTAIL_PICK_SECTIONS.has(it.section));
+  }
+
+  function whiskyCandidates() {
+    const out = [];
+    for (const it of state.data.items) {
+      if (WHISKY_PICK_SECTIONS.has(it.section)) { out.push(it); continue; }
+      if (it.section === "event" && (it.tags || []).includes("whisky")) out.push(it);
+    }
+    return out;
+  }
+
+  function scoreCocktail(it, sel) {
+    const p = cockProfile(it);
+    let s = 0;
+    const st = sel.strength;
+    if (st && st !== "any") {
+      if (st === p.strength) s += 6;
+      else if ((NEAR_STRENGTH[st] || []).includes(p.strength)) s += 1.5;
+      else s -= 4;
+    }
+    const fl = sel.taste;
+    if (fl && fl !== "any") {
+      const n = p.flavours[fl] || 0;
+      s += n > 0 ? 5 + Math.min(3, n) : -1.5;
+    }
+    const sty = sel.style;
+    if (sty && sty !== "any") s += sty === p.style ? 5 : -2;
+    if (it.rec) s += 0.6;
+    if (it.flag === "Signature") s += 0.4;
+    return s;
+  }
+
+  function scoreWhisky(it, sel) {
+    const p = whiskyProfile(it);
+    let s = 0;
+    const tr = sel.style;
+    if (tr && tr !== "any") {
+      const n = p.traits[tr] || 0;
+      s += n > 0 ? 4 + Math.min(4, n) : -3;
+    }
+    const body = sel.body;
+    if (body && body !== "any") s += body === p.body ? 4 : -1.5;
+    const form = sel.form;
+    if (form && form !== "any") s += form === p.form ? 5 : -3;
+    if (it.rec) s += 0.5;
+    return s;
+  }
+
+  function reasonCocktail(it, sel, cfg) {
+    const p = cockProfile(it);
+    const out = [];
+    const abvText = abvLabel(it.abv) || abvLabel(p.abv + "%");
+    out.push(abvText + " " + t8(cfg.abvWords[p.strength]));
+    const order = [];
+    if (sel.taste && sel.taste !== "any" && p.flavours[sel.taste] > 0) order.push(sel.taste);
+    Object.entries(p.flavours).sort((a, b) => b[1] - a[1])
+      .forEach(([k, v]) => { if (v > 0 && !order.includes(k)) order.push(k); });
+    order.slice(0, 2).forEach((k) => out.push(t8(cfg.flavourWords[k])));
+    out.push(t8(cfg.styleWords[p.style]));
+    return out.filter(Boolean).join(" · ");
+  }
+
+  function reasonWhisky(it, sel, cfg) {
+    const p = whiskyProfile(it);
+    const out = [];
+    const order = [];
+    if (sel.style && sel.style !== "any" && p.traits[sel.style] > 0) order.push(sel.style);
+    Object.entries(p.traits).sort((a, b) => b[1] - a[1])
+      .forEach(([k, v]) => { if (v > 0 && !order.includes(k)) order.push(k); });
+    order.slice(0, 2).forEach((k) => out.push(t8(cfg.traitWords[k])));
+    const abvText = abvLabel(it.abv);
+    if (abvText) out.push(abvText);
+    out.push(t8(cfg.bodyWords[p.body]));
+    out.push(t8(cfg.formWords[p.form]));
+    return out.filter(Boolean).join(" · ");
+  }
+
+  function pickHTML(kind) {
+    const cfg = pickCfg(kind);
+    if (!cfg) return "";
+    const sel = pickSel(kind);
+    const answered = cfg.questions.some((q) => sel[q.id] && sel[q.id] !== "any");
+    const chips = cfg.questions.map((q, qi) => `
+      <div class="pick-q">
+        <p class="pick-qlabel"><span class="pick-qn">${qi + 1}</span>${esc(t8(q.label))}</p>
+        <div class="pick-chips" role="group" aria-label="${esc(t8(q.label))}">
+          ${q.chips.map((c) => `
+            <button class="pchip" type="button" data-pick="${esc(kind)}" data-q="${esc(q.id)}"
+                    data-v="${esc(c.id)}" aria-pressed="${sel[q.id] === c.id}">
+              ${c.emoji ? `<span class="pchip-emoji" aria-hidden="true">${esc(c.emoji)}</span>` : ""}${esc(t8(c.label))}
+            </button>`).join("")}
+        </div>
+      </div>`).join("");
+
+    let body = "";
+    if (!answered) {
+      body = `<p class="pick-hint">${esc(t8(cfg.hint))}</p>`;
+    } else {
+      const cands = kind === "cocktail" ? cocktailCandidates() : whiskyCandidates();
+      const scored = cands.map((it) => ({
+        it, s: kind === "cocktail" ? scoreCocktail(it, sel) : scoreWhisky(it, sel),
+      }));
+      scored.sort((a, b) => b.s - a.s);
+      const top = scored.slice(0, cfg.limit || 4);
+      body = `<p class="pick-count">${esc(t8(cfg.count).replace("{n}", top.length))}</p>
+        <div class="items pick-items">${top.map(({ it }) => itemHTML(it, {
+          reason: kind === "cocktail" ? reasonCocktail(it, sel, cfg) : reasonWhisky(it, sel, cfg),
+          noRec: false,
+        })).join("")}</div>`;
+    }
+
+    return `
+      <section class="pick" id="pick-${esc(kind)}">
+        <header class="pick-head">
+          <h2 class="pick-title"><span class="pick-emoji" aria-hidden="true">${esc(cfg.emoji)}</span>${esc(t8(cfg.title))}</h2>
+          <p class="pick-sub">${esc(t8(cfg.subtitle))}</p>
+        </header>
+        <div class="pick-tools">
+          ${chips}
+          <button class="pick-reset" type="button" data-reset="${esc(kind)}" ${answered ? "" : "hidden"}>
+            ${esc(t8(cfg.reset))}
+          </button>
+        </div>
+        <div class="pick-out" aria-live="polite">${body}</div>
+      </section>`;
+  }
+
+  function pdfStrip() {
+    return `<div class="pdf-strip">
+      <a class="pdf-btn" href="assets/woodenTAMPER_Menu_EN.pdf" target="_blank" rel="noopener">
+        ${esc(ui("pdf_menu"))}
+      </a>
+    </div>`;
   }
 
   /* -------------------------------------------------------------- search */
@@ -449,6 +870,17 @@
 
     syncTabs(state.tab);
 
+    if (state.tab === "guide") {
+      menuEl.innerHTML = guideHTML();
+      return;
+    }
+
+    if (PICK_TABS.has(state.tab)) {
+      const kind = state.tab === "cocktail_pick" ? "cocktail" : "whisky";
+      menuEl.innerHTML = pickHTML(kind);
+      return;
+    }
+
     if (state.tab === "best") {
       menuEl.innerHTML = bestHTML();
       return;
@@ -460,15 +892,35 @@
       const sec = state.sectionsById[sid];
       if (!sec) return "";
       // a tab that is exactly one section already carries that name on the tab chip
-      const secTitle = (isKo() && sec.ko ? sec.ko : sec).title;
+      const secTitle = (blk(sec) || sec).title;
       const hideTitle = single && secTitle === tabLabel(tab);
       const block = sectionHTML(sec, state.itemsBySection[sid] || [], { hideTitle });
       return sid === "tasting_set" ? block + infoHTML(["whisky-start"]) : block;
     }).join("");
 
-    if (tab.info) html += infoHTML();
+    if (tab.info) html = pdfStrip() + html + infoHTML();
     if (!html) html = `<p class="results-head">—</p>`;
     menuEl.innerHTML = html;
+  }
+
+  function updatePick(kind, qid, val) {
+    const sel = pickSel(kind);
+    sel[qid] = sel[qid] === val ? null : val;   // tap the chosen chip again to clear it
+    const out = menuEl.querySelector(".pick-out");
+    const tmp = document.createElement("div");
+    tmp.innerHTML = pickHTML(kind);
+    const fresh = tmp.querySelector(".pick-out");
+    if (out && fresh) out.innerHTML = fresh.innerHTML;
+    menuEl.querySelectorAll(`.pchip[data-pick="${kind}"]`).forEach((b) => {
+      b.setAttribute("aria-pressed", String(sel[b.dataset.q] === b.dataset.v));
+    });
+    const reset = menuEl.querySelector(`.pick-reset[data-reset="${kind}"]`);
+    if (reset) reset.hidden = !kind || !Object.values(sel).some((v) => v && v !== "any");
+  }
+
+  function resetPick(kind) {
+    state.picks[kind] = {};
+    render();
   }
 
   /* ------------------------------------------------------------ lightbox */
@@ -517,6 +969,12 @@
     });
 
     menuEl.addEventListener("click", (e) => {
+      const go = e.target.closest(".guide-link");
+      if (go) { setTab(go.dataset.goto, { clearSearch: true }); return; }
+      const chip = e.target.closest(".pchip");
+      if (chip) { updatePick(chip.dataset.pick, chip.dataset.q, chip.dataset.v); return; }
+      const reset = e.target.closest(".pick-reset");
+      if (reset) { resetPick(reset.dataset.reset); return; }
       const th = e.target.closest(".thumb");
       if (th) openLightbox(th.dataset.img, th.dataset.cap);
     });

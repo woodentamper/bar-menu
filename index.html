@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>woodenTAMPER — Bar Menu</title>
-<meta name="description" content="woodenTAMPER, a whisky and cocktail bar in Gangseo-gu, Seoul. Signatures, cocktails, whiskies, tasting sets, coffee and side menu — English and Korean. Open 19:30–03:00.">
+<meta name="description" content="woodenTAMPER, a whisky and cocktail bar in Gangseo-gu, Seoul. Signatures, cocktails, whiskies, tasting sets, coffee and side menu — 한국어 · English · Deutsch · 日本語 · 简体中文 · 繁體中文 · Монгол · Русский · Español. Open 19:30–03:00.">
 <meta name="theme-color" content="#14110F">
 <meta property="og:title" content="woodenTAMPER — Bar Menu">
 <meta property="og:description" content="Signatures, cocktails, whiskies and tasting sets. Scan, browse, order. Open 19:30–03:00 in Gangseo-gu, Seoul.">
@@ -21,10 +21,17 @@
       <span class="mark">woodenTAMPER</span>
       <span class="sub" id="brandsub">BAR &amp; Coffee · Menu</span>
     </div>
-    <div class="lang" role="group" aria-label="Language">
-      <button id="lang-en" class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button id="lang-ko" class="lang-btn" type="button" data-lang="ko" aria-pressed="false">한국어</button>
+
+    <div class="langpick" id="langpick">
+      <button id="langbtn" class="langbtn" type="button" aria-haspopup="listbox" aria-expanded="false"
+              aria-controls="langmenu" aria-label="Language">
+        <svg class="globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.3 3.6 8.5S14.4 18.1 12 20.5C9.6 18.1 8.4 15.2 8.4 12S9.6 5.9 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        <span id="langbtn-label">한국어</span>
+        <svg class="caret" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="langmenu" id="langmenu" role="listbox" aria-label="Language" hidden></div>
     </div>
+
     <button id="theme" class="icon-btn" type="button" aria-label="Switch to light mode" title="Light / dark">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path id="theme-icon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
     </button>
@@ -55,6 +62,9 @@
   <p class="foot-links">
     <a href="tel:+821033659517">+82 10-3365-9517</a> <span class="dot">·</span>
     <a href="https://www.instagram.com/bar_wdtp/" target="_blank" rel="noopener">@bar_wdtp</a>
+  </p>
+  <p class="foot-pdf">
+    <a class="pdf-btn" id="foot-pdf" href="assets/woodenTAMPER_Menu_EN.pdf" target="_blank" rel="noopener">📄 PDF Menu</a>
   </p>
   <p class="foot-note">
     <span id="foot-note">English menu · prices in Korean won (₩) · follows the printed menu of 2 November 2026.</span><br>
