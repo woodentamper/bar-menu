@@ -153,20 +153,15 @@
     revealActiveTab(false);
   }
 
-  /* scroll the strip just enough to show the active chip, never the page */
+  /* bring the active chip to the left edge of the strip (a scroll-snap point) */
   function revealActiveTab(smooth) {
     const active = tabsEl.querySelector('.tab[aria-selected="true"]');
     if (!active) return;
     const pad = 16;
-    const left = active.offsetLeft - pad;
-    const right = active.offsetLeft + active.offsetWidth + pad;
-    const viewLeft = tabsEl.scrollLeft;
-    const viewRight = viewLeft + tabsEl.clientWidth;
-    if (left < viewLeft) {
-      tabsEl.scrollTo({ left: Math.max(0, left - pad), behavior: smooth ? "smooth" : "auto" });
-    } else if (right > viewRight) {
-      tabsEl.scrollTo({ left: right - tabsEl.clientWidth + pad, behavior: smooth ? "smooth" : "auto" });
-    }
+    const max = tabsEl.scrollWidth - tabsEl.clientWidth;
+    const target = Math.max(0, Math.min(max, active.offsetLeft - pad));
+    if (Math.abs(target - tabsEl.scrollLeft) < 2) return;
+    tabsEl.scrollTo({ left: target, behavior: smooth ? "smooth" : "auto" });
   }
 
   function syncTabs(activeId) {
