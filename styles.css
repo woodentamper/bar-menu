@@ -92,8 +92,11 @@ button { font: inherit; color: inherit; }
 
 .mark {
   font-family: var(--serif);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-weight: 600;
-  font-size: clamp(20px, 5.6vw, 25px);
+  font-size: clamp(17px, 5.3vw, 25px);
   line-height: 1.05;
   letter-spacing: .02em;
 }
