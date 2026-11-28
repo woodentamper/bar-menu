@@ -1293,12 +1293,12 @@
    ]
   },
   "de": {
-   "title": "woodenTAMPER Best Collection",
+   "title": "woodenTAMPER Beste Auswahl",
    "subtitle": "Zum ersten Mal hier? Fangen Sie mit diesen an — unsere beliebtesten Drinks.",
    "groups": [
     "★ Top 5 Cocktails",
     "★ Top 3 Whiskys",
-    "★ Top 3 woodenTAMPER Signatures"
+    "★ Top 3 woodenTAMPER Signature-Cocktails"
    ]
   },
   "ja": {
@@ -15354,43 +15354,50 @@
     "name": "KI NO TEA — gekühlt, pur",
     "lines": [
      "Gekühlt serviert, direkt aus dem Kühlschrank."
-    ]
+    ],
+    "group_note": "Ein klarer, feiner Craft Gin, destilliert in Uji bei Kyoto, mit hochwertigem Grüntee (Tencha & Gyokuro), Yuzu, Hinoki und Ingwer als Botanicals."
    },
    "ja": {
     "name": "KI NO TEA — 冷やしてストレート",
     "lines": [
      "冷蔵庫から出したての冷たい状態でご提供します。"
-    ]
+    ],
+    "group_note": "京都・宇治で蒸留。上質な緑茶（碾茶・玉露）と柚子・檜・生姜などのボタニカルが織りなす、澄んだ繊細なクラフトジン。"
    },
    "zh-CN": {
     "name": "KI NO TEA — 冰镇纯饮",
     "lines": [
      "冰镇后直接上桌，刚从冰箱拿出来。"
-    ]
+    ],
+    "group_note": "在京都宇治蒸馏，以上等绿茶（碾茶、玉露）与柚子、桧木、生姜等植物原料酿成的清冽细腻的手工金酒。"
    },
    "zh-TW": {
     "name": "KI NO TEA — 冰鎮純飲",
     "lines": [
      "冰鎮後直接上桌，剛從冰箱拿出來。"
-    ]
+    ],
+    "group_note": "在京都宇治蒸餾，以上等綠茶（碾茶、玉露）與柚子、檜木、生薑等植物原料釀成的清冽細膩的手工琴酒。"
    },
    "mn": {
     "name": "KI NO TEA — хөргөсөн, цэвэр",
     "lines": [
      "Хөргүүрээс гарсан шууд хүйтэн хэвээр өгнө."
-    ]
+    ],
+    "group_note": "Киотогийн Ужид нэрж, сайн чанарын ногоон цай (тэнча, гёкүро), юзү, хиноки, цагаан гаа зэрэг ургамлын амтлагч хийсэн цэвэр, нарийн гар урлалын жин."
    },
    "es": {
     "name": "KI NO TEA — bien frío, puro",
     "lines": [
      "Servido frío, recién salido de la nevera."
-    ]
+    ],
+    "group_note": "Una ginebra artesanal limpia y delicada, destilada en Uji (Kioto) con té verde selecto (tencha y gyokuro), yuzu, hinoki y jengibre como botánicos."
    },
    "ru": {
     "name": "KI NO TEA — холодным, чистым",
     "lines": [
      "Подаём охлаждённым, прямо из холодильника."
-    ]
+    ],
+    "group_note": "Чистый изысканный крафтовый джин, дистиллированный в Удзи (Киото) с отборным зелёным чаем (тэнча и гёкуро), юдзу, хиноки и имбирём в качестве ботаникалов."
    }
   },
   {
@@ -16362,7 +16369,10 @@
    "w_bottle": "Flasche",
    "w_can": "{n} ml Dose",
    "w_dram": "{n} Drams",
-   "guide_sub": "Zum ersten Mal hier? Hier starten — Öffnungszeiten, Hausregeln und die gedruckte Karte als PDF."
+   "guide_sub": "Zum ersten Mal hier? Hier starten — Öffnungszeiten, Hausregeln und die gedruckte Karte als PDF.",
+   "drams": "Drams",
+   "bottle": "Flasche",
+   "sub": "BAR & Coffee · Englisch & Koreanisch"
   },
   "ja": {
    "title": "woodenTAMPER — バーメニュー",
@@ -16413,7 +16423,10 @@
    "w_bottle": "ボトル",
    "w_can": "{n}ml缶",
    "w_dram": "{n}杯",
-   "guide_sub": "初めての方はここからどうぞ — 営業時間、ご利用案内、印刷メニューのPDF。"
+   "guide_sub": "初めての方はここからどうぞ — 営業時間、ご利用案内、印刷メニューのPDF。",
+   "drams": "杯",
+   "bottle": "ボトル",
+   "sub": "BAR & Coffee · 英語 & 韓国語"
   },
   "zh-CN": {
    "title": "woodenTAMPER — 酒吧菜单",
@@ -16464,7 +16477,10 @@
    "w_bottle": "瓶",
    "w_can": "{n}ml 罐",
    "w_dram": "{n} 杯",
-   "guide_sub": "第一次来？从这里开始 — 营业时间、店内规则和印刷菜单 PDF。"
+   "guide_sub": "第一次来？从这里开始 — 营业时间、店内规则和印刷菜单 PDF。",
+   "drams": "杯",
+   "bottle": "瓶",
+   "sub": "BAR & Coffee · 英语 & 韩语"
   },
   "zh-TW": {
    "title": "woodenTAMPER — 酒吧菜單",
@@ -16515,7 +16531,10 @@
    "w_bottle": "瓶",
    "w_can": "{n}ml 罐",
    "w_dram": "{n} 杯",
-   "guide_sub": "第一次來？從這裡開始 — 營業時間、店內規則和印刷菜單 PDF。"
+   "guide_sub": "第一次來？從這裡開始 — 營業時間、店內規則和印刷菜單 PDF。",
+   "drams": "杯",
+   "bottle": "瓶",
+   "sub": "BAR & Coffee · 英語 & 韓語"
   },
   "mn": {
    "title": "woodenTAMPER — Барны цэс",
@@ -16566,7 +16585,10 @@
    "w_bottle": "шил",
    "w_can": "{n} мл лааз",
    "w_dram": "{n} хундага",
-   "guide_sub": "Анх ирж байна уу? Эндээс эхэл — ажиллах цаг, байрны дүрэм, хэвлэмэл цэсийн PDF."
+   "guide_sub": "Анх ирж байна уу? Эндээс эхэл — ажиллах цаг, байрны дүрэм, хэвлэмэл цэсийн PDF.",
+   "drams": "хундага",
+   "bottle": "шил",
+   "sub": "BAR & Coffee · Англи & Солонгос"
   },
   "es": {
    "title": "woodenTAMPER — Carta del bar",
@@ -16616,8 +16638,11 @@
    "style_gin": "Ginebra artesanal",
    "w_bottle": "botella",
    "w_can": "lata de {n} ml",
-   "w_dram": "{n} drams",
-   "guide_sub": "¿Primera vez? Empieza aquí — horario, normas de la casa y la carta impresa en PDF."
+   "w_dram": "{n} tragos",
+   "guide_sub": "¿Primera vez? Empieza aquí — horario, normas de la casa y la carta impresa en PDF.",
+   "drams": "tragos",
+   "bottle": "botella",
+   "sub": "BAR & Coffee · inglés y coreano"
   },
   "ru": {
    "title": "woodenTAMPER — Барное меню",
@@ -16668,7 +16693,10 @@
    "style_gin": "Крафтовый джин",
    "w_bottle": "бутылка",
    "w_can": "банка {n} мл",
-   "w_dram": "{n} драм"
+   "w_dram": "{n} драм",
+   "drams": "драм",
+   "bottle": "бутылка",
+   "sub": "BAR & Coffee · английский и корейский"
   }
  }
 }
