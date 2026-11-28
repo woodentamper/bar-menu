@@ -17369,7 +17369,8 @@
      "peat": "peat & smoke",
      "sherry": "sherry & dried fruit",
      "vanilla": "vanilla & honey",
-     "japanese": "Japanese"
+     "japanese": "Japanese",
+     "peat_sherry": "peat & sherry"
     },
     "bodyWords": {
      "soft": "soft body",
@@ -17391,6 +17392,10 @@
        {
         "id": "sherry",
         "label": "Sherry & dried fruit"
+       },
+       {
+        "id": "peat_sherry",
+        "label": "Peat & sherry"
        },
        {
         "id": "vanilla",
@@ -17459,13 +17464,14 @@
      "peat": "smoky & peaty",
      "sherry": "sherry & fruit",
      "honey": "vanilla & honey"
-    }
+    },
+    "empty": "No whisky on the list carries all of that — try letting one answer go."
    }
   },
   "ko": {
    "cocktail": {
     "title": "칵테일 추천",
-    "subtitle": "세 가지만 골라주시면 딱 맞는 한 잔을 골라드려요.",
+    "subtitle": "세 가지만 골라주시면 딱 맞는 잔을 골라드려요.",
     "hint": "아무 선택이나 눌러보세요. 추천이 바로 나옵니다.",
     "reset": "초기화",
     "count": "고르신 조건에 맞는 {n}잔",
@@ -17579,7 +17585,8 @@
      "peat": "피트·스모키",
      "sherry": "셰리·말린과일",
      "vanilla": "바닐라·꿀",
-     "japanese": "일본 위스키"
+     "japanese": "일본 위스키",
+     "peat_sherry": "피트·셰리"
     },
     "bodyWords": {
      "soft": "부드러운 입문",
@@ -17601,6 +17608,10 @@
        {
         "id": "sherry",
         "label": "셰리·말린과일·달콤"
+       },
+       {
+        "id": "peat_sherry",
+        "label": "피트 & 셰리"
        },
        {
         "id": "vanilla",
@@ -17669,7 +17680,8 @@
      "peat": "피트·스모키",
      "sherry": "셰리·과일",
      "honey": "바닐라·꿀"
-    }
+    },
+    "empty": "고르신 조건에 모두 맞는 위스키는 없습니다. 조건 하나를 풀어보세요."
    }
   },
   "de": {
@@ -17789,7 +17801,8 @@
      "peat": "Torf & Rauch",
      "sherry": "Sherry & Trockenfrüchte",
      "vanilla": "Vanille & Honig",
-     "japanese": "japanischer Whisky"
+     "japanese": "japanischer Whisky",
+     "peat_sherry": "Torf & Sherry"
     },
     "bodyWords": {
      "soft": "weicher Körper",
@@ -17811,6 +17824,10 @@
        {
         "id": "sherry",
         "label": "Sherry & Trockenfrüchte"
+       },
+       {
+        "id": "peat_sherry",
+        "label": "Torf & Sherry"
        },
        {
         "id": "vanilla",
@@ -17879,13 +17896,14 @@
      "peat": "rauchig-torfig",
      "sherry": "Sherry & Frucht",
      "honey": "Vanille & Honig"
-    }
+    },
+    "empty": "Kein Whisky auf der Karte passt zu allem davon — lassen Sie eine Antwort offen."
    }
   },
   "ja": {
    "cocktail": {
     "title": "カクテル診断",
-    "subtitle": "3つの質問に答えるだけで、ぴったりの一杯をご提案します。",
+    "subtitle": "3つの質問に答えるだけで、あなたに合うお酒をいくつかご提案します。",
     "hint": "選択肢をタップすると、すぐにおすすめが表示されます。",
     "reset": "リセット",
     "count": "あなたに合う{n}杯",
@@ -17999,7 +18017,8 @@
      "peat": "ピート・スモーキー",
      "sherry": "シェリー・ドライフルーツ",
      "vanilla": "バニラ・はちみつ",
-     "japanese": "ジャパニーズウイスキー"
+     "japanese": "ジャパニーズウイスキー",
+     "peat_sherry": "ピート＆シェリー"
     },
     "bodyWords": {
      "soft": "やわらかなボディ",
@@ -18021,6 +18040,10 @@
        {
         "id": "sherry",
         "label": "シェリー・ドライフルーツ"
+       },
+       {
+        "id": "peat_sherry",
+        "label": "ピート＆シェリー"
        },
        {
         "id": "vanilla",
@@ -18089,13 +18112,14 @@
      "peat": "ピート・スモーキー",
      "sherry": "シェリー・フルーツ",
      "honey": "バニラ・ハチミツ"
-    }
+    },
+    "empty": "その条件にすべて合うウイスキーはありません。条件をひとつ外してみてください。"
    }
   },
   "zh-CN": {
    "cocktail": {
     "title": "鸡尾酒推荐",
-    "subtitle": "回答三个小问题，我们马上为你挑出最合适的一杯。",
+    "subtitle": "回答三个小问题，我们马上为你挑出最合适的几杯。",
     "hint": "点选任意选项，推荐会立刻出现。",
     "reset": "重新选择",
     "count": "适合你的 {n} 杯",
@@ -18209,7 +18233,8 @@
      "peat": "泥煤·烟熏",
      "sherry": "雪莉·果干",
      "vanilla": "香草·蜂蜜",
-     "japanese": "日本威士忌"
+     "japanese": "日本威士忌",
+     "peat_sherry": "泥煤&雪莉"
     },
     "bodyWords": {
      "soft": "柔和酒体",
@@ -18231,6 +18256,10 @@
        {
         "id": "sherry",
         "label": "雪莉·果干"
+       },
+       {
+        "id": "peat_sherry",
+        "label": "泥煤&雪莉"
        },
        {
         "id": "vanilla",
@@ -18299,13 +18328,14 @@
      "peat": "泥煤烟熏",
      "sherry": "雪莉果香",
      "honey": "香草蜂蜜"
-    }
+    },
+    "empty": "没有同时符合这些条件的威士忌，试着放宽一个条件。"
    }
   },
   "zh-TW": {
    "cocktail": {
     "title": "雞尾酒推薦",
-    "subtitle": "回答三個小問題，我們馬上為你挑出最合適的一杯。",
+    "subtitle": "回答三個小問題，我們馬上為你挑出最合適的幾杯。",
     "hint": "點選任一選項，推薦會立刻出現。",
     "reset": "重新選擇",
     "count": "適合你的 {n} 杯",
@@ -18419,7 +18449,8 @@
      "peat": "泥煤·煙燻",
      "sherry": "雪莉·果乾",
      "vanilla": "香草·蜂蜜",
-     "japanese": "日本威士忌"
+     "japanese": "日本威士忌",
+     "peat_sherry": "泥煤&雪莉"
     },
     "bodyWords": {
      "soft": "柔和酒體",
@@ -18441,6 +18472,10 @@
        {
         "id": "sherry",
         "label": "雪莉·果乾"
+       },
+       {
+        "id": "peat_sherry",
+        "label": "泥煤&雪莉"
        },
        {
         "id": "vanilla",
@@ -18509,13 +18544,14 @@
      "peat": "泥煤煙燻",
      "sherry": "雪莉果香",
      "honey": "香草蜂蜜"
-    }
+    },
+    "empty": "沒有同時符合這些條件的威士忌，試著放寬一個條件。"
    }
   },
   "mn": {
    "cocktail": {
     "title": "Коктейль сонголт",
-    "subtitle": "Гурван асуултад хариулахад танд тохирох ундааг санал болгоно.",
+    "subtitle": "Гурван асуултад хариулахад танд тохирох ундаануудыг санал болгоно.",
     "hint": "Сонголт дээр дармагц зөвлөмж шууд гарна.",
     "reset": "Дахин эхлэх",
     "count": "Танд тохирох {n} ундаа",
@@ -18629,7 +18665,8 @@
      "peat": "хүлэр, утаа",
      "sherry": "шерри, хатаасан жимс",
      "vanilla": "ванил, зөгийн бал",
-     "japanese": "япон виски"
+     "japanese": "япон виски",
+     "peat_sherry": "хүлэр ба шерри"
     },
     "bodyWords": {
      "soft": "зөөлөн бие",
@@ -18651,6 +18688,10 @@
        {
         "id": "sherry",
         "label": "Шерри, хатаасан жимс"
+       },
+       {
+        "id": "peat_sherry",
+        "label": "Хүлэр ба шерри"
        },
        {
         "id": "vanilla",
@@ -18719,7 +18760,8 @@
      "peat": "хирслэг·утаатай",
      "sherry": "шерри·жимс",
      "honey": "ваниль·зөгийн бал"
-    }
+    },
+    "empty": "Эдгээр бүх нөхцөлд тохирох виски байхгүй — нэг нөхцөлөө сулруулж үзээрэй."
    }
   },
   "es": {
@@ -18839,7 +18881,8 @@
      "peat": "turba y humo",
      "sherry": "jerez y fruta seca",
      "vanilla": "vainilla y miel",
-     "japanese": "japonés"
+     "japanese": "japonés",
+     "peat_sherry": "turba y jerez"
     },
     "bodyWords": {
      "soft": "cuerpo suave",
@@ -18861,6 +18904,10 @@
        {
         "id": "sherry",
         "label": "Jerez y fruta seca"
+       },
+       {
+        "id": "peat_sherry",
+        "label": "Turba y jerez"
        },
        {
         "id": "vanilla",
@@ -18929,7 +18976,8 @@
      "peat": "turba y humo",
      "sherry": "jerez y fruta",
      "honey": "vainilla y miel"
-    }
+    },
+    "empty": "Ningún whisky de la carta encaja con todo eso: prueba a quitar una condición."
    }
   },
   "ru": {
@@ -19049,7 +19097,8 @@
      "peat": "торф и дым",
      "sherry": "шери и сухофрукты",
      "vanilla": "ваниль и мёд",
-     "japanese": "японский виски"
+     "japanese": "японский виски",
+     "peat_sherry": "торф и шери"
     },
     "bodyWords": {
      "soft": "мягкое тело",
@@ -19071,6 +19120,10 @@
        {
         "id": "sherry",
         "label": "Шери и сухофрукты"
+       },
+       {
+        "id": "peat_sherry",
+        "label": "Торф и шери"
        },
        {
         "id": "vanilla",
@@ -19139,7 +19192,8 @@
      "peat": "дымно-торфяное",
      "sherry": "херес и фрукты",
      "honey": "ваниль и мёд"
-    }
+    },
+    "empty": "Под все эти условия не подходит ни один виски — попробуйте снять один пункт."
    }
   }
  }

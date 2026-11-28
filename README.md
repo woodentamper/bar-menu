@@ -51,8 +51,23 @@ working files stay outside it.
   - Ties are shuffled (`rankShuffled`), so the same answer twice does not always give the same
     order, while the taste and strength filters stay hard.
   - Whisky Pick matches on each bottle's `notes` (peat / sherry / vanilla / japanese), written
-    from the cask and origin — never from stray words in the tasting prose. Where a bottle has a
-    published distillery profile, the score inside that filter comes from the NESSIE 12-axis
+    from the cask and origin — never from stray words in the tasting prose. The aroma question
+    asks six things and each one is a **hard filter**, so tapping 셰리 can never return a smoky
+    dram:
+    - **피트·스모키** (`peat`) — every peated bottle, and the clean bourbon/refill-cask peat
+      stands ahead of the peat & sherry ones (a tier, not a hint: no sherry-finished smoke bomb
+      jumps in front of a clean Islay peat).
+    - **셰리** (`sherry`) — sherry / port / sweet-wine cask and **no peat at all**.
+    - **피트 & 셰리** (`peat_sherry`) — only the bottles that carry both at once (Highland Park
+      12, Lagavulin 16, Benromach, Kilchoman Sanaig, Johnnie Walker Blue, MacNair's Lum Reek and
+      the 피트&셰리 tasting set), and never a set or a dram from one side only.
+    - **바닐라·꿀** (`vanilla`) — bourbon-cask character, never a peated dram.
+    - **일본 위스키** (`japanese`) and **상관없음** (`any`).
+    The reason line under each pour uses the chosen family's own word (`traitWords.peat_sherry`),
+    so a peat & sherry bottle reads "피트·셰리", not the same thing twice. A combination that
+    truly holds nothing shows the `empty` message instead of quietly widening the filter.
+    Where a bottle has a published distillery profile, the score inside that filter comes from the
+    NESSIE 12-axis
     tasting vectors (body, sweetness, smoky, medicinal, tobacco, honey, spicy, winey, nutty,
     malty, fruity, floral — 0…4) taken from `cuducos/whiskyton` (MIT; University of Strathclyde /
     WhiskyClassified data). Those numbers stay inside `WHISKY_VECTORS` in `app.js` and are never

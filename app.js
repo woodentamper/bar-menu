@@ -726,6 +726,20 @@
      printed on the menu; nothing is inferred from stray words in the tasting prose. */
   const TRAIT_KEYS = ["peat", "sherry", "vanilla", "japanese"];
 
+  /* the aroma answers and the traits each one promises. `셰리` and `피트 & 셰리` are two
+     different questions: a guest who taps 셰리 must never get a smoky dram back, and one
+     who taps 피트 & 셰리 wants only the bottles that carry both at once. */
+  const STYLE_TRAITS = {
+    peat: ["peat"],
+    sherry: ["sherry"],
+    peat_sherry: ["peat", "sherry"],
+    vanilla: ["vanilla"],
+    japanese: ["japanese"],
+  };
+  /* a clean bourbon/refill-cask peat stands ahead of a sherry-finished smoke bomb when
+     피트·스모키 is asked for; the tier sits far above any taste score, so it always wins */
+  const PEAT_TIER = 1000;
+
   function whiskyProfile(it) {
     if (it._wp) return it._wp;
     const list = Array.isArray(it.notes) ? it.notes : [];
@@ -814,7 +828,12 @@
     let s = 0;
     const tr = sel.style;
     if (tr && tr !== "any") {
-      if (tr === "japanese") {
+      if (tr === "peat") {
+        // the clean peat first, the peat & sherry bottles after them
+        s += (p.traits.sherry ? 0 : PEAT_TIER) + (p.vec ? STYLE_AXIS.peat(p.vec) : 4);
+      } else if (tr === "peat_sherry") {
+        s += PEAT_TIER + (p.vec ? STYLE_AXIS.peat(p.vec) : 4);
+      } else if (tr === "japanese") {
         s += p.traits.japanese ? 8 : -3;
       } else if (p.vec) {
         s += STYLE_AXIS[tr](p.vec);
@@ -868,16 +887,33 @@
     let pool = whiskyCandidates();
     const form = sel.form;
     if (form && form !== "any") pool = pool.filter((it) => whiskyProfile(it).form === form);
-    // a chosen aroma keeps only whiskies that actually carry it — a peated dram is no
-    // answer to "vanilla & honey", and a Scottish set is no answer to "Japanese whisky"
-    if (sel.style && sel.style !== "any") {
-      if (sel.style === "japanese") {
-        const jp = pool.filter((it) => whiskyProfile(it).traits.japanese > 0);
-        if (jp.length) pool = jp;
-      } else {
-        const matched = pool.filter((it) => (whiskyProfile(it).traits[sel.style] || 0) > 0);
-        if (matched.length) pool = matched;
-      }
+    /* the aroma answer is a hard filter, never a hint:
+       · sherry → sherry/wine-cask whisky with NO peat, so nothing smoky slips in
+       · peat → every peated bottle, the clean peat ahead of the peat & sherry ones
+       · peat_sherry → only the bottles that carry both at once
+       · vanilla → bourbon-cask character, never a peated dram
+       · japanese → Japan only
+       A combination that truly holds nothing says so instead of silently widening. */
+    const style = sel.style && sel.style !== "any" ? sel.style : null;
+    if (style === "japanese") {
+      pool = pool.filter((it) => whiskyProfile(it).traits.japanese > 0);
+    } else if (style === "sherry") {
+      pool = pool.filter((it) => {
+        const tr = whiskyProfile(it).traits;
+        return tr.sherry > 0 && tr.peat === 0;
+      });
+    } else if (style === "peat_sherry") {
+      pool = pool.filter((it) => {
+        const tr = whiskyProfile(it).traits;
+        return tr.peat > 0 && tr.sherry > 0;
+      });
+    } else if (style === "peat") {
+      pool = pool.filter((it) => whiskyProfile(it).traits.peat > 0);
+    } else if (style === "vanilla") {
+      pool = pool.filter((it) => {
+        const tr = whiskyProfile(it).traits;
+        return tr.vanilla > 0 && tr.peat === 0;
+      });
     }
     if (sel.body && sel.body !== "any") {
       const band = pool.filter((it) => whiskyProfile(it).body === sel.body);
@@ -943,9 +979,15 @@
     const p = whiskyProfile(it);
     const out = [];
     const order = [];
-    if (sel.style && sel.style !== "any" && p.traits[sel.style] > 0) order.push(sel.style);
+    const style = sel.style && sel.style !== "any" ? sel.style : null;
+    const covered = style ? (STYLE_TRAITS[style] || [style]) : [];
+    // the chosen smell leads the line as its own family word ("peat & sherry", never
+    // "peat & smoke · sherry & dried fruit" saying the same thing twice)
+    if (style && covered.every((k) => p.traits[k] > 0)) order.push(style);
     Object.entries(p.traits).sort((a, b) => b[1] - a[1])
-      .forEach(([k, v]) => { if (v > 0 && !order.includes(k)) order.push(k); });
+      .forEach(([k, v]) => {
+        if (v > 0 && !order.includes(k) && !covered.includes(k)) order.push(k);
+      });
     order.slice(0, 2).forEach((k) => out.push(t8(cfg.traitWords[k])));
     const abvText = abvLabel(it.abv);
     if (abvText) out.push(abvText);
