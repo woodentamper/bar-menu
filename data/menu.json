@@ -4949,7 +4949,7 @@
    "name": "Hibiki Blender's Choice",
    "abv": "43%",
    "style": "Single malt whisky",
-   "price": 35000,
+   "price": 32000,
    "price_30": null,
    "origin": "Japan / blended whisky",
    "rec": true,
@@ -4960,7 +4960,8 @@
     "japan"
    ],
    "note": "Soft, subtle fruit with a touch of wine-cask sweetness — Hibiki's upper-tier blend.",
-   "price_label": "15 ml",
+   "price_label": "30 ml",
+   "source": "owner",
    "ko": {
     "name": "히비키 블렌더스 초이스",
     "lines": [
@@ -4974,7 +4975,7 @@
    "name": "Hakushu Japanese Forest Bittersweet Edition",
    "abv": "43%",
    "style": "Single malt whisky",
-   "price": 35000,
+   "price": 32000,
    "price_30": null,
    "origin": "Japan / single malt whisky",
    "rec": false,
@@ -4985,7 +4986,8 @@
     "japan"
    ],
    "note": "Forest air, a faint smokiness, and a bitter-sweetness that lingers.",
-   "price_label": "15 ml",
+   "price_label": "30 ml",
+   "source": "owner",
    "ko": {
     "name": "하쿠슈 재패니즈 포레스트 비터스윗 에디션",
     "lines": [
