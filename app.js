@@ -213,7 +213,7 @@
     if (it.price_30 || it.second_price) {
       return `${money(it.price)}${it.price_label ? `<small>${esc(priceLabel(it.price_label))}</small>` : ""}`;
     }
-    if (it.price_label && !SPIRIT_SECTIONS.has(it.section)) {
+    if (it.price_label && (!SPIRIT_SECTIONS.has(it.section) || !/^15 ml$/.test(it.price_label))) {
       return `${money(it.price)}<small>${esc(priceLabel(it.price_label))}</small>`;
     }
     if (it.price_label && /drams/.test(it.price_label)) {
