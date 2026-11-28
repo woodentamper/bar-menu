@@ -715,9 +715,9 @@
     let s = 0;
     const st = sel.strength;
     if (st && st !== "any") {
-      if (st === p.strength) s += 6;
-      else if ((NEAR_STRENGTH[st] || []).includes(p.strength)) s += 1.5;
-      else s -= 4;
+      if (st === p.strength) s += 14;
+      else if ((NEAR_STRENGTH[st] || []).includes(p.strength)) s += 1;
+      else s -= 12;
     }
     const fl = sel.taste;
     if (fl && fl !== "any") {
@@ -725,7 +725,7 @@
       s += n > 0 ? 5 + Math.min(3, n) : -1.5;
     }
     const sty = sel.style;
-    if (sty && sty !== "any") s += sty === p.style ? 5 : -2;
+    if (sty && sty !== "any") s += sty === p.style ? 4 : -2.5;
     if (it.rec) s += 0.6;
     if (it.flag === "Signature") s += 0.4;
     return s;
@@ -739,12 +739,62 @@
       const n = p.traits[tr] || 0;
       s += n > 0 ? 4 + Math.min(4, n) : -3;
     }
+    // heavy peat covers the gentle notes: a smoke bomb is no answer to "vanilla & honey"
+    if (tr === "vanilla" && p.traits.peat >= 3) s -= 4;
     const body = sel.body;
-    if (body && body !== "any") s += body === p.body ? 4 : -1.5;
+    if (body && body !== "any") s += body === p.body ? 5 : -2;
     const form = sel.form;
-    if (form && form !== "any") s += form === p.form ? 5 : -3;
+    if (form && form !== "any") s += form === p.form ? 6 : -4;
     if (it.rec) s += 0.5;
     return s;
+  }
+
+  /* the answer to the style/form question is a filter, not a preference:
+     "a tasting set" should never come back with single drams and vice versa */
+  function pickResults(kind, sel, cfg) {
+    const cands = kind === "cocktail" ? cocktailCandidates() : whiskyCandidates();
+    const passes = (it) => {
+      if (kind === "cocktail") {
+        const sty = sel.style;
+        return !sty || sty === "any" || cockProfile(it).style === sty;
+      }
+      const form = sel.form;
+      return !form || form === "any" || whiskyProfile(it).form === form;
+    };
+    let pool = cands.filter(passes);
+    if (!pool.length) pool = cands;
+    // strength means what it says: keep the chosen band when at least two drinks sit in it
+    if (kind === "cocktail" && sel.strength && sel.strength !== "any") {
+      const band = pool.filter((it) => cockProfile(it).strength === sel.strength);
+      const near = pool.filter((it) => (NEAR_STRENGTH[sel.strength] || []).includes(cockProfile(it).strength));
+      if (band.length >= 3) pool = band;
+      else if (band.length) pool = band.concat(near);
+    }
+    if (kind === "whisky" && sel.body && sel.body !== "any") {
+      const band = pool.filter((it) => whiskyProfile(it).body === sel.body);
+      const other = pool.filter((it) => whiskyProfile(it).body !== sel.body);
+      if (band.length >= 3) pool = band;
+      else if (band.length) pool = band.concat(other);
+    }
+    // a chosen aroma keeps only whiskies that actually carry it, when enough do
+    if (kind === "whisky" && sel.style && sel.style !== "any") {
+      const matched = pool.filter((it) => (whiskyProfile(it).traits[sel.style] || 0) > 0);
+      if (matched.length >= 2) pool = matched;
+    }
+    const scored = pool.map((it) => ({
+      it, s: kind === "cocktail" ? scoreCocktail(it, sel) : scoreWhisky(it, sel),
+    }));
+    scored.sort((a, b) => b.s - a.s);
+    const out = [];
+    const seen = new Set();
+    for (const { it } of scored) {
+      const key = norm(itemName(it));
+      if (seen.has(key)) continue;          // the same whisky can sit under two ids
+      seen.add(key);
+      out.push(it);
+      if (out.length >= (cfg.limit || 4)) break;
+    }
+    return out;
   }
 
   function reasonCocktail(it, sel, cfg) {
@@ -797,14 +847,9 @@
     if (!answered) {
       body = `<p class="pick-hint">${esc(t8(cfg.hint))}</p>`;
     } else {
-      const cands = kind === "cocktail" ? cocktailCandidates() : whiskyCandidates();
-      const scored = cands.map((it) => ({
-        it, s: kind === "cocktail" ? scoreCocktail(it, sel) : scoreWhisky(it, sel),
-      }));
-      scored.sort((a, b) => b.s - a.s);
-      const top = scored.slice(0, cfg.limit || 4);
+      const top = pickResults(kind, sel, cfg);
       body = `<p class="pick-count">${esc(t8(cfg.count).replace("{n}", top.length))}</p>
-        <div class="items pick-items">${top.map(({ it }) => itemHTML(it, {
+        <div class="items pick-items">${top.map((it) => itemHTML(it, {
           reason: kind === "cocktail" ? reasonCocktail(it, sel, cfg) : reasonWhisky(it, sel, cfg),
           noRec: false,
         })).join("")}</div>`;
