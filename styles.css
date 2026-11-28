@@ -881,7 +881,7 @@ html[data-theme="light"] .pdf-btn:hover { color: #FFFDF8; }
   .grp-head { padding-left: 24px; padding-right: 24px; }
   .group-head { padding-left: 24px; padding-right: 24px; }
   .pdf-strip { padding-left: 24px; padding-right: 24px; }
-  .guide-links { padding-left: 24px; padding-right: 24px; max-width: 560px; }
+  .guide-links { padding-left: 24px; padding-right: 24px; }
   .mark { font-size: 28px; }
   .sec-head h2 { font-size: 28px; }
   .name { font-size: 19px; }
