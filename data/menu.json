@@ -17,6 +17,7 @@
    "id": "all",
    "label": "All",
    "sections": [
+    "event",
     "signature",
     "long",
     "short",
@@ -40,14 +41,26 @@
     "food"
    ],
    "curated": false,
-   "info": true
+   "info": true,
+   "label_ko": "전체"
+  },
+  {
+   "id": "event",
+   "label": "Event",
+   "sections": [
+    "event"
+   ],
+   "curated": false,
+   "info": false,
+   "label_ko": "이벤트"
   },
   {
    "id": "best",
    "label": "Best",
    "sections": [],
    "curated": true,
-   "info": false
+   "info": false,
+   "label_ko": "베스트"
   },
   {
    "id": "signatures",
@@ -56,7 +69,8 @@
     "signature"
    ],
    "curated": false,
-   "info": false
+   "info": false,
+   "label_ko": "시그니처"
   },
   {
    "id": "cocktails",
@@ -70,7 +84,8 @@
     "wine"
    ],
    "curated": false,
-   "info": false
+   "info": false,
+   "label_ko": "칵테일"
   },
   {
    "id": "whisky",
@@ -90,7 +105,8 @@
     "traditional"
    ],
    "curated": false,
-   "info": false
+   "info": false,
+   "label_ko": "위스키"
   },
   {
    "id": "tasting",
@@ -99,7 +115,8 @@
     "tasting_set"
    ],
    "curated": false,
-   "info": false
+   "info": false,
+   "label_ko": "테이스팅 세트"
   },
   {
    "id": "coffee",
@@ -109,7 +126,8 @@
     "mocktail"
    ],
    "curated": false,
-   "info": false
+   "info": false,
+   "label_ko": "커피·논알콜"
   },
   {
    "id": "food",
@@ -118,156 +136,260 @@
     "food"
    ],
    "curated": false,
-   "info": true
+   "info": true,
+   "label_ko": "푸드·안내"
   }
  ],
  "sections": [
+  {
+   "id": "event",
+   "tab": "event",
+   "title": "Japanese Spirits Selection",
+   "subtitle": "Limited-time Japanese Spirits Selection — available while stocks last.",
+   "note": null,
+   "ko": {
+    "title": "일본 스피릿 셀렉션",
+    "subtitle": "기간 한정 일본 스피릿 셀렉션 — 재고 소진 시 종료됩니다."
+   }
+  },
   {
    "id": "signature",
    "tab": "signatures",
    "title": "Signature Cocktails",
    "subtitle": "Developed at woodenTAMPER — you won't find these anywhere else",
-   "note": "◆ = about the strength of one shot of soju"
+   "note": "◆ = about the strength of one shot of soju",
+   "ko": {
+    "title": "시그니처 칵테일",
+    "subtitle": "우든탬퍼가 개발한, 오직 여기에서만 마실 수 있는 칵테일",
+    "note": "◆ = 소주 1잔과 같은 강도"
+   }
   },
   {
    "id": "long",
    "tab": "cocktails",
    "title": "Long Drinks",
    "subtitle": "A lighter, lower-strength cocktail",
-   "note": null
+   "note": null,
+   "ko": {
+    "title": "롱 드링크",
+    "subtitle": "상대적으로 알코올 도수가 낮은 칵테일입니다"
+   }
   },
   {
    "id": "short",
    "tab": "cocktails",
    "title": "Short Drinks",
    "subtitle": "A stronger cocktail, served short",
-   "note": "◆ = about the strength of one shot of soju"
+   "note": "◆ = about the strength of one shot of soju",
+   "ko": {
+    "title": "숏 드링크",
+    "subtitle": "상대적으로 알코올 도수가 높은 칵테일입니다",
+    "note": "◆ = 소주 1잔과 같은 강도"
+   }
   },
   {
    "id": "highball",
    "tab": "cocktails",
    "title": "Highballs",
    "subtitle": "Spirit plus mixer — around 4% ABV and easy to drink",
-   "note": "Soda > dry highball  /  Tonic > bright highball  /  Ginger ale > cocktail-like highball"
+   "note": "Soda > dry highball  /  Tonic > bright highball  /  Ginger ale > cocktail-like highball. Want a different spirit? We'll make your highball with anything we have.",
+   "ko": {
+    "title": "하이볼",
+    "subtitle": "기주 + 탄산수 — 약 4% 정도의 도수로 마시기 편한 술",
+    "note": "탄산수 > 드라이 하이볼 / 토닉 > 밝은 하이볼 / 진저에일 > 칵테일 같은 하이볼. 다른 술로 원하신다면, 그 술로도 하이볼로 만들어 드립니다."
+   }
   },
   {
    "id": "mocktail",
    "tab": "cocktails",
    "title": "Mocktails",
    "subtitle": "Cocktails with no alcohol at all",
-   "note": null
+   "note": null,
+   "ko": {
+    "title": "논알콜 칵테일",
+    "subtitle": "알코올이 전혀 들어가지 않은 칵테일"
+   }
   },
   {
    "id": "coffee",
    "tab": "coffee",
    "title": "Coffee",
    "subtitle": "Order a coffee to drink in and the second Americano or tea is on the house",
-   "note": "Takeaway orders don't earn stamps."
+   "note": "Takeaway orders don't earn stamps.",
+   "ko": {
+    "title": "커피",
+    "subtitle": "매장에서 드시면 아메리카노 또는 티 한 잔을 더 드립니다",
+    "note": "테이크아웃은 스탬프 적립이 되지 않습니다."
+   }
   },
   {
    "id": "beer",
    "tab": "cocktails",
    "title": "Beer",
    "subtitle": "A drink made by fermenting grain — barley, wheat and the like",
-   "note": null
+   "note": null,
+   "ko": {
+    "title": "맥주",
+    "subtitle": "곡물(보리, 밀 등)을 발효시켜 만든 술"
+   }
   },
   {
    "id": "wine",
    "tab": "cocktails",
    "title": "Wine",
    "subtitle": "A drink made by fermenting grapes — by the bottle",
-   "note": null
+   "note": null,
+   "ko": {
+    "title": "와인",
+    "subtitle": "포도를 발효시켜 만든 술 — 병으로 제공됩니다"
+   }
   },
   {
    "id": "tasting_set",
    "tab": "tasting",
    "title": "Whisky Tasting Sets",
    "subtitle": "New to whisky? This is a good place to start.",
-   "note": "Tasting sets are served neat only. On the rocks is available for single drams only."
+   "note": "Tasting sets are served neat only. On the rocks is available for single drams only.",
+   "ko": {
+    "title": "위스키 테이스팅 세트",
+    "subtitle": "위스키가 처음이라면, 이곳에서 시작해보세요",
+    "note": "테이스팅 세트는 니트로만 제공됩니다. 온더락은 싱글 드램 주문 시 가능합니다."
+   }
   },
   {
    "id": "blended",
    "tab": "whisky",
    "title": "Blended Whisky (Scotch)",
    "subtitle": "Whiskies from different distilleries, blended together",
-   "note": null
+   "note": null,
+   "ko": {
+    "title": "블렌디드 위스키",
+    "subtitle": "각기 다른 증류소에서 생산된 위스키를 블렌딩한 위스키"
+   }
   },
   {
    "id": "single_malt",
    "tab": "whisky",
    "title": "Single Malt Whisky (Scotch)",
    "subtitle": "Made only from malted barley at a single distillery",
-   "note": "15 ml is a single dram. A 30 ml price is shown where you can order a double."
+   "note": "15 ml is a single dram. A 30 ml price is shown where you can order a double.",
+   "ko": {
+    "title": "싱글 몰트 위스키 (스카치)",
+    "subtitle": "싱글 증류소에서 몰트보리만을 사용해 만든 위스키",
+    "note": "15ml는 한 드램입니다. 30ml 가격이 표시된 위스키는 더블로 주문하실 수 있습니다."
+   }
   },
   {
    "id": "single_malt_other",
    "tab": "whisky",
    "title": "Single Malt from Other Countries",
    "subtitle": "Taiwan, Japan, Australia, India",
-   "note": null
+   "note": null,
+   "ko": {
+    "title": "그 외 다른 지역 싱글 몰트",
+    "subtitle": "대만, 일본, 호주, 인도"
+   }
   },
   {
    "id": "bourbon",
    "tab": "whisky",
    "title": "Bourbon Whisky (American)",
    "subtitle": "Whisky made with at least 51% corn",
-   "note": null
+   "note": null,
+   "ko": {
+    "title": "버번 위스키 (미국)",
+    "subtitle": "옥수수를 51% 이상 사용한 위스키"
+   }
   },
   {
    "id": "rye",
    "tab": "whisky",
    "title": "Rye Whisky (American)",
    "subtitle": "Whisky made with at least 51% rye",
-   "note": null
+   "note": null,
+   "ko": {
+    "title": "라이 위스키 (미국)",
+    "subtitle": "호밀을 51% 이상 사용한 위스키"
+   }
   },
   {
    "id": "limited",
    "tab": "whisky",
    "title": "Limited Whisky",
    "subtitle": "Gone when it's gone — each batch tastes a little different",
-   "note": null
+   "note": null,
+   "ko": {
+    "title": "한정판 위스키",
+    "subtitle": "언제 없어질지 모르는 위스키 — 배치마다 맛이 조금씩 다릅니다"
+   }
   },
   {
    "id": "cognac",
    "tab": "whisky",
    "title": "Cognac",
-   "subtitle": "Wine distilled in the Cognac region of France (grades run VS – VSOP – Napoléon – XO)",
-   "note": null
+   "subtitle": "Wine distilled in the Cognac region of France",
+   "note": "Grades run VS (at least 2 years) · VSOP (4 years) · Napoléon (6 years) · XO (10 years)",
+   "ko": {
+    "title": "꼬냑",
+    "subtitle": "프랑스 꼬냑 지방에서 와인을 증류한 술",
+    "note": "등급: VS(2년 이상) · VSOP(4년) · 나폴레옹(6년) · XO(10년)"
+   }
   },
   {
    "id": "rum",
    "tab": "whisky",
    "title": "Rum",
    "subtitle": "A spirit distilled from fermented sugarcane juice or molasses",
-   "note": null
+   "note": null,
+   "ko": {
+    "title": "럼",
+    "subtitle": "사탕수수 즙이나 당밀을 발효시켜 증류한 술"
+   }
   },
   {
    "id": "tequila",
    "tab": "whisky",
    "title": "Tequila",
-   "subtitle": "A spirit from Mexico, named after the town of Tequila in Jalisco",
-   "note": null
+   "subtitle": "A spirit from Mexico, named after the town of Tequila in the state of Jalisco",
+   "note": "Agave spirits are commonly called tequila, but the general name for them is mezcal, and only mezcal made from blue agave (Agave tequilana), the agave also called tequila agave, is tequila — and only when it is made around Guadalajara, Jalisco. Everything else stays mezcal.",
+   "ko": {
+    "title": "데킬라",
+    "subtitle": "멕시코 할리스코주 테킬라 마을에서 이름이 유래한 술",
+    "note": "아가베 증류주를 흔히 데킬라라고 부르지만, 일반적인 이름은 메스칼입니다. 블루 아가베(Agave tequilana)로 만들어 할리스코 과달라하라 근처에서 생산된 것만 데킬라이고, 나머지는 모두 메스칼입니다."
+   }
   },
   {
    "id": "vodka",
    "tab": "whisky",
    "title": "Vodka",
-   "subtitle": "Distilled and filtered until colourless, tasteless and odourless",
-   "note": null
+   "subtitle": "Starch or sugar is saccharified and fermented into a wash, then distilled and filtered repeatedly until the spirit is colourless, tasteless and odourless — that is vodka.",
+   "note": null,
+   "ko": {
+    "title": "보드카",
+    "subtitle": "녹말이나 당을 당화·발효해 만든 술을 여러 번 증류·여과해 색과 맛, 냄새가 없는 술"
+   }
   },
   {
    "id": "traditional",
    "tab": "whisky",
    "title": "Traditional (Korea)",
    "subtitle": "A spirit distilled in Korea",
-   "note": null
+   "note": null,
+   "ko": {
+    "title": "전통주",
+    "subtitle": "우리나라에서 증류한 술"
+   }
   },
   {
    "id": "food",
    "tab": "food",
    "title": "Side Menu",
    "subtitle": "You can order these after your drinks",
-   "note": null
+   "note": null,
+   "ko": {
+    "title": "사이드 메뉴",
+    "subtitle": "음료 주문 후에 추가로 주문하실 수 있습니다"
+   }
   }
  ],
  "best": {
@@ -330,7 +452,16 @@
      }
     ]
    }
-  ]
+  ],
+  "ko": {
+   "title": "우든탬퍼 베스트 콜렉션",
+   "subtitle": "처음이라면, 여기에서 골라보세요. 가장 인기 있는 메뉴들입니다.",
+   "groups": [
+    "★ 칵테일 추천 베스트 5",
+    "★ 위스키 추천 베스트 3",
+    "★ 우든탬퍼 시그니처 베스트 3"
+   ]
+  }
  },
  "info": [
   {
@@ -340,7 +471,15 @@
     "19:30 – 03:00, every night.",
     "Days off are announced on NAVER Maps.",
     "Before bar hours, we run daytime classes in hand drip, latte art, espresso, cocktails and whisky, among others. (Class inquiries: DM @bar_wdtp on Instagram)"
-   ]
+   ],
+   "ko": {
+    "title": "영업 시간",
+    "lines": [
+     "매일 19:30 – 03:00.",
+     "휴무는 네이버지도에 공지하고 있습니다.",
+     "바 영업 전 낮에는 핸드드립, 라떼아트, 에스프레소 추출, 칵테일, 위스키 클래스 등을 운영합니다. (클래스 문의: 인스타그램 @bar_wdtp DM)"
+    ]
+   }
   },
   {
    "id": "story",
@@ -348,7 +487,14 @@
    "lines": [
     "woodenTAMPER is a place that gives you room to breathe at the end of a long day — a warm, unhurried distance where you can focus on your own time and conversation.",
     "The room is filled with classic jazz from the 1950s and 60s. Let the night deepen with woodenTAMPER's playlist."
-   ]
+   ],
+   "ko": {
+    "title": "공간 소개",
+    "lines": [
+     "우든탬퍼는 지친 하루의 끝에 오롯이 나만의 시간과 대화에 집중할 수 있도록 아늑한 거리감을 선물하는 공간입니다.",
+     "이 공간은 50~60년대 클래식 재즈로 채워져 있습니다. 우든탬퍼의 선곡과 함께 깊어가는 밤을 즐겨보세요."
+    ]
+   }
   },
   {
    "id": "food-policy",
@@ -357,7 +503,15 @@
     "For food we have cheese oven spaghetti, french fries, nachos, popcorn and more.",
     "★ You're welcome to bring your own food, or have something delivered ★",
     "To keep things pleasant for the next table, please go easy on strongly scented food."
-   ]
+   ],
+   "ko": {
+    "title": "먹거리",
+    "lines": [
+     "먹거리는 치즈오븐스파게티, 감자튀김, 나초, 팝콘 등이 준비되어 있습니다.",
+     "★ 원하시는 먹거리를 가져오셔도 되고, 배달 받으셔도 됩니다 ★",
+     "옆 자리 분들의 즐거운 시간을 위해 향이 심한 안주류는 양해 부탁드립니다."
+    ]
+   }
   },
   {
    "id": "stamps",
@@ -366,7 +520,15 @@
     "One stamp per drink, one per glass of alcohol.",
     "Collect six stamps and get ★₩10,000 off★ the bill :)",
     "Six stamps also earn you [ A Mountain of Popcorn ] on us."
-   ]
+   ],
+   "ko": {
+    "title": "쿠폰을 모아보세요",
+    "lines": [
+     "음료 1잔에 도장 1개, 술 1잔에 도장 1개.",
+     "도장 6개를 찍으시면 계산하실 때 ★1만원 할인★ 해드립니다 :)",
+     "도장 6개를 모으면 [산더미 팝콘]도 드립니다."
+    ]
+   }
   },
   {
    "id": "review",
@@ -374,7 +536,14 @@
    "lines": [
     "Leave a review with your receipt and we'll add a side — [ A Mountain of Popcorn ].",
     "Pay first, leave your review with that receipt, and it's served right away."
-   ]
+   ],
+   "ko": {
+    "title": "리뷰를 남겨주시면 팝콘을 드립니다",
+    "lines": [
+     "영수증 인증 리뷰를 써주시면 사이드메뉴 [산더미 팝콘]을 하나 드립니다.",
+     "선결제 후 받은 영수증으로 리뷰를 남겨주시면 바로 제공됩니다."
+    ]
+   }
   },
   {
    "id": "coffee",
@@ -383,7 +552,36 @@
     "Coffee is available any time we're open :)",
     "When you order coffee to drink in, you can have a second Americano or tea on the house.",
     "Takeaway orders don't earn stamps. Decaf available."
-   ]
+   ],
+   "ko": {
+    "title": "커피는 영업시간 내 언제든",
+    "lines": [
+     "영업시간 안에 언제든 커피 주문 가능합니다 :)",
+     "매장에서 드시면 아메리카노 또는 티 한 잔을 더 드립니다.",
+     "테이크아웃은 스탬프 적립이 되지 않습니다. 디카페인 가능합니다."
+    ]
+   }
+  },
+  {
+   "id": "whisky-start",
+   "title": "New to Whisky? Start Here",
+   "lines": [
+    "◎ Start soft and sweet → Starter Set [ Glenmorangie 12 The Original, Glenfiddich 15, Macallan 12 Double Cask ]",
+    "◎ Curious about smoke? → Peat Set [ Ardbeg 10, Laphroaig Quarter Cask, Kilchoman Sanaig ]",
+    "◎ Curious about deep, sweet sherry casks? → Sherry Set [ Macallan 12 Double Cask, GlenAllachie 12, Dalmore 12 ]",
+    "◎ Want smoke and sweetness together? → Peat & Sherry Set [ Highland Park 12, Benromach 10, Kilchoman Sanaig ]",
+    "◎ Too pricey by the bottle, but you'd like a taste? → Kavalan Solist Oloroso CS 15 ml ₩21,000 / Octomore 15 ml ₩30,000 / Johnnie Walker Blue 30 ml ₩50,000"
+   ],
+   "ko": {
+    "title": "위스키가 처음이라면",
+    "lines": [
+     "◎ 부드럽고 달콤하게 시작하고 싶다면 → 입문세트 [글렌모렌지 12 디 오리지널, 글렌피딕 15, 맥켈란 12 더블 캐스크]",
+     "◎ 스모키한 향이 궁금하다면 → 피트세트 [아드벡 10, 라프로익 쿼터캐스크, 킬호만 사닉]",
+     "◎ 달콤하고 진한 셰리 캐스크가 궁금하다면 → 셰리세트 [맥켈란 12 더블 캐스크, 글렌알라키 12, 달모어 12]",
+     "◎ 스모키함과 달콤함을 같이 느껴보고 싶다면 → 피트&셰리세트 [하이랜드파크 12, 벤로막 10, 킬호만 사닉]",
+     "◎ 병으로 사긴 부담스럽지만 한 번 경험해보고 싶은 위스키는 → 카발란 솔리스트 올로로쏘 CS 15ml 21,000원 / 옥토모어 15ml 30,000원 / 조니워커 블루 30ml 50,000원"
+    ]
+   }
   },
   {
    "id": "how-to-order-whisky",
@@ -418,7 +616,41 @@
      ]
     }
    ],
-   "note": "Whisky is a distilled spirit, matured for years in oak casks. That slow maturation is what gives each whisky its range of aroma and flavour. Whisky is best not rushed — sip slowly, and the aromas and flavours open up properly."
+   "note": "Whisky is a distilled spirit, matured for years in oak casks. That slow maturation is what gives each whisky its range of aroma and flavour. Whisky is best not rushed — sip slowly, and the aromas and flavours open up properly.",
+   "ko": {
+    "title": "위스키 주문하는 방법",
+    "steps": [
+     {
+      "n": "1",
+      "title": "니트로 주세요 (Neat)",
+      "lines": [
+       "위스키 맛을 원액 그대로 즐기고 싶을 때",
+       "위스키의 향과 맛을 제일 잘 즐길 수 있는 방법입니다",
+       "위스키 전용 잔에 제공됩니다"
+      ]
+     },
+     {
+      "n": "2",
+      "title": "온 더 락으로 주세요 (On the rocks)",
+      "lines": [
+       "위스키를 편하게 즐기고 싶을 때",
+       "향과 맛이 순해져서 마시기 편해집니다",
+       "큰 얼음 위에 위스키가 부어져서 나갑니다"
+      ]
+     },
+     {
+      "n": "3",
+      "title": "하이볼로 주세요 (Highball)",
+      "lines": [
+       "위스키를 편하게 즐기고 싶을 때",
+       "온더락에 비해서 더 향과 맛이 순해져서 마시기 편해집니다",
+       "얼음에 위스키를 붓고, 그 위에 향이 없는 탄산수를 부어서 나갑니다",
+       "위스키 원액에 비해서 향과 맛, 질감은 떨어지지만, 시원하게 들이키고 싶을 때 아주 좋습니다."
+      ]
+     }
+    ],
+    "note": "위스키는 증류주로, 오랜 시간 오크통에서 숙성시켜 만드는 술입니다. 오랜 숙성 기간을 거치면서 다양한 향과 맛을 가지게 됩니다. 빠르게 마시기보다 향과 맛을 천천히 음미하며 마실 때 진정으로 즐길 수 있습니다."
+   }
   },
   {
    "id": "how-to-read",
@@ -429,7 +661,17 @@
     "Prices are in Korean won (₩). Whiskies are priced per 15 ml; a 30 ml price is shown where you can order a double.",
     "Highballs: choose soda (dry), tonic (bright) or ginger ale (cocktail-like).",
     "Tasting sets are served neat only. On the rocks is available for single drams only."
-   ]
+   ],
+   "ko": {
+    "title": "메뉴 읽는 법",
+    "lines": [
+     "◆ = 소주 1잔과 같은 강도입니다.",
+     "★ 표시는 추천 메뉴입니다.",
+     "가격은 원(₩)입니다. 위스키는 15ml 기준이며, 30ml 가격이 표시된 경우 더블로 주문하실 수 있습니다.",
+     "하이볼은 탄산수(드라이), 토닉(밝은 맛), 진저에일(칵테일 같은 맛) 중에서 선택하실 수 있습니다.",
+     "테이스팅 세트는 니트로만 제공되며, 온더락은 싱글 드램 주문 시 가능합니다."
+    ]
+   }
   },
   {
    "id": "find-us",
@@ -439,7 +681,15 @@
     "서울특별시 강서구 강서로29길 11, 1층 101호",
     "Instagram @bar_wdtp  ·  +82 10-3365-9517",
     "woodenTAMPER — BAR & Coffee"
-   ]
+   ],
+   "ko": {
+    "title": "찾아오시는 길",
+    "lines": [
+     "서울특별시 강서구 강서로29길 11, 1층 101호",
+     "인스타그램 @bar_wdtp  ·  +82 10-3365-9517",
+     "우든탬퍼 — BAR & Coffee"
+    ]
+   }
   }
  ],
  "items": [
@@ -469,7 +719,13 @@
     "best seller",
     "sweet",
     "fragrant"
-   ]
+   ],
+   "ko": {
+    "name": "들 꽃",
+    "lines": [
+     "버번, 진, 꿀과 여러 허브로 만들어진 드람뷔, 엘더플라워 시럽, 레몬즙이 들어가는 들 꽃 향이 솔솔 나는 칵테일 :)"
+    ]
+   }
   },
   {
    "id": "sig-fruity-paradise",
@@ -493,7 +749,13 @@
     "fruity",
     "sweet",
     "tropical"
-   ]
+   ],
+   "ko": {
+    "name": "프루티 파라다이스",
+    "lines": [
+     "보드카, 리치맛 리큐르 콰이페, 코코넛향 럼 말리부, 오렌지주스, 라임주스가 들어가는 과일 향이 흠뻑 나는 칵테일"
+    ]
+   }
   },
   {
    "id": "sig-blush",
@@ -512,7 +774,13 @@
     "sweet",
     "bitter",
     "fruity"
-   ]
+   ],
+   "ko": {
+    "name": "블러시",
+    "lines": [
+     "살짝 얼굴이 붉어질 만큼의, 상큼하고 사랑스러운 새콤달콤한 쌉쌀함."
+    ]
+   }
   },
   {
    "id": "sig-young-rose",
@@ -533,7 +801,13 @@
     "fragrant",
     "sweet",
     "low alcohol"
-   ]
+   ],
+   "ko": {
+    "name": "영 로즈",
+    "lines": [
+     "엑스레이티드, 리몬첼로, 아페롤 세가지 리큐르가 들어가는 향긋하고 달콤한, 어린 장미 빛깔 칵테일 입니다."
+    ]
+   }
   },
   {
    "id": "sig-honghak",
@@ -557,7 +831,13 @@
     "tropical",
     "sweet",
     "fruity"
-   ]
+   ],
+   "ko": {
+    "name": "홍학",
+    "lines": [
+     "말리부와 럼, 라임주스, 그레나딘 시럽으로 만든 휴양지 해변이 생각나는 칵테일"
+    ]
+   }
   },
   {
    "id": "sig-amber",
@@ -578,7 +858,13 @@
     "light",
     "fruity",
     "low alcohol"
-   ]
+   ],
+   "ko": {
+    "name": "엠버",
+    "lines": [
+     "복숭아맛 리큐르 피치트리와 화이트 와인 베이스로 과일향이 더해진 릴렛블랑이 들어간 가벼운 칵테일"
+    ]
+   }
   },
   {
    "id": "sig-korea-punch",
@@ -599,7 +885,13 @@
     "sweet",
     "fragrant",
     "summer"
-   ]
+   ],
+   "ko": {
+    "name": "코리아 펀치",
+    "lines": [
+     "코코넛(CO), 리치(LI), 아몬드(A). 세 가지 향이 어우러진 여름의 한 잔. 그래서 [코리아 펀치]. 달콤하고 향긋한 조합"
+    ]
+   }
   },
   {
    "id": "sig-lijamong",
@@ -622,7 +914,13 @@
     "fragrant",
     "refreshing",
     "fruity"
-   ]
+   ],
+   "ko": {
+    "name": "리자몽",
+    "lines": [
+     "리치(리)와 자몽(자몽)이 만나 상큼하고 향긋한 청량함을 한 잔에 담았습니다. 그래서 이름도, 리자몽."
+    ]
+   }
   },
   {
    "id": "sig-botanic-citrus",
@@ -645,7 +943,13 @@
     "lemon",
     "botanical",
     "aromatic"
-   ]
+   ],
+   "ko": {
+    "name": "보타닉 시트러스",
+    "lines": [
+     "로즈마리를 함께 쉐이킹했습니다. 허브 향, 꽃 향, 복숭아 향이 부드럽게 섞이고 레몬의 산뜻함으로 마무리되는 잔."
+    ]
+   }
   },
   {
    "id": "sig-undead",
@@ -670,7 +974,13 @@
     "strong",
     "spicy",
     "new"
-   ]
+   ],
+   "ko": {
+    "name": "언데드",
+    "lines": [
+     "다크럼과 데킬라의 묵직함, 살구브랜디와 라임즙의 산미, 시나몬향이 살짝 들어가는 어둡고 강렬한 한 잔."
+    ]
+   }
   },
   {
    "id": "sig-creamy-sunset",
@@ -693,7 +1003,13 @@
     "warm",
     "hot",
     "sweet"
-   ]
+   ],
+   "ko": {
+    "name": "크리미 선셋",
+    "lines": [
+     "위스키, 우유 따뜻한 향신료 조합, 은은한 단맛과 향신료의 온기가 천천히 퍼지는, 조용한 저녁의 칵테일입니다"
+    ]
+   }
   },
   {
    "id": "long-cassis-orange",
@@ -711,7 +1027,13 @@
     "sweet",
     "light",
     "low alcohol"
-   ]
+   ],
+   "ko": {
+    "name": "카시스 오렌지",
+    "lines": [
+     "블랙커런트 리큐르 '크렘 드 카시스'와 오렌지주스로 만드는 칵테일. 술 맛이 전혀 안 나는 거의 주스 수준의 칵테일."
+    ]
+   }
   },
   {
    "id": "long-malibu-orange-pine",
@@ -732,7 +1054,13 @@
     "pineapple",
     "sweet",
     "low alcohol"
-   ]
+   ],
+   "ko": {
+    "name": "말리부 오렌지/ 말리부 파인애플",
+    "lines": [
+     "정말 간단한 칵테일, 오렌지 주스 또는 파인애플 주스에 말리부 럼을 추가한 칵테일 코코넛향을 좋아한다면 추천"
+    ]
+   }
   },
   {
    "id": "long-aperol-cooler",
@@ -752,7 +1080,13 @@
     "soda",
     "bitter",
     "fruity"
-   ]
+   ],
+   "ko": {
+    "name": "아페롤 쿨러",
+    "lines": [
+     "오렌지빛 리큐르 아페롤과 복숭아맛 리큐르, 피치트리 그리고 크랜베리주스, 오렌지주스, 탄산수가 들어간 칵테일"
+    ]
+   }
   },
   {
    "id": "long-boston-cooler",
@@ -770,7 +1104,13 @@
     "ginger ale",
     "fizzy",
     "refreshing"
-   ]
+   ],
+   "ko": {
+    "name": "보스턴 쿨러",
+    "lines": [
+     "럼과 레몬주스, 진저에일로 만드는 상큼하고 청량한 칵테일"
+    ]
+   }
   },
   {
    "id": "long-irish-boilermaker",
@@ -790,7 +1130,13 @@
     "whiskey",
     "beer",
     "strong"
-   ]
+   ],
+   "ko": {
+    "name": "아이리쉬 보일러메이커",
+    "lines": [
+     "아이리쉬 흑맥주 기네스 + 아이리쉬 위스키 제임슨 1샷 ☞ 아이리쉬 보일러메이커"
+    ]
+   }
   },
   {
    "id": "long-tropical-lychee",
@@ -808,7 +1154,13 @@
     "tonic",
     "sweet",
     "tropical"
-   ]
+   ],
+   "ko": {
+    "name": "트로피칼 리치",
+    "lines": [
+     "달콤한 리치 리큐르 콰이페와 엑스레이티드, 토닉워터로 마는, 마시기 편한 칵테일"
+    ]
+   }
   },
   {
    "id": "long-cuba-libre",
@@ -826,7 +1178,13 @@
     "cola",
     "lime",
     "classic"
-   ]
+   ],
+   "ko": {
+    "name": "쿠바 리브레",
+    "lines": [
+     "럼과 라임주스 그리고 콜라로 만든 칵테일"
+    ]
+   }
   },
   {
    "id": "long-dark-n-stormy",
@@ -844,7 +1202,13 @@
     "lime",
     "classic",
     "spicy"
-   ]
+   ],
+   "ko": {
+    "name": "다크 앤 스토미",
+    "lines": [
+     "다크럼과 진저에일의 조합에 라임가니쉬가 올라갑니다."
+    ]
+   }
   },
   {
    "id": "long-tequila-sunrise",
@@ -862,7 +1226,13 @@
     "grenadine",
     "sweet",
     "classic"
-   ]
+   ],
+   "ko": {
+    "name": "데킬라 썬라이즈",
+    "lines": [
+     "데킬라와 오렌지주스, 그레나딘 시럽으로 만든, 해돋이색을 닮은 칵테일"
+    ]
+   }
   },
   {
    "id": "long-sex-on-the-beach",
@@ -881,7 +1251,13 @@
     "orange",
     "fruity",
     "classic"
-   ]
+   ],
+   "ko": {
+    "name": "섹스 온 더 비치",
+    "lines": [
+     "보드카에 피치리큐르, 크랜베리주스, 오렌지주스로 만든 칵테일"
+    ]
+   }
   },
   {
    "id": "long-peach-crush",
@@ -900,7 +1276,13 @@
     "sweet",
     "sour",
     "low alcohol"
-   ]
+   ],
+   "ko": {
+    "name": "피치 크러쉬",
+    "lines": [
+     "복숭아맛 리큐르 피치트리로 만드는 달콤새콤한 칵테일 레몬주스, 크랜베리주스가 들어갑니다."
+    ]
+   }
   },
   {
    "id": "long-peach-coco",
@@ -919,7 +1301,13 @@
     "cranberry",
     "orange",
     "fruity"
-   ]
+   ],
+   "ko": {
+    "name": "피치 코코",
+    "lines": [
+     "복숭아맛 리큐르, 피치트리와 코코넛 향 말리부럼 그리고 크랜베리주스, 오렌지주스, 탄산수가 들어간 과일향 칵테일"
+    ]
+   }
   },
   {
    "id": "long-long-island",
@@ -940,7 +1328,13 @@
     "triple sec",
     "cola",
     "strong"
-   ]
+   ],
+   "ko": {
+    "name": "롱아일랜드 아이스티",
+    "lines": [
+     "진, 럼, 보드카, 데킬라, 트리플섹, 레몬주스, 콜라로 만드는 레몬아이스티맛과 색이 나는 칵테일"
+    ]
+   }
   },
   {
    "id": "long-mojito",
@@ -960,7 +1354,13 @@
     "soda",
     "refreshing",
     "classic"
-   ]
+   ],
+   "ko": {
+    "name": "모히또",
+    "lines": [
+     "신선한 라임과 민트, 그리고 럼과 탄산수가 들어간 이제는 누구나 아는 그 몰디브, 그 칵테일 모히또 입니다."
+    ]
+   }
   },
   {
    "id": "long-june-bug",
@@ -980,7 +1380,13 @@
     "coconut",
     "pineapple",
     "sweet"
-   ]
+   ],
+   "ko": {
+    "name": "준벅",
+    "lines": [
+     "달달한 칵테일 NO.1 미도리, 바나나시럽, 말리부, 스윗앤사워, 파인애플주스가 들어간 트로피컬 칵테일"
+    ]
+   }
   },
   {
    "id": "long-gin-fizz",
@@ -998,7 +1404,13 @@
     "soda",
     "herbal",
     "classic"
-   ]
+   ],
+   "ko": {
+    "name": "진 피즈",
+    "lines": [
+     "허브향이 좋은 진에 레몬주스와 탄산수로 만드는 칵테일"
+    ]
+   }
   },
   {
    "id": "long-gin-rickey",
@@ -1016,7 +1428,13 @@
     "soda",
     "herbal",
     "classic"
-   ]
+   ],
+   "ko": {
+    "name": "진 리키",
+    "lines": [
+     "허브향이 좋은 진에 라임주스와 탄산수로 만드는 칵테일"
+    ]
+   }
   },
   {
    "id": "long-gin-tonic",
@@ -1036,7 +1454,15 @@
     "classic",
     "refreshing",
     "bubbly"
-   ]
+   ],
+   "ko": {
+    "name": "진 토닉",
+    "lines": [
+     "허브향이 좋은 진과 토닉워터를 섞어서 만든 칵테일 // 상큼, 향긋",
+     "고든스 ( 14,000원)/ 탱커레이 넘버 10( 16,000원)",
+     "저는 빠에 가면 첫 잔은 진토닉으로 시작합니다 :)"
+    ]
+   }
   },
   {
    "id": "long-moscow-mule",
@@ -1055,7 +1481,14 @@
     "ginger ale",
     "classic",
     "spicy"
-   ]
+   ],
+   "ko": {
+    "name": "모스코 뮬",
+    "lines": [
+     "보드카와 라임주스, 진저에일로 만든 칵테일, 기주를 바꿔서 다양한 모스코뮬의 변형도 도전 해보세요 :)",
+     "모스코뮬(보드카-1.5만), 멕시칸뮬(데킬라-2만), 쿠반뮬(럼-1.5만), 런던뮬(고든스진-1.5만),켄터키뮬(와일드터키-2만)"
+    ]
+   }
   },
   {
    "id": "long-jack-and-coke",
@@ -1072,7 +1505,13 @@
     "cola",
     "coke",
     "classic"
-   ]
+   ],
+   "ko": {
+    "name": "잭 콕",
+    "lines": [
+     "잭 다니엘과 콜라."
+    ]
+   }
   },
   {
    "id": "long-irish-car-bomb",
@@ -1090,7 +1529,13 @@
     "jameson",
     "beer",
     "strong"
-   ]
+   ],
+   "ko": {
+    "name": "아이리쉬 카밤",
+    "lines": [
+     "기네스 흑맥주에 베일리스와 제임슨 한 샷을 떨어뜨려 마시는 칵테일."
+    ]
+   }
   },
   {
    "id": "short-gimlet",
@@ -1109,7 +1554,14 @@
     "tart",
     "classic",
     "strong"
-   ]
+   ],
+   "ko": {
+    "name": "김렛",
+    "lines": [
+     "진과 라임주스를 쉐이킹한 칵테일 // 신맛이 특징 :)",
+     "고든스( 16,000원 )/ 탱커레이 넘버10( 19,000원 )"
+    ]
+   }
   },
   {
    "id": "short-daiquiri",
@@ -1127,7 +1579,13 @@
     "tart",
     "classic",
     "strong"
-   ]
+   ],
+   "ko": {
+    "name": "다이키리",
+    "lines": [
+     "럼과 라임주스를 쉐이킹한 칵테일입니다.  // 신맛이 특징 :)"
+    ]
+   }
   },
   {
    "id": "short-margarita",
@@ -1146,7 +1604,13 @@
     "salty",
     "classic",
     "strong"
-   ]
+   ],
+   "ko": {
+    "name": "마가리타",
+    "lines": [
+     "데킬라와 라임주스, 트리플섹을 쉐이킹한 칵테일 // 잔 테두리에 소금이 있습니다."
+    ]
+   }
   },
   {
    "id": "short-cosmopolitan",
@@ -1164,7 +1628,13 @@
     "lime",
     "fruity",
     "classic"
-   ]
+   ],
+   "ko": {
+    "name": "코스모폴리탄",
+    "lines": [
+     "보드카, 트리플섹, 라임주스, 크랜베리주스를 쉐이킹한 상큼한 칵테일입니다."
+    ]
+   }
   },
   {
    "id": "short-sidecar",
@@ -1182,7 +1652,13 @@
     "lemon",
     "orange",
     "classic"
-   ]
+   ],
+   "ko": {
+    "name": "사이드 카",
+    "lines": [
+     "포도주를 증류한 꼬냑과 트리플섹, 레몬주스, 심플 시럽이 들어간 상큼한 오렌지 향 칵테일입니다."
+    ]
+   }
   },
   {
    "id": "short-dry-martini",
@@ -1203,7 +1679,13 @@
     "classic",
     "strong",
     "stirred"
-   ]
+   ],
+   "ko": {
+    "name": "드라이 마티니",
+    "lines": [
+     "진, 드라이 버무스를 저어서 만든 마티니, 단맛이 나는 칵테일이 싫다면 이 걸로 주문하세요 :)"
+    ]
+   }
   },
   {
    "id": "short-vesper-martini",
@@ -1224,7 +1706,14 @@
     "martini",
     "strong",
     "classic"
-   ]
+   ],
+   "ko": {
+    "name": "베스퍼 마티니",
+    "lines": [
+     "진, 보드카, 릴레블랑을 쉐이킹한 마티니",
+     "007영화 [ 카지노로얄 ]에서 제임스 본드가 직접 말한 레시피, 그대로 만듭니다."
+    ]
+   }
   },
   {
    "id": "short-espresso-martini",
@@ -1244,7 +1733,13 @@
     "kahlua",
     "coffee cocktail",
     "classic"
-   ]
+   ],
+   "ko": {
+    "name": "에스프레소 마티니",
+    "lines": [
+     "보드카, 깔루아, 에스프레소가 들어가는 마티니 스타일 칵테일 ( Wake me up!! Fuck me up!! )"
+    ]
+   }
   },
   {
    "id": "short-valencia",
@@ -1261,7 +1756,13 @@
     "orange",
     "fruity",
     "aromatic"
-   ]
+   ],
+   "ko": {
+    "name": "발렌시아",
+    "lines": [
+     "살구맛, 애프리코트 브랜디와 오렌지 주스가 들어간 향긋한 오렌지 향이 느껴지는 칵테일"
+    ]
+   }
   },
   {
    "id": "short-faust",
@@ -1281,7 +1782,13 @@
     "very strong",
     "warning",
     "77"
-   ]
+   ],
+   "ko": {
+    "name": "파우스트",
+    "lines": [
+     "75.5도의 럼과 카시스, 거기에 또 화이트 럼이 들어가는 도수는 극강, 맛은 묘하게 매력적인 한 잔"
+    ]
+   }
   },
   {
    "id": "short-catharsis",
@@ -1301,7 +1808,13 @@
     "lime",
     "very strong",
     "warning"
-   ]
+   ],
+   "ko": {
+    "name": "카타르시스",
+    "lines": [
+     "75.5도의 럼과 아마레또 리큐르, 거기에 라임즙이 들어가는 도수 쎈, 맛은 스윗, 사워!! 마성의 한 잔"
+    ]
+   }
   },
   {
    "id": "short-ps-i-love-you",
@@ -1319,7 +1832,13 @@
     "coffee",
     "sweet",
     "dessert"
-   ]
+   ],
+   "ko": {
+    "name": "PS. I LOVE YOU ♥",
+    "lines": [
+     "아이리쉬 위스키와 크림으로 만든 베일리스와 다크럼, 아마레또, 깔루아 그리고 크림이 들어간 달콤한 칵테일"
+    ]
+   }
   },
   {
    "id": "short-okbodan",
@@ -1337,7 +1856,13 @@
     "coconut",
     "tropical",
     "sweet"
-   ]
+   ],
+   "ko": {
+    "name": "옥보단",
+    "lines": [
+     "복숭아와 코코넛, 새콤한 과즙의 유혹, 입 안 가득 퍼지는 상큼달콤한 열대 한 모금"
+    ]
+   }
   },
   {
    "id": "short-orgasm",
@@ -1355,7 +1880,13 @@
     "coffee",
     "sweet",
     "cream"
-   ]
+   ],
+   "ko": {
+    "name": "오르가즘",
+    "lines": [
+     "크리미한 베일리스, 살구향 아마레또, 커피향 깔루아, 이 세 리큐르로 쉐이킹한 달콤한 칵테일"
+    ]
+   }
   },
   {
    "id": "short-baileys-milk",
@@ -1374,7 +1905,13 @@
     "sweet",
     "cream",
     "low alcohol"
-   ]
+   ],
+   "ko": {
+    "name": "베일리스 밀크",
+    "lines": [
+     "아이리쉬 크림 리큐르 베일리스와 밀크로 만든 달콤한 칵테일, 깔루아 밀크를 좋아한다면 이 것도 맘에 들거예요"
+    ]
+   }
   },
   {
    "id": "short-kahlua-milk",
@@ -1392,7 +1929,13 @@
     "milk",
     "sweet",
     "low alcohol"
-   ]
+   ],
+   "ko": {
+    "name": "깔루아 밀크",
+    "lines": [
+     "커피맛 깔루아와 밀크로 만든 칵테일, 깔루아 밀크를 좋아한다면 다음은 베일리스 밀크 어때요?"
+    ]
+   }
   },
   {
    "id": "short-negroni",
@@ -1412,7 +1955,13 @@
     "bitter",
     "classic",
     "strong"
-   ]
+   ],
+   "ko": {
+    "name": "네그로니",
+    "lines": [
+     "캄파리, 진, 스위트 버무스, 그리고 오렌지 필이 들어가는 칵테일, 칵테일 단 맛이 질렸다면 쌉쌀한 네그로니가 정답!!"
+    ]
+   }
   },
   {
    "id": "short-boulevardier",
@@ -1431,7 +1980,13 @@
     "vermouth",
     "bitter",
     "classic"
-   ]
+   ],
+   "ko": {
+    "name": "불바디에",
+    "lines": [
+     "캄파리, 버번 위스키, 스위트 버무스, 레몬필이 들어가는 칵테일, 네그로니에서 진을 버번으로 바꾸면 이 칵테일!!"
+    ]
+   }
   },
   {
    "id": "short-black-russian",
@@ -1449,7 +2004,13 @@
     "coffee",
     "classic",
     "strong"
-   ]
+   ],
+   "ko": {
+    "name": "블랙 러시안",
+    "lines": [
+     "깔루아와 보드카로 만든 칵테일입니다. 단순하고 직관적이죠. 맛있어요"
+    ]
+   }
   },
   {
    "id": "short-brave-bull",
@@ -1467,7 +2028,13 @@
     "tequila",
     "coffee",
     "strong"
-   ]
+   ],
+   "ko": {
+    "name": "브레이브 불",
+    "lines": [
+     "블랙러시안에서 보드카를 데킬라로 바꾸면 브레이브 불 Brave Bull -!!, 데킬라를 좋아한다면 이렇게 드셔보세요"
+    ]
+   }
   },
   {
    "id": "short-godfather",
@@ -1486,7 +2053,13 @@
     "classic",
     "strong",
     "sweet"
-   ]
+   ],
+   "ko": {
+    "name": "갓파더",
+    "lines": [
+     "위스키와 아마레또 리큐르로 만든 칵테일입니다."
+    ]
+   }
   },
   {
    "id": "short-godmother",
@@ -1504,7 +2077,13 @@
     "amaretto",
     "sweet",
     "strong"
-   ]
+   ],
+   "ko": {
+    "name": "갓마더",
+    "lines": [
+     "갓파더에서, 위스키를 보드카로 바꾸면 갓마더가 됩니다."
+    ]
+   }
   },
   {
    "id": "short-french-connection",
@@ -1522,7 +2101,13 @@
     "amaretto",
     "sweet",
     "classic"
-   ]
+   ],
+   "ko": {
+    "name": "프렌치 커넥션",
+    "lines": [
+     "포도주를 증류한 꼬냑과 아마레또 리큐르로 만든 칵테일입니다."
+    ]
+   }
   },
   {
    "id": "short-old-fashioned",
@@ -1542,7 +2127,13 @@
     "classic",
     "strong",
     "stirred"
-   ]
+   ],
+   "ko": {
+    "name": "올드패션드",
+    "lines": [
+     "와일드터키와 앙고스투라 비터로 만드는  이름 그대로 올드 패션드 칵테일"
+    ]
+   }
   },
   {
    "id": "short-manhattan",
@@ -1562,7 +2153,13 @@
     "classic",
     "strong",
     "stirred"
-   ]
+   ],
+   "ko": {
+    "name": "맨하탄",
+    "lines": [
+     "라이 위스키, 스위트 버무스, 앙고스투라 비터, 마무리한 후에 마라스키노 체리를 퐁당!"
+    ]
+   }
   },
   {
    "id": "short-rob-roy",
@@ -1581,7 +2178,13 @@
     "bitters",
     "classic",
     "strong"
-   ]
+   ],
+   "ko": {
+    "name": "롭로이",
+    "lines": [
+     "스카치 위스키, 스위트 버무스, 앙고스투라 비터, 마무리한 후에 마라스키노 체리를 퐁당!"
+    ]
+   }
   },
   {
    "id": "short-rusty-nail",
@@ -1601,7 +2204,13 @@
     "herbal",
     "strong",
     "classic"
-   ]
+   ],
+   "ko": {
+    "name": "러스티 네일",
+    "lines": [
+     "올드파 12, 위스키 베이스에 허브와 꿀로 만든 리큐르,드람뷔를 섞어 만드는 칵테일"
+    ]
+   }
   },
   {
    "id": "short-whisky-sour",
@@ -1621,7 +2230,13 @@
     "sour",
     "strong",
     "shaken"
-   ]
+   ],
+   "ko": {
+    "name": "위스키 사워",
+    "lines": [
+     "와일드터키 8년 위스키를 베이스로 레몬즙과 시럽과 함께 쉐이킹한 칵테일"
+    ]
+   }
   },
   {
    "id": "hb-cassis",
@@ -1637,7 +2252,13 @@
     "soda",
     "cassis",
     "sweet"
-   ]
+   ],
+   "ko": {
+    "name": "카시스 하이볼",
+    "lines": [
+     "블랙커런트 리큐르 '크렘 드 카시스'를 사용한 하이볼 ( 약 2도 )"
+    ]
+   }
   },
   {
    "id": "hb-malibu",
@@ -1654,7 +2275,13 @@
     "malibu",
     "coconut",
     "sweet"
-   ]
+   ],
+   "ko": {
+    "name": "말리부 하이볼",
+    "lines": [
+     "코코넛 향  리큐르를 사용한 하이볼 ( 약 2도 )"
+    ]
+   }
   },
   {
    "id": "hb-peachtree",
@@ -1670,7 +2297,13 @@
     "soda",
     "peach",
     "sweet"
-   ]
+   ],
+   "ko": {
+    "name": "피치트리 하이볼",
+    "lines": [
+     "복숭아 향 리큐르를 사용한 하이볼 ( 약 2도 )"
+    ]
+   }
   },
   {
    "id": "hb-midori",
@@ -1687,7 +2320,13 @@
     "midori",
     "melon",
     "sweet"
-   ]
+   ],
+   "ko": {
+    "name": "미도리 하이볼",
+    "lines": [
+     "멜론향 리큐르를 사용한 하이볼 ( 약 2도 )"
+    ]
+   }
   },
   {
    "id": "hb-aperol",
@@ -1705,7 +2344,13 @@
     "orange",
     "herbal",
     "bitter"
-   ]
+   ],
+   "ko": {
+    "name": "아페롤 하이볼",
+    "lines": [
+     "오렌지와 허브향이 어우러진 아페롤을 사용한 하이볼 ( 약 2도 )"
+    ]
+   }
   },
   {
    "id": "hb-x-rated",
@@ -1722,7 +2367,13 @@
     "x-rated",
     "tropical",
     "fruity"
-   ]
+   ],
+   "ko": {
+    "name": "엑스레이티드 하이볼",
+    "lines": [
+     "열대과일 향 엑스레이티드를 사용한 하이볼 ( 약 2도 )"
+    ]
+   }
   },
   {
    "id": "hb-white-port",
@@ -1739,7 +2390,13 @@
     "port",
     "wine",
     "sweet"
-   ]
+   ],
+   "ko": {
+    "name": "화이트 포트 와인 하이볼",
+    "lines": [
+     "그라함 화이트 포트와인으로 만든 하이볼 ( 약 3도 )"
+    ]
+   }
   },
   {
    "id": "hb-bacardi",
@@ -1755,7 +2412,13 @@
     "soda",
     "rum",
     "bacardi"
-   ]
+   ],
+   "ko": {
+    "name": "바카디 럼 하이볼",
+    "lines": [
+     "럼을 사용한 하이볼 ( 약 4도 )"
+    ]
+   }
   },
   {
    "id": "hb-vodka",
@@ -1770,7 +2433,13 @@
     "highball",
     "soda",
     "vodka"
-   ]
+   ],
+   "ko": {
+    "name": "보드카 하이볼",
+    "lines": [
+     "보드카를 사용한 하이볼 ( 약 4도 )"
+    ]
+   }
   },
   {
    "id": "hb-tequila",
@@ -1785,7 +2454,13 @@
     "highball",
     "soda",
     "tequila"
-   ]
+   ],
+   "ko": {
+    "name": "데킬라 하이볼",
+    "lines": [
+     "데킬라를 사용한 하이볼  ( 약 4도 )"
+    ]
+   }
   },
   {
    "id": "hb-jameson",
@@ -1801,7 +2476,13 @@
     "soda",
     "whiskey",
     "irish"
-   ]
+   ],
+   "ko": {
+    "name": "제임슨 하이볼",
+    "lines": [
+     "아일랜드 위스키의 대명사 제임슨을 사용한 하이볼 ( 약 4도 )"
+    ]
+   }
   },
   {
    "id": "hb-jw-black",
@@ -1818,7 +2499,13 @@
     "scotch",
     "whisky",
     "smoky"
-   ]
+   ],
+   "ko": {
+    "name": "조니워커 블랙 하이볼",
+    "lines": [
+     "블렌디드 위스키 조니워커 블랙을 사용한 하이볼 ( 약 4도 )"
+    ]
+   }
   },
   {
    "id": "hb-monkey-shoulder",
@@ -1835,7 +2522,13 @@
     "scotch",
     "whisky",
     "malt"
-   ]
+   ],
+   "ko": {
+    "name": "몽키숄더 하이볼",
+    "lines": [
+     "몰트 블렌디드 위스키 몽키숄더를 사용한 하이볼 ( 약 4도 )"
+    ]
+   }
   },
   {
    "id": "hb-old-parr",
@@ -1851,7 +2544,13 @@
     "soda",
     "scotch",
     "whisky"
-   ]
+   ],
+   "ko": {
+    "name": "올드 파 하이볼",
+    "lines": [
+     "블렌디드 위스키 올드파를 사용한 하이볼 ( 약 4도 )"
+    ]
+   }
   },
   {
    "id": "hb-hwayo",
@@ -1869,7 +2568,13 @@
     "korean",
     "traditional",
     "rice"
-   ]
+   ],
+   "ko": {
+    "name": "화요 53도 하이볼",
+    "lines": [
+     "전통주, 화요 53도로 만드는 하이볼 입니다. ( 약 8도 )"
+    ]
+   }
   },
   {
    "id": "hb-absinthe",
@@ -1886,7 +2591,13 @@
     "absinthe",
     "anise",
     "strong"
-   ]
+   ],
+   "ko": {
+    "name": "압생트 하이볼",
+    "lines": [
+     "압생트 하면 고흐, 그 술로 만든 하이볼 ( 약 5도 )"
+    ]
+   }
   },
   {
    "id": "hb-st-germain",
@@ -1905,7 +2616,13 @@
     "peach",
     "citrus",
     "floral"
-   ]
+   ],
+   "ko": {
+    "name": "생제르맹 하이볼",
+    "lines": [
+     "엘더플라워 향과 열대과일, 복숭아, 감귤향이 좋은 하이볼 ( 약 2도 )"
+    ]
+   }
   },
   {
    "id": "hb-benedictine",
@@ -1922,7 +2639,13 @@
     "herbal",
     "honey",
     "sweet"
-   ]
+   ],
+   "ko": {
+    "name": "베네딕틴 하이볼",
+    "lines": [
+     "허니처럼 달콤한 허브 베네딕틴 하이볼 ( 약 5도 )"
+    ]
+   }
   },
   {
    "id": "mk-red-chill",
@@ -1943,7 +2666,13 @@
     "tropical",
     "herbal",
     "floral"
-   ]
+   ],
+   "ko": {
+    "name": "레드 칠",
+    "lines": [
+     "히비스커스와 오렌지, 트로피칼 그리고 여러 허브향이 들어가는 논알콜 음료/  월드 시그니처 배틀 4위 수상작"
+    ]
+   }
   },
   {
    "id": "mk-yellow-wheel-fizz",
@@ -1964,7 +2693,13 @@
     "bitters",
     "soda",
     "refreshing"
-   ]
+   ],
+   "ko": {
+    "name": "옐로우 휠 피즈",
+    "lines": [
+     "신선한 레몬과드라이비터오렌지 향, 자잘한 탄산감이 좋은 소다수로 만든 깔끔하고 청량한 음료"
+    ]
+   }
   },
   {
    "id": "mk-shirley-temple",
@@ -1984,7 +2719,13 @@
     "grenadine",
     "sweet",
     "classic"
-   ]
+   ],
+   "ko": {
+    "name": "셜리 템플",
+    "lines": [
+     "진저에일과 그레나딘시럽 그리고 레몬 가니쉬가 올라간 음료"
+    ]
+   }
   },
   {
    "id": "mk-virgin-mule",
@@ -2004,7 +2745,13 @@
     "ginger ale",
     "spicy",
     "classic"
-   ]
+   ],
+   "ko": {
+    "name": "버진 뮬",
+    "lines": [
+     "모스코뮬에서 보드카를 빼고 라임주스와 진저에일로만 만든 음료"
+    ]
+   }
   },
   {
    "id": "mk-green-tea-breeze",
@@ -2024,7 +2771,13 @@
     "almond",
     "passion fruit",
     "calm"
-   ]
+   ],
+   "ko": {
+    "name": "그린티 브리즈",
+    "lines": [
+     "그린티의 은은한 깊이 위로 아몬드의 부드러움과 패션후르츠의 향이 맴돕니다. 상쾌하고 고요한 산뜻함."
+    ]
+   }
   },
   {
    "id": "mk-orange-breeze",
@@ -2044,7 +2797,13 @@
     "lime",
     "almond",
     "fruity"
-   ]
+   ],
+   "ko": {
+    "name": "오렌지 브리즈",
+    "lines": [
+     "오렌지의 달콤함 위로 라임과 레몬의 산미, 아마레또의 고소함이 부드럽게 감싸 안습니다."
+    ]
+   }
   },
   {
    "id": "mk-elderflower-fizz",
@@ -2065,7 +2824,13 @@
     "tonic",
     "floral",
     "bittersweet"
-   ]
+   ],
+   "ko": {
+    "name": "엘더플라워 피즈",
+    "lines": [
+     "꽃이 피는 듯한 향과, 상큼한 레몬의 청량함. 쌉쌀한 토닉의 피니시까지 기억되는 한 잔"
+    ]
+   }
   },
   {
    "id": "mk-pine-coco",
@@ -2086,7 +2851,13 @@
     "almond",
     "cranberry",
     "tropical"
-   ]
+   ],
+   "ko": {
+    "name": "파인코코",
+    "lines": [
+     "파인애플과 코코넛, 아몬드가 어우러진 부드러움. 크랜베리와 라임의 산미로 깔끔하게 마무리"
+    ]
+   }
   },
   {
    "id": "mk-smoky-pecan-collins",
@@ -2106,7 +2877,15 @@
     "nutty",
     "smoky",
     "dry"
-   ]
+   ],
+   "ko": {
+    "name": "스모키 피칸 콜린스",
+    "lines": [
+     "피칸과 스모키 향이 은은하게 남는, 담백하고 고소한 오후의 콜린스",
+     "허니스파이스 브리즈",
+     "바닐라와 펌킨 스파이스, 허니가 어우러진 포근한 바람 한 잔"
+    ]
+   }
   },
   {
    "id": "mk-honey-spice-breeze",
@@ -2127,7 +2906,13 @@
     "spice",
     "pumpkin spice",
     "sweet"
-   ]
+   ],
+   "ko": {
+    "name": "허니스파이스 브리즈",
+    "lines": [
+     "바닐라와 펌킨 스파이스, 허니가 어우러진 포근한 바람 한 잔"
+    ]
+   }
   },
   {
    "id": "mk-jasmine-cloud",
@@ -2147,7 +2932,13 @@
     "floral",
     "cream",
     "soft"
-   ]
+   ],
+   "ko": {
+    "name": "자스민 클라우드",
+    "lines": [
+     "은은한 자스민 향 위로 구름처럼 부드러운 크림이 내려 앉은 화사한 음료"
+    ]
+   }
   },
   {
    "id": "mk-cinnamon-sunset",
@@ -2168,7 +2959,13 @@
     "espresso",
     "oat milk",
     "spice"
-   ]
+   ],
+   "ko": {
+    "name": "시나몬 선셋",
+    "lines": [
+     "시나몬 소스와 스파이스 향 그리고 에스프레소가 만난, 여운이 깊은 오트 밀크 음료"
+    ]
+   }
   },
   {
    "id": "cf-americano",
@@ -2183,7 +2980,13 @@
     "hot",
     "iced",
     "classic"
-   ]
+   ],
+   "ko": {
+    "name": "아메리카노",
+    "lines": [
+     "뜨아파 얼죽아파 누가 마셔도 만족할 만한 커피 ♥"
+    ]
+   }
   },
   {
    "id": "cf-cafe-latte",
@@ -2197,7 +3000,13 @@
     "latte",
     "milk",
     "latte art"
-   ]
+   ],
+   "ko": {
+    "name": "카페 라떼",
+    "lines": [
+     "우든탬퍼는 라떼아트 전문점입니다. 귀여운 라떼아트 그려드립니다."
+    ]
+   }
   },
   {
    "id": "cf-vanilla-latte",
@@ -2212,7 +3021,13 @@
     "vanilla",
     "sweet",
     "milk"
-   ]
+   ],
+   "ko": {
+    "name": "바닐라 라떼",
+    "lines": [
+     "고소하고 향긋한 \" 다빈치 바닐라 시럽 \"을 사용한  달콤한 라떼 ♡"
+    ]
+   }
   },
   {
    "id": "cf-cream-coffee-black",
@@ -2226,7 +3041,13 @@
     "cream",
     "einspanner",
     "sweet"
-   ]
+   ],
+   "ko": {
+    "name": "크림커피 - 블랙",
+    "lines": [
+     "아메리카노에 달콤한 크림이 올라간 커피입니다."
+    ]
+   }
   },
   {
    "id": "cf-cream-coffee-latte",
@@ -2240,7 +3061,13 @@
     "cream",
     "latte",
     "sweet"
-   ]
+   ],
+   "ko": {
+    "name": "크림커피 - 라떼",
+    "lines": [
+     "카페라떼에 달콤한 크림이 올라간 커피입니다."
+    ]
+   }
   },
   {
    "id": "cf-hand-drip",
@@ -2255,7 +3082,13 @@
     "filter",
     "single origin",
     "pour over"
-   ]
+   ],
+   "ko": {
+    "name": "핸드 드립 커피",
+    "lines": [
+     "상황에 따라 한 가지 또는 여러가지 커피가 준비되어 있습니다. 취향을 알려주시면 좋습니다"
+    ]
+   }
   },
   {
    "id": "cf-tea",
@@ -2275,7 +3108,16 @@
     "yuzu",
     "peach"
    ],
-   "note": "Scarlet (fruit herb) · Organic lavender mint herb · Peach oolong · Organic Earl Grey lavender · Moonlight jasmine green · Organic yuzu peach green"
+   "note": "Scarlet (fruit herb) · Organic lavender mint herb · Peach oolong · Organic Earl Grey lavender · Moonlight jasmine green · Organic yuzu peach green",
+   "ko": {
+    "name": "티",
+    "lines": [
+     "여러가지 티가 준비 되어 있습니다. 원하시는 티가 있으면 알려주세요 :)",
+     "[스칼렛-과일 허브차] / [유기농 라벤더 민트 허브차]",
+     "[피치 우롱차] / [유기농 얼그레이 라벤더 홍차]",
+     "[문라이트 자스민 그린티] / [유기농 유즈 피치 그린티]"
+    ]
+   }
   },
   {
    "id": "cf-irish-coffee",
@@ -2293,7 +3135,13 @@
     "hot"
    ],
    "note_detail": "Dine-in only.",
-   "rec": true
+   "rec": true,
+   "ko": {
+    "name": "아이리쉬 커피",
+    "lines": [
+     "아이리쉬 위스키가 들어간 크림커피 블랙입니다/ 술도 마시고 싶고, 커피도 마시고 싶을 때 딱 좋은 메뉴입니다."
+    ]
+   }
   },
   {
    "id": "cf-affogato",
@@ -2309,7 +3157,13 @@
     "espresso",
     "dessert"
    ],
-   "note_detail": "Dine-in only."
+   "note_detail": "Dine-in only.",
+   "ko": {
+    "name": "아포가토",
+    "lines": [
+     "아이스크림 위에 에스프레소를 부어서 스푼으로 떠 먹는 달콤한 메뉴입니다"
+    ]
+   }
   },
   {
    "id": "cf-whisky-affogato",
@@ -2326,7 +3180,13 @@
     "dessert",
     "alcohol"
    ],
-   "note_detail": "Dine-in only."
+   "note_detail": "Dine-in only.",
+   "ko": {
+    "name": "위스키 아포가토",
+    "lines": [
+     "기본 위스키는 [ 와일드터키 8 ]으로 제공 됩니다( 위스키 변경시 추가요금 있습니다 )"
+    ]
+   }
   },
   {
    "id": "beer-guinness",
@@ -2347,7 +3207,17 @@
     "coffee",
     "roasted",
     "ireland"
-   ]
+   ],
+   "ko": {
+    "name": "기네스 드래프트",
+    "lines": [
+     "(흑맥주) 440ml, 4.2도",
+     "아로마 — 구운 맥아, 구운 커피, 다크 초콜릿",
+     "맛 — 구운 커피, 카카오",
+     "피니시 — 길고 부드럽게",
+     "세계에서 가장 많이 팔리는 흑맥주"
+    ]
+   }
   },
   {
    "id": "beer-sapporo",
@@ -2365,7 +3235,16 @@
     "lager",
     "crisp",
     "japan"
-   ]
+   ],
+   "ko": {
+    "name": "삿포로",
+    "lines": [
+     "(라거) 500ml, 5도",
+     "아로마 — 곡물",
+     "맛 — 가볍고 깔끔한 곡물의 단맛, 은은한 홉",
+     "피니시 — 깔끔하게"
+    ]
+   }
   },
   {
    "id": "wine-19crimes",
@@ -2387,7 +3266,20 @@
     "red",
     "shiraz merlot cabernet sauvignon",
     "australia (south eastern australia)"
-   ]
+   ],
+   "ko": {
+    "name": "19 크라임스 업라이징 레드",
+    "lines": [
+     "품종: 쉬라즈,메를로,까베르네 쇼비뇽 //  ( 레드 와인 ) 750ml 15도",
+     "아로마-럼,라즈베리,블랙베리,모카,캐러멜,감초",
+     "맛-풍성한,토피,시나몬,달콤한,향신료",
+     "피니시-바닐라,초콜릿,타바코",
+     "바디: ★★★★ 타닌:★★★ 당도:★★ 산미:★★★",
+     "럼 배럴에서 30일 숙성 후, 프렌치, 아메리칸 오크통에서 숙성을 거쳤습니다.",
+     "럼에서 비롯한 달콤한 향신료 아로마가 느껴져 전반적으로 부드러운 느낌을 줍니다,"
+    ],
+    "origin": "호주"
+   }
   },
   {
    "id": "wine-submission",
@@ -2409,7 +3301,18 @@
     "red",
     "cabernet sauvignon merlot malbec",
     "usa (napa valley)"
-   ]
+   ],
+   "ko": {
+    "name": "서브미션 까베르네 쇼비뇽",
+    "lines": [
+     "품종: 까베르네쇼비뇽, 메를로, 말벡  // ( 레드 와인 ) 750ml 14.5도",
+     "아로마- 검붉은 과일, 바닐라, 오크, 흑연, 블랙체리, 블랙커런트, 삼나무",
+     "맛- 체리, 바닐라, 초콜릿, 향신료",
+     "바디: ★★★★★ 타닌:★★★ 당도:★★ 산미:★★★",
+     "묵직하고 크리미한 와인, 과실향이 좋게 느껴져 부드러운 목 넘김이 좋습니다."
+    ],
+    "origin": "미국"
+   }
   },
   {
    "id": "wine-elephant",
@@ -2431,7 +3334,18 @@
     "red",
     "pinot noir",
     "australia (south australia)"
-   ]
+   ],
+   "ko": {
+    "name": "엘리펀트 인 더 룸 피노누아",
+    "lines": [
+     "품종: 피노누아 // ( 레드 와인 ) 750ml 14도",
+     "아로마-체리,바닐라,초콜릿",
+     "맛-딸기,과일잼,자두",
+     "피니시-오크,블랙베리",
+     "바디: ★★★ 타닌:★★ 당도:★★ 산미:★★★★  [ VIVINO 평점: 3.6 ]"
+    ],
+    "origin": "호주"
+   }
   },
   {
    "id": "wine-twohands",
@@ -2453,7 +3367,18 @@
     "red",
     "shiraz 100%",
     "mclaren vale, australia"
-   ]
+   ],
+   "ko": {
+    "name": "투 핸즈 블루 스카이",
+    "lines": [
+     "품종: 쉬라즈 100% (Shiraz) // ( 레드 와인 ) 750ml 14.5도",
+     "아로마- 블랙베리, 자두, 바닐라, 오크",
+     "맛- 자두, 블랙베리, 후추, 스파이스",
+     "피니시- 오크, 은은한 허브, 스모크",
+     "바디: ★★★★ 타닌:★★★ 당도:★ 산미:★★★  [ VIVINO 평점: 3.6 ]"
+    ],
+    "origin": "호주 맥라렌 베일"
+   }
   },
   {
    "id": "wine-wakefield",
@@ -2475,7 +3400,18 @@
     "red",
     "shiraz",
     "australia (limestone coast & clare valley)"
-   ]
+   ],
+   "ko": {
+    "name": "웨이크 필드 리저브 파셀 쉬라즈",
+    "lines": [
+     "품종: 쉬라즈 // ( 레드 와인 ) 750ml 14.5도",
+     "아로마- 블랙 플럼, 레드커런트, 체리, 은은한 오크 스파이스",
+     "맛- 라즈베리, 블랙베리, 잘 익은 잼, 리코리스, 풍성한 과실감",
+     "피니시- 바이올렛과 산미가 이어지며 부드럽고 풍성하게 마무리",
+     "바디: ★★★★ 타닌:★★★ 당도:★ 산미:★★★★"
+    ],
+    "origin": "호주"
+   }
   },
   {
    "id": "wine-alamos",
@@ -2497,7 +3433,18 @@
     "red",
     "malbec",
     "argentina (mendoza)"
-   ]
+   ],
+   "ko": {
+    "name": "알라모스 말벡 2024",
+    "lines": [
+     "품종: 말벡 // ( 레드 와인 ) 750ml 13도",
+     "아로마- 블랙베리, 다크 체리, 화이트 페퍼, 초콜릿, 블랙커런트, 화이트 페퍼, 달콤한 차잎 향, 얇게 썬 초콜릿 향",
+     "맛- 플로럴, 감초, 자두, 블랙베리, 부드러운 맛, 균형잡힌 타닌,",
+     "바디: ★★★ 타닌:★★★ 당도:★ 산미:★★ [ VIVINO 평점: 3.8 ]",
+     "미디엄 바디에 부드러운 타닌, 과실 향이 가득한 미디엄 피니시"
+    ],
+    "origin": "아르헨티나"
+   }
   },
   {
    "id": "wine-dondavid",
@@ -2519,7 +3466,18 @@
     "red",
     "malbec",
     "argentina (el esteco)"
-   ]
+   ],
+   "ko": {
+    "name": "돈 데이비드 리저브 말벡",
+    "lines": [
+     "품종: 말벡  //  ( 레드 와인 ) 750ml 12도",
+     "아로마- 자두잼, 건포도, 초콜릿, 은은한 오크",
+     "맛- 잘 익은 검붉은 과실감, 부드러운 단맛, 둥근 탄닌감",
+     "피니시- 오크와 초콜릿 여운이 부드럽게 남는 긴 마무리",
+     "바디: ★★★★ 타닌:★★★ 당도:★★ 산미:★★★"
+    ],
+    "origin": "아르헨티나"
+   }
   },
   {
    "id": "wine-conosur",
@@ -2541,7 +3499,17 @@
     "red",
     "syrah 100%",
     "chile (san antonio valley)"
-   ]
+   ],
+   "ko": {
+    "name": "코노 수르 그란 레세르바 시라 / 칠레",
+    "lines": [
+     "품종: 시라(Syrah) 100% // (레드 와인) 750ml, 14.5도",
+     "아로마- 블랙베리, 자두, 후추, 바이올렛(제비꽃)",
+     "맛- 검붉은 과일, 체리, 다크 초콜릿, 오크, 향신료",
+     "피니시- 스모크, 다크 초콜릿, 묵직하고 매끄러운 여운",
+     "바디: ★★★★ 타닌: ★★★★ 당도: ★ 산미: ★★★ [ vivino평점: 3.8 ]"
+    ]
+   }
   },
   {
    "id": "wine-saintcosme",
@@ -2563,7 +3531,18 @@
     "red",
     "syrah",
     "france (côtes-du-rhône)"
-   ]
+   ],
+   "ko": {
+    "name": "생 코슴 꼬뜨 뒤 론",
+    "lines": [
+     "품종: 시라  //  ( 레드 와인 ) 750ml 14.5도",
+     "아로마- 딸기 콩포트, 라일락, 블랙페퍼, 은은한 허브",
+     "맛- 검붉은 과실감, 리코리스, 스파이스, 부드러운 탄닌",
+     "피니시- 허브와 후추 향이 은은하게 남는 드라이한 마무리",
+     "바디: ★★★ 타닌:★★★ 당도:★ 산미:★★★"
+    ],
+    "origin": "프랑스"
+   }
   },
   {
    "id": "wine-kungfugirl",
@@ -2585,7 +3564,18 @@
     "white",
     "riesling",
     "usa (columbia valley, washington)"
-   ]
+   ],
+   "ko": {
+    "name": "쿵푸걸 리슬링",
+    "lines": [
+     "품종: 리슬링  //  ( 화이트 와인 ) 750ml 12도",
+     "아로마- 건살구, 꿀, 라임, 오렌지껍질, 복숭아 향",
+     "맛- 상큼한 신맛과 적당한 단맛 밸런스가 좋음",
+     "피니시- 긴 피니시, 풍부한 미네랄로 마무리 함",
+     "바디: ★★ 타닌:★ 당도:★★ 산미:★★★★"
+    ],
+    "origin": "미국"
+   }
   },
   {
    "id": "wine-stonebay",
@@ -2607,7 +3597,18 @@
     "white",
     "sauvignon blanc",
     "new zealand (marlborough)"
-   ]
+   ],
+   "ko": {
+    "name": "스톤베이 쇼비뇽블랑",
+    "lines": [
+     "품종:  쇼비뇽블랑 //  ( 화이트 와인 ) 750ml 12.5도",
+     "아로마- 허브, 건초, 레몬, 시트러스",
+     "맛- 산뜻한, 청포도, 풋사과, 풀",
+     "피니시- 부드럽고, 상쾌한, 청량함",
+     "바디: ★★★ 타닌:★ 당도:★ 산미:★★★★"
+    ],
+    "origin": "뉴질랜드"
+   }
   },
   {
    "id": "set-starter",
@@ -2627,7 +3628,15 @@
     "smooth",
     "sweet",
     "beginner"
-   ]
+   ],
+   "note": null,
+   "source": "owner",
+   "ko": {
+    "name": "입문세트",
+    "lines": [
+     "부드럽고 균형 좋은 위스키 3종 각 15ml씩 3잔"
+    ]
+   }
   },
   {
    "id": "set-peat",
@@ -2646,7 +3655,15 @@
     "peat",
     "smoky",
     "islay"
-   ]
+   ],
+   "note": null,
+   "source": "owner",
+   "ko": {
+    "name": "피트세트",
+    "lines": [
+     "스모키한 위스키의 단계별 비교 각 15ml씩 3잔"
+    ]
+   }
   },
   {
    "id": "set-sherry",
@@ -2665,7 +3682,15 @@
     "sherry",
     "sweet",
     "rich"
-   ]
+   ],
+   "note": null,
+   "source": "owner",
+   "ko": {
+    "name": "셰리세트",
+    "lines": [
+     "셰리 캐스크의 달콤하고 깊은 풍미 각 15ml씩 3잔"
+    ]
+   }
   },
   {
    "id": "set-peat-sherry",
@@ -2685,25 +3710,46 @@
     "sherry",
     "smoky",
     "sweet"
-   ]
+   ],
+   "note": null,
+   "source": "owner",
+   "ko": {
+    "name": "피트&셰리세트",
+    "lines": [
+     "피트와 셰리를 함께 즐기는 개성있는 구성 각 15ml씩 3잔"
+    ]
+   }
   },
   {
    "id": "set-japanese",
    "section": "tasting_set",
    "name": "Japanese Whisky Set",
-   "price": 35000,
-   "price_label": "2 drams",
-   "description": "Hibiki, soft and rich; Hakushu, forest-bitter — 15 ml each",
+   "price": 55000,
+   "price_label": "3 drams",
+   "description": "Three of Japan's signature whiskies side by side — 15 ml each",
    "pours": [
-    "Hibiki Blender's Choice",
-    "Hakushu Japanese Forest Bittersweet"
+    "Hibiki Blender's Choice 15 ml",
+    "Hakushu Japanese Forest Bittersweet 15 ml",
+    "Hakushu Aged 12 Years 15 ml"
    ],
    "tags": [
     "tasting",
     "japanese",
     "hibiki",
     "hakushu"
-   ]
+   ],
+   "note": "A side-by-side tasting of Japan's best-known whiskies — recommended if you want to feel each one's character.",
+   "source": "owner",
+   "also_in": [
+    "event"
+   ],
+   "ko": {
+    "name": "일본 위스키 세트",
+    "lines": [
+     "일본 대표 위스키 3종을 한 번에 비교 테이스팅 — 각 15ml, 3잔"
+    ],
+    "note": "각자의 개성을 느끼고 싶은 분들께 추천합니다."
+   }
   },
   {
    "id": "w-royal-salute-21",
@@ -2725,7 +3771,13 @@
     "nutty",
     "luxury"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "로얄살루트 21",
+    "lines": [
+     "증류소: ( 스트라스아일라 등등 )/ 향 또는 맛: 꽃,바닐라, 서양 배, 체리, 멜론, 스모키, 헤이즐넛, 오크"
+    ]
+   }
   },
   {
    "id": "w-old-parr-12",
@@ -2745,7 +3797,13 @@
     "smoky",
     "spice"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "올드 파 12",
+    "lines": [
+     "증류소: ( 크라겐모어 등등 )/ 향 또는 맛: 오크, 셰리, 시나몬, 허브, 토피, 견과류, 캐러멜, 스모키, 과일, 스파이시"
+    ]
+   }
   },
   {
    "id": "w-jw-blue",
@@ -2767,7 +3825,13 @@
     "luxury",
     "smoke"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "조니워커 블루라벨",
+    "lines": [
+     "향 또는 맛: 건포도, 스모키, 다크초콜릿, 헤이즐넛, 꿀, 장미꽃, 셰리, 오렌지, 블랙페퍼"
+    ]
+   }
   },
   {
    "id": "w-jw-black-12",
@@ -2786,7 +3850,13 @@
     "pepper",
     "toffee"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "조니워커 블랙라벨 12",
+    "lines": [
+     "증류소: ( 탈리스커, 코릴라, 글렌둘란 등등 )/ 향 또는 맛: 스모키, 백후추, 감귤류, 토피, 몰트, 바닐라, 프루티"
+    ]
+   }
   },
   {
    "id": "w-jw-green-15",
@@ -2804,7 +3874,13 @@
     "grassy",
     "espresso"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "조니워커 그린라벨 15",
+    "lines": [
+     "향 또는 맛: 잔디,나무,연기,후추,바닐라,과일,에스프레소커피,시리얼,초콜릿,스파이시"
+    ]
+   }
   },
   {
    "id": "w-monkey-shoulder",
@@ -2824,7 +3900,13 @@
     "honey",
     "smooth"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "몽키숄더",
+    "lines": [
+     "증류소: ( 발베니, 글렌피딕, 키닌비)/ 향 또는 맛: 코코아, 맥아, 바닐라, 팔각, 정향, 버터스카치, 꿀, 사과"
+    ]
+   }
   },
   {
    "id": "w-macnairs-lum-reek-10",
@@ -2844,7 +3926,14 @@
     "sherry",
     "cask strength"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "맥네어스 럼릭 10 피티드 CS",
+    "lines": [
+     "빌리워커의 걸작!! 아일라,하이랜드,스페이사이드의 최고급 싱글몰트 블렌디드,셰리캐스크+와인바리크+버진오크캐스크 2차",
+     "향 또는 맛: 꿀향,바닐라향,스모크향,시나몬향,진저향,다크초콜릿,시트러스,진저,향신료"
+    ]
+   }
   },
   {
    "id": "w-glenfiddich-15",
@@ -2863,7 +3952,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "글렌피딕 15",
+    "lines": [
+     "향 또는 맛: 셰리, 감귤류, 건포도, 과일케이크, 향신료, 스위트"
+    ]
+   }
   },
   {
    "id": "w-glenfiddich-18",
@@ -2882,7 +3977,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "글렌피딕 18",
+    "lines": [
+     "향 또는 맛: 말린 살구, 계피, 토피, 생강, 자몽껍질, 프루티, 풍부한 향"
+    ]
+   }
   },
   {
    "id": "w-macallan-12-double-cask",
@@ -2902,7 +4003,13 @@
     "scotch",
     "macallan"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "맥켈란 12 더블 캐스크",
+    "lines": [
+     "향 또는 맛: 바닐라, 버터, 사과, 오렌지, 토피, 건포도, 시트러스, 감귤, 캐러멜, 달콤하고 따뜻한 피니시 오크의 여운"
+    ]
+   }
   },
   {
    "id": "w-balvenie-12-doublewood",
@@ -2921,7 +4028,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "발베니 12 더블 우드",
+    "lines": [
+     "향 또는 맛: 향신료, 견과류, 꿀, 버번, 바닐라, 넛맥, 계피, 스위트, 굿바디"
+    ]
+   }
   },
   {
    "id": "w-glenallachie-12",
@@ -2940,7 +4053,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "글렌알라키 12",
+    "lines": [
+     "향 또는 맛: 튀긴 바나나, 갓 자른 오크, 아몬드, 줄기 생강,버터 바닐라, 과일,"
+    ]
+   }
   },
   {
    "id": "w-glenallachie-15",
@@ -2959,7 +4078,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "글렌알라키 15",
+    "lines": [
+     "향 또는 맛: 호두,건포도,생강,커피,터키쉬 딜라이트,"
+    ]
+   }
   },
   {
    "id": "w-glen-grant-15",
@@ -2978,7 +4103,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "글렌그란트 15 배치 스트렝스 1st 에디션",
+    "lines": [
+     "향 또는 맛: 프루티, 바닐라, 오크, 레몬머랭, 비스킷, 흑설탕, 바나나칩, 말린 살구, 감귤류, 생강, 복숭아, 사과, 향신료"
+    ]
+   }
   },
   {
    "id": "w-benriach-12",
@@ -2997,7 +4128,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "벤리악 12",
+    "lines": [
+     "향 또는 맛: 풍부한 메이플꿀, 코코아,마라스키노체리, 구운 오렌지, 헤이즐넛, 스파이스모카"
+    ]
+   }
   },
   {
    "id": "w-aberlour-12",
@@ -3016,7 +4153,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "아벨라워 12",
+    "lines": [
+     "향 또는 맛:  꿀, 과일 배, 바닐라 토피향, 시트러스, 상큼한 오렌지, 붉은 사과, 감초, 시나몬, 아몬드 향, 부드러운 맛"
+    ]
+   }
   },
   {
    "id": "w-aberlour-abunadh",
@@ -3036,7 +4179,13 @@
     "scotch",
     "cask strength"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "아벨라워 CS 아부나흐",
+    "lines": [
+     "향 또는 맛: 졸인 오렌지,버터향,캬라멜,향신료,말린과일,셰리,마말레이드,진저브레드,후추,건포도,코코아가루,긴여운"
+    ]
+   }
   },
   {
    "id": "w-benromach-10",
@@ -3055,7 +4204,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "벤로막 10",
+    "lines": [
+     "향 또는 맛: 달콤한 향, 버터 향, 청사과 향, 토피 향, 스모키향, 스파이시, 카다멈, 과일과 향신료의 피니시"
+    ]
+   }
   },
   {
    "id": "w-benromach-2014-cs",
@@ -3075,7 +4230,13 @@
     "scotch",
     "cask strength"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "벤로막 빈티지 2014 Cask Strength 배치03",
+    "lines": [
+     "향 또는 맛: 풍부한 셰리, 시나몬풍미,오렌지, 졸인 과일, 긴 여운, 달콤함, 스모키"
+    ]
+   }
   },
   {
    "id": "w-dalmore-12",
@@ -3094,7 +4255,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "달모어 12",
+    "lines": [
+     "향 또는 맛: 스파이시, 열대과일, 초콜릿, 바닐라, 셰리, 로스팅한 커피, 스모키,"
+    ]
+   }
   },
   {
    "id": "w-dalmore-15",
@@ -3113,7 +4280,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "달모어 15",
+    "lines": [
+     "향 또는 맛: 겨울 향신료, 오렌지 제스트, 초콜릿, 셰리, 큐라소, 팔각, 스모키 에스프레소"
+    ]
+   }
   },
   {
    "id": "w-glenmorangie-12-original",
@@ -3132,7 +4305,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "글렌모렌지 12 디 오리지널",
+    "lines": [
+     "향 또는 맛: 시트러스, 오렌지, 잘 익은 복숭아, 바닐라, 꽃, 꿀, 과일, 아몬드, 메이플 시럽, 긴 여운"
+    ]
+   }
   },
   {
    "id": "w-glenmorangie-15-lasanta",
@@ -3151,7 +4330,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "글렌모렌지 15 더 라산타",
+    "lines": [
+     "향 또는 맛: 견과류, 과일, 향긋함, 시나몬, 클로브, 다크 초콜릿, 오렌지 마멜레이드 긴여운"
+    ]
+   }
   },
   {
    "id": "w-glenmorangie-14-quinta-ruban",
@@ -3170,7 +4355,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "글렌모렌지 14 퀸타루반",
+    "lines": [
+     "향 또는 맛: 과일, 구운 아몬드, 건포도, 졸인 베리"
+    ]
+   }
   },
   {
    "id": "w-glenmorangie-16-nectar",
@@ -3189,7 +4380,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "글렌모렌지 16 넥타",
+    "lines": [
+     "향 또는 맛: 브리오슈, 구운 살구, 바닐라 푸딩, 아몬드, 허브, 건포도, 구운 밤, 육두구, 구운 빵, 벌집, 레몬 껍질, 오크"
+    ]
+   }
   },
   {
    "id": "w-glendronach-12",
@@ -3208,7 +4405,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "글렌드로낙 12",
+    "lines": [
+     "향 또는 맛: 건포도,계피,캬라멜설탕, 과일,버터리, 스모키토피"
+    ]
+   }
   },
   {
    "id": "w-royal-brackla-12",
@@ -3227,7 +4430,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "로얄 브라클라 12",
+    "lines": [
+     "향 또는 맛: 체리, 건포도, 다크초콜릿, 복숭아, 카라멜, 시나몬"
+    ]
+   }
   },
   {
    "id": "w-glenfarclas-105",
@@ -3247,7 +4456,13 @@
     "scotch",
     "cask strength"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "글렌파클라스 105 CS 캐스크 스트랭스",
+    "lines": [
+     "향 또는 맛: 오크,사과,토피, 과일, 셰리, 스파이시,"
+    ]
+   }
   },
   {
    "id": "w-glenfarclas-12",
@@ -3266,7 +4481,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "글렌파클라스 12",
+    "lines": [
+     "향 또는 맛: 시나몬,자두,무화과,오렌지,바닐라, 건포도,사과,꿀,체리,초콜릿,캐러멜,스파이시"
+    ]
+   }
   },
   {
    "id": "w-glenfarclas-heritage",
@@ -3285,7 +4506,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "글렌파클라스 헤리티지",
+    "lines": [
+     "향 또는 맛: 견과류, 꽃, 셰리, 오렌지, 스파이시, 바닐라, 복숭아, 사과, 달콤한, 깔끔함"
+    ]
+   }
   },
   {
    "id": "w-glenfarclas-12-cs-b5",
@@ -3305,7 +4532,13 @@
     "scotch",
     "cask strength"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "글렌파클라스 12 CS(캐스크스트랭스) 배치 5번",
+    "lines": [
+     "향 또는 맛: 잘 익은 과일향, 초콜릿향, 건포도,감귤,커피,셰리 오크,계피,사과,후추,"
+    ]
+   }
   },
   {
    "id": "w-aberfeldy-16",
@@ -3324,7 +4557,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "애버펠디 16",
+    "lines": [
+     "향 또는 맛: 셰리,스파이시,정향,오렌지,시트러스,꿀,건포도,다크초콜릿,오크,바닐라,열대과일"
+    ]
+   }
   },
   {
    "id": "w-highland-park-12",
@@ -3344,7 +4583,13 @@
     "scotch",
     "peat"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "하이랜드파크 12",
+    "lines": [
+     "향 또는 맛: 스모키,꿀,프루티,몰트,긴여운, 굿밸런스"
+    ]
+   }
   },
   {
    "id": "w-oban-14",
@@ -3363,7 +4608,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "오반 14",
+    "lines": [
+     "향 또는 맛: 마말레이드, 서양 배, 견과류, 무화과, 꿀, 소금, 스모키, 복합적인 향미"
+    ]
+   }
   },
   {
    "id": "w-arran-sherry-cask",
@@ -3383,7 +4634,13 @@
     "scotch",
     "cask strength"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "아란 셰리캐스크 CS",
+    "lines": [
+     "향 또는 맛: 토피, 초콜릿, 건포도, 감귤, 체리, 무화과, 다크초콜릿, 헤이즐넛 ( 내추럴 컬러, 논칠필터링)"
+    ]
+   }
   },
   {
    "id": "w-arran-port-cask",
@@ -3402,7 +4659,13 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "아란 포트 캐스크 피니쉬",
+    "lines": [
+     "향 또는 맛: 시나몬, 구운 사과, 캐러멜, 말린 과일, 바닐라, 꿀, 시트러스, 견과류, 초콜릿, 체리, 향신료, 오렌지, 쌉쌀함"
+    ]
+   }
   },
   {
    "id": "w-kilchoman-sanaig",
@@ -3422,7 +4685,13 @@
     "scotch",
     "peat"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "킬호만 사닉",
+    "lines": [
+     "향 또는 맛: 다크초콜릿,건포도,붉은열매,피트,후추, 토피( 내추럴 컬러, 논칠필터링)"
+    ]
+   }
   },
   {
    "id": "w-ardbeg-10",
@@ -3442,7 +4711,13 @@
     "scotch",
     "peat"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "아드벡 10",
+    "lines": [
+     "향 또는 맛: 바닐라, 감귤류, 레몬, 라임, 스모키, 씨솔트 카라멜, 밸런스( 논칠필터링 )"
+    ]
+   }
   },
   {
    "id": "w-ardbeg-corryvreckan",
@@ -3462,7 +4737,13 @@
     "scotch",
     "peat"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "아드벡 코리브레칸",
+    "lines": [
+     "향 또는 맛: 강한 피트 향, 다크초콜렛, 구운고기, 향신료, 바닐라, 바다 짠내, 오일리, 후추, 칠리, 캐러멜, 탄 오크,"
+    ]
+   }
   },
   {
    "id": "w-laphroaig-quarter-cask",
@@ -3482,7 +4763,13 @@
     "scotch",
     "peat"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "라프로익 쿼터캐스크",
+    "lines": [
+     "향 또는 맛: 오일리,버터리,토피,견과류,럼 향, 스위트,시리얼,콜라시럽 맛, 중간길이의 애프터, 프루티, 커스터드향, 시가연기향 애프터"
+    ]
+   }
   },
   {
    "id": "w-lagavulin-16",
@@ -3502,7 +4789,13 @@
     "scotch",
     "peat"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "라가불린 16",
+    "lines": [
+     "향 또는 맛: 스모키, 홍차, 셰리향, 바닐라향, 베이컨, 해초의 풍미, 말린과일의 달콤함, 스파이시"
+    ]
+   }
   },
   {
    "id": "w-octomore-15-1",
@@ -3522,7 +4815,13 @@
     "scotch",
     "peat"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "옥토모어 15.1",
+    "lines": [
+     "향 또는 맛: 캬라멜,시트러스,피트,아니스,바닐라,커스터드,열대과일,망고,바나나,살구잼,토피,몰트,그을린오크,스모키,바다내음"
+    ]
+   }
   },
   {
    "id": "w-kavalan-oloroso",
@@ -3540,7 +4839,13 @@
     "single malt",
     "taiwan"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "카발란 솔리스트 올로로쏘 셰리 CS [ 캐스크 스트렝스 ]",
+    "lines": [
+     "향 또는 맛:  키위,망고,멜론, 달콤함,열대과일,시트러스,감귤,후추,복합적인,부드러운,풍부한,섬세한"
+    ]
+   }
   },
   {
    "id": "w-kavalan-port",
@@ -3558,7 +4863,13 @@
     "single malt",
     "taiwan"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "카발란 솔리스트 포트 캐스크 CS [ 캐스크 스트렝스 ]",
+    "lines": [
+     "향 또는 맛:  과일, 견과류, 시트러스, 초콜릿, 레몬, 패션프루츠"
+    ]
+   }
   },
   {
    "id": "w-starward-fortis",
@@ -3576,7 +4887,13 @@
     "single malt",
     "australia"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "스타워드 포티스",
+    "lines": [
+     "향 또는 맛:  건포도, 바닐라, 열대과일, 무화과, 바나나, 캐러멜, 밀크 초콜릿( 논칠필터링)"
+    ]
+   }
   },
   {
    "id": "w-morris-muscat",
@@ -3594,7 +4911,13 @@
     "single malt",
     "australia"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "모리스 머스캣 배럴",
+    "lines": [
+     "향 또는 맛:  잘 익은 블랙베리, 말린 무화과, 달콤 화사한 향, 건포도, 다크초콜릿의 묵직한 달콤함, 오크향과 과일의 여운"
+    ]
+   }
   },
   {
    "id": "w-amrut-cs",
@@ -3612,7 +4935,13 @@
     "single malt",
     "india"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "암룻 인디안 CS 캐스크스트랭스",
+    "lines": [
+     "향 또는 맛:  비스킷, 커피, 설탕, 달콤, 쌉쌀, 보리, 시트러스, 버터, 오일리,흑설탕,코코아(인도북부 6줄 보리, 스코틀랜드 2줄 보리 사용)"
+    ]
+   }
   },
   {
    "id": "w-hibiki-blenders-choice",
@@ -3631,7 +4960,13 @@
     "japan"
    ],
    "note": "Soft, subtle fruit with a touch of wine-cask sweetness — Hibiki's upper-tier blend.",
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "히비키 블렌더스 초이스",
+    "lines": [
+     "향 또는 맛:  바닐라,파인애플, 복숭아, 우디향, 토피, 청사과, 크렌베리, 육두구맛, 오크, 캐러멜, 레드와인 여운"
+    ]
+   }
   },
   {
    "id": "w-hakushu-forest",
@@ -3650,7 +4985,13 @@
     "japan"
    ],
    "note": "Forest air, a faint smokiness, and a bitter-sweetness that lingers.",
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "하쿠슈 재패니즈 포레스트 비터스윗 에디션",
+    "lines": [
+     "향 또는 맛:  꿀,오렌지껍질, 청량한 숲 향,오렌지 마말레이드,은은한 카카오,에스프레소 옅은 스모키함"
+    ]
+   }
   },
   {
    "id": "w-woodford-reserve",
@@ -3670,7 +5011,13 @@
     "oak"
    ],
    "rec": false,
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "우드포드 리저브",
+    "lines": [
+     "향 또는 맛: 크림, 꿀, 향신료, 가죽, 코코아, 약한 스모키, 버터스카치, 구운 오크, 호밀, 생강, 아몬드오일, 럼"
+    ]
+   }
   },
   {
    "id": "w-russells-reserve",
@@ -3691,7 +5038,13 @@
    ],
    "rec": false,
    "blurb": "My favourite bourbon :)",
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "러셀 리저브 싱글배럴",
+    "lines": [
+     "향 또는 맛: 토피, 바닐라, 오크, 스파이시, 감초, 몰티, 브라운슈가, 시나몬, 너츠"
+    ]
+   }
   },
   {
    "id": "w-wild-turkey-8",
@@ -3711,7 +5064,13 @@
     "oak"
    ],
    "rec": false,
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "와일드터키 8",
+    "lines": [
+     "향 또는 맛: 흑설탕, 바닐라, 스파이시, 향신료, 오크"
+    ]
+   }
   },
   {
    "id": "w-wild-turkey-rare-breed",
@@ -3732,7 +5091,13 @@
    ],
    "rec": false,
    "origin": "barrel proof / a blend of 6, 8 and 12 year old",
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "와일드터키 레어 브리드",
+    "lines": [
+     "향 또는 맛: 정향,오크향,버터향/ 캬라멜,초콜렛, 허브 흑설탕 백후추의 여운"
+    ]
+   }
   },
   {
    "id": "w-jack-daniels-old7",
@@ -3753,7 +5118,13 @@
    ],
    "rec": false,
    "origin": "Tennessee whiskey, maple-charcoal filtered",
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "잭 다니엘 올드넘버세븐 Old No.7",
+    "lines": [
+     "향 또는 맛: 바나나 밀크쉐이크,바닐라,너트,캬라멜,구운 오크"
+    ]
+   }
   },
   {
    "id": "w-jack-daniels-single-barrel",
@@ -3774,7 +5145,13 @@
    ],
    "rec": false,
    "origin": "undiluted from the barrel",
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "잭 다니엘 싱글배럴 배럴스트렝스",
+    "lines": [
+     "향 또는 맛: 오크 스파이스,꿀,연기냄새,호두,말린과일,시나몬,후추,캬라멜"
+    ]
+   }
   },
   {
    "id": "w-four-roses-single-barrel",
@@ -3795,7 +5172,13 @@
    ],
    "rec": false,
    "origin": "chosen by the master distiller",
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "포 로지스 싱글배럴",
+    "lines": [
+     "향 또는 맛: 메이플 시럽향, 배, 코코아, 향신료, 잘 익은 자두맛, 바닐라 맛, 체리맛, 부드럽고, 섬세한 긴 여운."
+    ]
+   }
   },
   {
    "id": "w-barrell-seagrass",
@@ -3815,7 +5198,13 @@
     "pepper"
    ],
    "note": "Finished in Martinique rum, Madeira and apricot brandy barrels",
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "배럴 씨그라스 seagrass",
+    "lines": [
+     "마르티니크 럼, 마데이라&애프리코트 브랜디 배럴 피니시"
+    ]
+   }
   },
   {
    "id": "w-bulleit-rye",
@@ -3835,7 +5224,13 @@
     "pepper"
    ],
    "note": "95% rye, 5% malted barley / 6 years in American oak",
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "불렛라이",
+    "lines": [
+     "향 또는 맛: 건포도, 말린 살구, 가죽, 담배, 바닐라, 복숭아, 체리, 오렌지, 꿀, 메이플 시럽,계피,스파이스, 스모키,산뜻함"
+    ]
+   }
   },
   {
    "id": "w-whistlepig-10",
@@ -3856,7 +5251,13 @@
    ],
    "note": "95% or 100% rye — one of the highest-rated rye whiskies ever (96 points)",
    "blurb": "Want to know what rye tastes like? Pick this!!",
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "휘슬피그 10",
+    "lines": [
+     "라이 위스키 특성이 궁금하다면 선택!! x"
+    ]
+   }
   },
   {
    "id": "w-russells-rye",
@@ -3875,7 +5276,13 @@
     "spicy",
     "pepper"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "러셀 리저브 싱글배럴 라이",
+    "lines": [
+     "향 또는 맛: 레몬, 바닐라, 오크, 오렌지껍질, 후추, 시가, 타바코, 배, 향신료"
+    ]
+   }
   },
   {
    "id": "w-aberlour-abunadh-b77",
@@ -3895,7 +5302,13 @@
     "cask strength",
     "limited"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "아벨라워 CS 아부나흐 배치 77번",
+    "lines": [
+     "향 또는 맛: 졸인 오렌지,버터향,캬라멜,향신료,말린과일,셰리,과일케잌,마말레이드,진저브레드,후추,건포도,코코아가루"
+    ]
+   }
   },
   {
    "id": "sp-martell-vsop",
@@ -3911,7 +5324,13 @@
     "brandy",
     "fruit"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "마르텔 V.S.O.P",
+    "lines": [
+     "향 또는 맛: 프루티, 건포도, 바닐라"
+    ]
+   }
   },
   {
    "id": "sp-hennessy-xo",
@@ -3930,7 +5349,13 @@
     "luxury",
     "chocolate"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "헤네시 X.O",
+    "lines": [
+     "향 또는 맛: 말린 과일, 건포도, 말린 자두, 오크, 바닐라, 시나몬, 정향, 가죽, 다크초콜릿, 긴 여운"
+    ]
+   }
   },
   {
    "id": "sp-hennessy-vsop",
@@ -3946,7 +5371,13 @@
     "brandy",
     "honey"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "헤네시 V.S.O.P",
+    "lines": [
+     "향 또는 맛: 꿀, 바닐라, 프루티, 벌집, 오렌지, 멜론"
+    ]
+   }
   },
   {
    "id": "sp-solera-5",
@@ -3965,7 +5396,14 @@
     "chocolate",
     "vanilla"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "(럼) 솔레라 5 골드 오브 모리셔스 다크 럼",
+    "lines": [
+     "향 또는 맛: 구운 견과류, 초콜릿, 바닐라, 오크, 몰트, 달콤한, 부드럽고 긴 여운/ 솔레라 방식으로 5년 숙성한 럼",
+     "정보: 포트와인 오크-아메리칸 오크- 버번 오크통 총 3가지 오크통 사용"
+    ]
+   }
   },
   {
    "id": "sp-bacardi-carta-blanca",
@@ -3980,7 +5418,13 @@
     "white rum",
     "light"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "바카디 카르타 블랑카",
+    "lines": [
+     "깔끔하고 드라이한 화이트 럼."
+    ]
+   }
   },
   {
    "id": "sp-goslings",
@@ -3996,7 +5440,14 @@
     "molasses",
     "spice"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "(럼) 고슬링 블랙 실 럼",
+    "lines": [
+     "향 또는 맛: 버터스카치,바닐라,허브,캬라멜,시나몬/ 복잡한, 스파이시,달콤,당밀,과일조림,오렌지/ 부드러움,바닐라,정향",
+     "메스칼 중에서 블루 아가베(agave azul, Agave tequilana), 혹은 데킬라 아가베로 불리는 용설란만을 재료로 해서"
+    ]
+   }
   },
   {
    "id": "sp-jose-cuervo",
@@ -4011,7 +5462,13 @@
     "agave",
     "silver"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "호세 쿠엘보 실버",
+    "lines": [
+     "블루 아가베로 만든 실버(언에이지드) 데킬라."
+    ]
+   }
   },
   {
    "id": "sp-smirnoff",
@@ -4025,7 +5482,13 @@
     "vodka",
     "clean"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "스미노프 레드",
+    "lines": [
+     "색과 맛, 냄새가 없는 깔끔한 보드카."
+    ]
+   }
   },
   {
    "id": "sp-hwayo",
@@ -4041,7 +5504,214 @@
     "rice",
     "traditional"
    ],
-   "price_label": "15 ml"
+   "price_label": "15 ml",
+   "ko": {
+    "name": "화요",
+    "lines": [
+     "쌀로 증류한 우리나라 전통주, 53도."
+    ]
+   }
+  },
+  {
+   "id": "ev-kinotea-neat",
+   "section": "event",
+   "style": "Craft gin",
+   "name": "KI NO TEA — Chilled Neat",
+   "abv": "45.1%",
+   "group": "KI NO TEA Kyoto Dry Gin",
+   "group_meta": "45.1% · Uji, Kyoto",
+   "group_note": "Clean, delicate craft gin distilled in Uji, Kyoto with fine green tea (tencha & gyokuro), yuzu, hinoki, and ginger botanicals.",
+   "price": 15000,
+   "price_label": "30 ml",
+   "image": "assets/img/event-kinotea.jpg",
+   "thumb": "tall",
+   "description": "Served chilled, straight from the fridge.",
+   "tags": [
+    "event",
+    "japanese",
+    "gin",
+    "ki no tea",
+    "green tea",
+    "kyoto",
+    "uji",
+    "neat"
+   ],
+   "source": "poster",
+   "ko": {
+    "name": "키노티 — 칠드 니트",
+    "lines": [
+     "냉장 보관한 키노티를 그대로, 30ml."
+    ],
+    "group": "키노티 교토 드라이 진",
+    "group_meta": "45.1% · 교토 우지",
+    "group_note": "교토 우지 지역 최고급 녹차(텐차·교쿠로)와 유자·히노키·생강 등 일본 보태니컬이 어우러진 깔끔하고 섬세한 크래프트 진."
+   }
+  },
+  {
+   "id": "ev-kinotea-soda",
+   "section": "event",
+   "style": "Craft gin",
+   "name": "KI NO TEA — Soda Highball",
+   "abv": "45.1%",
+   "group": "KI NO TEA Kyoto Dry Gin",
+   "price": 16000,
+   "description": "KI NO TEA 30 ml + soda 120 ml.",
+   "tags": [
+    "event",
+    "japanese",
+    "gin",
+    "ki no tea",
+    "highball",
+    "soda"
+   ],
+   "source": "poster",
+   "ko": {
+    "name": "키노티 — 탄산수 하이볼",
+    "lines": [
+     "키노티 30ml + 탄산수 120ml."
+    ],
+    "group": "키노티 교토 드라이 진"
+   }
+  },
+  {
+   "id": "ev-kinotea-mizuwari",
+   "section": "event",
+   "style": "Craft gin",
+   "name": "KI NO TEA — Mizuwari",
+   "abv": "45.1%",
+   "group": "KI NO TEA Kyoto Dry Gin",
+   "price": 18000,
+   "description": "KI NO TEA 45 ml + cold water 45 ml, with a big ice cube.",
+   "tags": [
+    "event",
+    "japanese",
+    "gin",
+    "ki no tea",
+    "mizuwari"
+   ],
+   "source": "poster",
+   "ko": {
+    "name": "키노티 — 미즈와리",
+    "lines": [
+     "키노티 45ml + 찬물 45ml, 큰 얼음 한 조각과 함께."
+    ],
+    "group": "키노티 교토 드라이 진"
+   }
+  },
+  {
+   "id": "ev-kinotea-martini",
+   "section": "event",
+   "style": "Craft gin",
+   "name": "KI NO TEA — Dry Martini",
+   "abv": "45.1%",
+   "group": "KI NO TEA Kyoto Dry Gin",
+   "price": 22000,
+   "description": "KI NO TEA 60 ml + dry Dolin vermouth 10 ml + lemon peel.",
+   "tags": [
+    "event",
+    "japanese",
+    "gin",
+    "ki no tea",
+    "martini"
+   ],
+   "source": "poster",
+   "ko": {
+    "name": "키노티 — 드라이 마티니",
+    "lines": [
+     "키노티 60ml + 드라이 돌린 베르무트 10ml + 레몬 필."
+    ],
+    "group": "키노티 교토 드라이 진"
+   }
+  },
+  {
+   "id": "ev-hibiki-bc",
+   "section": "event",
+   "name": "Hibiki Blender's Choice",
+   "abv": "43%",
+   "style": "Blended whisky",
+   "price": 32000,
+   "price_label": "30 ml",
+   "image": "assets/img/event-hibiki.jpg",
+   "thumb": "tall",
+   "description": "Suntory's signature blended whisky aged in wine casks — ripe fruit, honey, and gentle smoke.",
+   "tags": [
+    "event",
+    "japanese",
+    "whisky",
+    "blended",
+    "hibiki",
+    "honey",
+    "fruit",
+    "smoke"
+   ],
+   "source": "poster",
+   "ko": {
+    "name": "히비키 블렌더스 초이스",
+    "lines": [
+     "와인 캐스크 숙성 원액을 블렌딩해 잘 익은 과일, 꿀, 부드러운 스모키함이 어우러진 산토리의 대표 블렌디드 위스키."
+    ]
+   }
+  },
+  {
+   "id": "ev-hakushu-bittersweet",
+   "section": "event",
+   "name": "Hakushu Bittersweet Edition",
+   "abv": "43%",
+   "style": "Single malt whisky",
+   "price": 32000,
+   "price_label": "30 ml",
+   "image": "assets/img/event-hakushu-bittersweet.jpg",
+   "thumb": "tall",
+   "description": "Limited Hakushu edition layering subtle peat, bittersweet cacao and dark chocolate with citrus and a crisp forest finish.",
+   "tags": [
+    "event",
+    "japanese",
+    "whisky",
+    "single malt",
+    "hakushu",
+    "peat",
+    "cacao",
+    "forest"
+   ],
+   "source": "poster",
+   "ko": {
+    "name": "하쿠슈 비터스윗 에디션",
+    "lines": [
+     "은은한 피트감과 쌉쌀한 카카오·다크 초콜릿, 시트러스와 상쾌한 숲의 여운이 겹쳐지는 하쿠슈 한정 에디션."
+    ]
+   }
+  },
+  {
+   "id": "ev-hakushu-12",
+   "section": "event",
+   "name": "Hakushu Aged 12 Years",
+   "abv": "43%",
+   "style": "Single malt whisky",
+   "price": 40000,
+   "price_label": "30 ml",
+   "second_price": 20000,
+   "second_price_label": "15 ml",
+   "image": "assets/img/event-hakushu-12.jpg",
+   "thumb": "tall",
+   "description": "A 12-year single malt from the Southern Alps forest distillery — crisp green apple, pear, refreshing mint, and soft smoke in balance.",
+   "tags": [
+    "event",
+    "japanese",
+    "whisky",
+    "single malt",
+    "hakushu",
+    "apple",
+    "pear",
+    "mint",
+    "smoke"
+   ],
+   "source": "poster",
+   "ko": {
+    "name": "하쿠슈 12년",
+    "lines": [
+     "남알프스 숲속 증류소에서 12년 이상 숙성한 대표작. 풋사과·배, 민트의 청량감과 부드러운 스모키가 균형을 이룹니다."
+    ]
+   }
   },
   {
    "id": "food-popcorn",
@@ -4056,7 +5726,14 @@
     "popcorn",
     "snack",
     "vegetarian"
-   ]
+   ],
+   "ko": {
+    "name": "산더미 팝콘 🍿",
+    "lines": [
+     "갓 튀긴 팝콘은 얼마나 맛있게요? :)",
+     "자꾸 손이 가다보면 어느새 순삭"
+    ]
+   }
   },
   {
    "id": "food-nachos",
@@ -4071,7 +5748,14 @@
     "nachos",
     "cheese",
     "snack"
-   ]
+   ],
+   "ko": {
+    "name": "그냥 나초",
+    "lines": [
+     "치즈 디핑 소스에 푹 찍어 먹는 바삭한 나초 :)",
+     "토핑 추가( 치즈 1,500원/ 베이컨 크럼블 1,500원)"
+    ]
+   }
   },
   {
    "id": "food-fries",
@@ -4086,7 +5770,14 @@
     "fries",
     "potato",
     "snack"
-   ]
+   ],
+   "ko": {
+    "name": "그냥 감자튀김",
+    "lines": [
+     "토핑 추가( 치즈 1,500원/ 베이컨 크럼블 1,500원)",
+     "간단한게 최고, 케찹과 감자튀김"
+    ]
+   }
   },
   {
    "id": "food-loaded-fries",
@@ -4102,7 +5793,14 @@
     "cheese",
     "bacon",
     "snack"
-   ]
+   ],
+   "ko": {
+    "name": "풀 토핑 감자튀김",
+    "lines": [
+     "( 감자+치즈+베이컨 크럼블 )",
+     "고소한 치즈에 짭짤한 베이컨까지! 냄새부터 최고"
+    ]
+   }
   },
   {
    "id": "food-cheese-spaghetti",
@@ -4117,7 +5815,13 @@
     "pasta",
     "cheese",
     "hot"
-   ]
+   ],
+   "ko": {
+    "name": "치즈 오븐 스파게티",
+    "lines": [
+     "피자집 치즈오븐스파게티가 우리의 라이벌!!"
+    ]
+   }
   },
   {
    "id": "food-vanilla-ice-cream",
@@ -4130,7 +5834,55 @@
     "dessert",
     "ice cream",
     "sweet"
-   ]
+   ],
+   "ko": {
+    "name": "바닐라 아이스크림",
+    "lines": [
+     "술이 살짝 오르면 달달한게 땡기는 법이죠"
+    ]
+   }
   }
- ]
+ ],
+ "ui": {
+  "en": {
+   "search": "Search: peat, sweet, gin, Macallan…",
+   "results": "{n} items for “{q}”",
+   "noresult": "Nothing for “{q}” — try a flavour (peat, sweet), a spirit (gin, rum) or a name",
+   "goodtoknow": "Good to Know",
+   "goodtoknow_sub": "Hours, house rules, stamps and how to order a whisky.",
+   "theme_dark": "Switch to light mode",
+   "theme_light": "Switch to dark mode",
+   "clear": "Clear search",
+   "dinein": "takeaway",
+   "dinein_only": "dine-in only",
+   "drams": "drams",
+   "bottle": "bottle",
+   "sub": "BAR & Coffee · English &amp; 한국어",
+   "footer_hours": "Open 19:30 – 03:00 · Days off on NAVER Maps",
+   "footer_note": "Prices in Korean won (₩) · follows the printed menu of 2 November 2026",
+   "updated": "Last updated",
+   "loading": "Loading the menu…",
+   "error": "The menu could not be loaded. Please refresh or ask the bar."
+  },
+  "ko": {
+   "search": "검색: 피트, 달콤, 진, 맥켈란…",
+   "results": "“{q}” 검색 결과 {n}개",
+   "noresult": "“{q}”에 해당하는 메뉴가 없습니다 — 맛(피트, 달콤), 술(진, 럼) 또는 이름으로 찾아보세요",
+   "goodtoknow": "알아두실 것",
+   "goodtoknow_sub": "영업 시간, 이용 안내, 쿠폰과 위스키 주문법.",
+   "theme_dark": "라이트 모드로 전환",
+   "theme_light": "다크 모드로 전환",
+   "clear": "검색어 지우기",
+   "dinein": "테이크아웃",
+   "dinein_only": "매장 전용",
+   "drams": "잔",
+   "bottle": "병",
+   "sub": "BAR & Coffee · English / 한국어",
+   "footer_hours": "매일 19:30 – 03:00 · 휴무는 네이버지도 공지",
+   "footer_note": "가격은 원(₩) · 2026년 11월 2일 인쇄 메뉴판 기준",
+   "updated": "최종 수정",
+   "loading": "메뉴를 불러오는 중…",
+   "error": "메뉴를 불러오지 못했습니다. 새로고침하거나 직원에게 문의해 주세요."
+  }
+ }
 }

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>woodenTAMPER — Bar Menu (English)</title>
-<meta name="description" content="English menu of woodenTAMPER, a whisky and cocktail bar in Gangseo-gu, Seoul. Signatures, cocktails, whiskies, tasting sets, coffee and side menu. Open 19:30–03:00.">
+<title>woodenTAMPER — Bar Menu</title>
+<meta name="description" content="woodenTAMPER, a whisky and cocktail bar in Gangseo-gu, Seoul. Signatures, cocktails, whiskies, tasting sets, coffee and side menu — English and Korean. Open 19:30–03:00.">
 <meta name="theme-color" content="#14110F">
-<meta property="og:title" content="woodenTAMPER — Bar Menu (English)">
+<meta property="og:title" content="woodenTAMPER — Bar Menu">
 <meta property="og:description" content="Signatures, cocktails, whiskies and tasting sets. Scan, browse, order. Open 19:30–03:00 in Gangseo-gu, Seoul.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
@@ -19,7 +19,11 @@
   <div class="top-bar">
     <div class="brand">
       <span class="mark">woodenTAMPER</span>
-      <span class="sub">BAR &amp; Coffee · English Menu</span>
+      <span class="sub" id="brandsub">BAR &amp; Coffee · Menu</span>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-en" class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button id="lang-ko" class="lang-btn" type="button" data-lang="ko" aria-pressed="false">한국어</button>
     </div>
     <button id="theme" class="icon-btn" type="button" aria-label="Switch to light mode" title="Light / dark">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path id="theme-icon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
@@ -39,12 +43,12 @@
 </header>
 
 <main id="menu" class="menu" aria-live="polite" aria-busy="true">
-  <div class="loading">Loading the menu…</div>
+  <div class="loading" id="loading">Loading the menu…</div>
 </main>
 
 <footer class="foot">
   <div class="foot-mark">woodenTAMPER</div>
-  <p class="foot-hours">Open 19:30 – 03:00 <span class="dot">·</span> Days off on NAVER Maps</p>
+  <p class="foot-hours" id="foot-hours">Open 19:30 – 03:00 <span class="dot">·</span> Days off on NAVER Maps</p>
   <p class="foot-addr">
     <a href="https://maps.google.com/?q=woodenTAMPER+%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C+%EA%B0%95%EC%84%9C%EA%B5%AC+%EA%B0%95%EC%84%9C%EB%A1%9C29%EA%B8%B8+11" target="_blank" rel="noopener">11 Gangseo-ro 29-gil, Gangseo-gu, Seoul</a><br>
     <span class="ko">서울특별시 강서구 강서로29길 11, 1층 101호</span>
@@ -54,8 +58,8 @@
     <a href="https://www.instagram.com/bar_wdtp/" target="_blank" rel="noopener">@bar_wdtp</a>
   </p>
   <p class="foot-note">
-    English menu · prices in Korean won (₩) · follows the printed menu of 2 November 2026.<br>
-    Last updated <span id="updated">2026-11-28</span>.
+    <span id="foot-note">English menu · prices in Korean won (₩) · follows the printed menu of 2 November 2026.</span><br>
+    <span id="foot-updated">Last updated 2026-11-28</span>
   </p>
 </footer>
 
