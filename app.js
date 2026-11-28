@@ -79,18 +79,34 @@
 
   function setLang(lang) {
     state.lang = lang;
+    const ko = lang === "ko";
     try { localStorage.setItem("wdtp-lang", lang); } catch (e) { /* ignore */ }
     document.documentElement.lang = lang;
+    document.title = ko ? "woodenTAMPER — 바 메뉴" : "woodenTAMPER — Bar Menu";
     document.querySelectorAll(".lang-btn").forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
     });
+    const langGroup = $(".lang");
+    if (langGroup) langGroup.setAttribute("aria-label", ko ? "언어" : "Language");
+    tabsEl.setAttribute("aria-label", ko ? "메뉴 분류" : "Menu sections");
+    const lbClose = $("#lbclose");
+    if (lbClose) lbClose.setAttribute("aria-label", ko ? "사진 닫기" : "Close picture");
     qEl.placeholder = ui("search");
     qEl.setAttribute("aria-label", ui("search"));
     clearEl.setAttribute("aria-label", ui("clear"));
-    $("#brandsub").textContent = isKo() ? "BAR & Coffee · 메뉴" : "BAR & Coffee · Menu";
+    const loadingEl = $("#loading");
+    if (loadingEl) loadingEl.textContent = ui("loading");
+    $("#brandsub").textContent = ko ? "BAR & Coffee · 메뉴" : "BAR & Coffee · Menu";
     $("#foot-hours").textContent = ui("footer_hours");
     $("#foot-note").textContent = ui("footer_note");
     $("#foot-updated").textContent = ui("updated") + " " + (state.data ? state.data.meta.updated : "");
+    // the address reads Korean-first in Korean, English-first in English
+    const addrEn = "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul";
+    const addrKo = "서울특별시 강서구 강서로29길 11, 1층 101호";
+    $("#foot-addr").textContent = ko ? addrKo : addrEn;
+    $("#foot-addr2").textContent = ko ? addrEn : addrKo;
+    $("#foot-addr2").setAttribute("lang", ko ? "en" : "ko");
+    themeBtn.setAttribute("title", ko ? "라이트 / 다크" : "Light / dark");
     if (state.data) { renderTabs(); render(); }
   }
 
@@ -134,8 +150,23 @@
       <button class="tab" role="tab" type="button" data-tab="${t.id}"
               aria-selected="${t.id === state.tab}">${esc(tabLabel(t))}</button>`).join("");
     // keep the active tab in view after a language switch
+    revealActiveTab(false);
+  }
+
+  /* scroll the strip just enough to show the active chip, never the page */
+  function revealActiveTab(smooth) {
     const active = tabsEl.querySelector('.tab[aria-selected="true"]');
-    if (active) active.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (!active) return;
+    const pad = 16;
+    const left = active.offsetLeft - pad;
+    const right = active.offsetLeft + active.offsetWidth + pad;
+    const viewLeft = tabsEl.scrollLeft;
+    const viewRight = viewLeft + tabsEl.clientWidth;
+    if (left < viewLeft) {
+      tabsEl.scrollTo({ left: Math.max(0, left - pad), behavior: smooth ? "smooth" : "auto" });
+    } else if (right > viewRight) {
+      tabsEl.scrollTo({ left: right - tabsEl.clientWidth + pad, behavior: smooth ? "smooth" : "auto" });
+    }
   }
 
   function syncTabs(activeId) {
@@ -149,6 +180,7 @@
     if (!wrap) return;
     const atEnd = tabsEl.scrollLeft + tabsEl.clientWidth >= tabsEl.scrollWidth - 2;
     wrap.classList.toggle("at-end", atEnd || tabsEl.scrollWidth <= tabsEl.clientWidth);
+    wrap.classList.toggle("at-start", tabsEl.scrollLeft <= 2);
   }
 
   function setTab(id, opts = {}) {
@@ -159,10 +191,7 @@
       clearEl.hidden = true;
     }
     syncTabs(id);
-    const active = tabsEl.querySelector('.tab[aria-selected="true"]');
-    if (active && active.scrollIntoView) {
-      active.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
-    }
+    revealActiveTab(true);
     if (history.replaceState) history.replaceState(null, "", state.q ? "#" : "#" + id);
     render();
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
@@ -232,22 +261,24 @@
     }
     if (it.abv) out.push(`<span class="chip abv">${esc(it.abv)}</span>`);
     if (!it.glass && it.strength) out.push(`<span class="chip">${esc(it.strength)}</span>`);
-    if (it.grapes) out.push(`<span class="chip">${esc(it.grapes)}</span>`);
-    if (it.price_30) out.push(`<span class="chip price-chip">30 ml ${money(it.price_30)}</span>`);
-    if (it.second_price) out.push(`<span class="chip price-chip">${esc(it.second_price_label)} ${money(it.second_price)}</span>`);
+    if (it.grapes) out.push(`<span class="chip">${esc(isKo() && it.grapes_ko ? it.grapes_ko : it.grapes)}</span>`);
+    if (it.price_30) out.push(`<span class="chip price-chip">${isKo() ? "30ml" : "30 ml"} ${money(it.price_30)}</span>`);
+    if (it.second_price) out.push(`<span class="chip price-chip">${esc(priceLabel(it.second_price_label))} ${money(it.second_price)}</span>`);
     if (it.flag === "Warning") out.push(`<span class="chip warn">⚠ ${isKo() ? "주의" : "Warning"}</span>`);
     if (it.badge) out.push(`<span class="chip new">${esc(isKo() && it.badge_ko ? it.badge_ko : it.badge)}</span>`);
     return out.length ? `<div class="chips">${out.join("")}</div>` : "";
   }
 
   function bodyHTML(it, opts) {
+    const koPours = isKo() && it.ko && Array.isArray(it.ko.pours) ? it.ko.pours : null;
     const poursHTML = Array.isArray(it.pours) && it.pours.length
-      ? `<ul class="pours">${it.pours.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : "";
+      ? `<ul class="pours">${(koPours || it.pours).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : "";
     if (isKo() && it.ko && it.ko.lines && it.ko.lines.length) {
       const ko = it.ko;
       const lines = ko.lines.map((l) => `<p class="desc">${esc(l)}</p>`).join("");
       const note = ko.note ? `<p class="note">${esc(ko.note)}</p>` : "";
-      return lines + poursHTML + note;
+      const koOrigin = ko.origin && !opts.noOrigin ? `<p class="origin">${esc(ko.origin)}</p>` : "";
+      return koOrigin + lines + poursHTML + note;
     }
     const blurb = opts.blurb || it.blurb;
     const blurbHTML = blurb ? `<p class="blurb">${esc(blurb)}</p>` : "";
@@ -275,7 +306,8 @@
       : "";
     const rank = opts.rank ? `<span class="rank">${esc(opts.rank)}</span>` : "";
     const kr = it.korean_name && !isKo() ? ` <span class="kr">${esc(it.korean_name)}</span>` : "";
-    const rec = it.rec && !opts.noRec ? ` <span class="rec" aria-label="recommended">★</span>` : "";
+    const rec = it.rec && !opts.noRec
+      ? ` <span class="rec" aria-label="${isKo() ? "추천" : "recommended"}">★</span>` : "";
 
     return `
       <article class="item" id="i-${esc(it.id)}">
@@ -321,10 +353,11 @@
     }
     const sub = sk.subtitle ? `<p class="sec-sub">${esc(sk.subtitle)}</p>` : "";
     const note = sk.note ? `<p class="sec-note">${esc(sk.note)}</p>` : "";
+    const heading = opts.hideTitle ? "" : `<h2>${esc(title)}</h2>`;
     return `
       <section class="sec" id="sec-${esc(sec.id)}" aria-label="${esc(title)}">
-        <header class="sec-head">
-          <h2>${esc(title)}</h2>
+        <header class="sec-head${opts.hideTitle ? " sec-head-plain" : ""}">
+          ${heading}
           ${sub}${note}
         </header>
         <div class="items">${itemsHTML(items, opts)}</div>
@@ -364,11 +397,13 @@
     const best = state.data.best;
     const bk = isKo() && best.ko ? best.ko : best;
     const groups = best.groups.map((g, i) => {
-      const title = bk.groups && bk.groups[i] ? bk.groups[i] : g.title;
+      // best.ko.groups holds plain strings; best.groups holds objects with .title
+      const koTitle = isKo() && bk.groups && typeof bk.groups[i] === "string" ? bk.groups[i] : null;
+      const title = koTitle || g.title;
       const items = g.items.map((ref) => {
         const it = state.itemsById[ref.id];
         if (!it) return "";
-        return itemHTML(it, { rank: ref.rank, blurb: ref.blurb, noOrigin: !ref.blurb });
+        return itemHTML(it, { rank: ref.rank, blurb: ref.blurb, noOrigin: !!ref.blurb });
       }).join("");
       return `
         <section class="group" aria-label="${esc(title)}">
@@ -425,10 +460,14 @@
     }
 
     const tab = state.data.tabs.find((t) => t.id === state.tab) || state.data.tabs[0];
+    const single = tab.sections.length === 1;
     let html = tab.sections.map((sid) => {
       const sec = state.sectionsById[sid];
       if (!sec) return "";
-      const block = sectionHTML(sec, state.itemsBySection[sid] || []);
+      // a tab that is exactly one section already carries that name on the tab chip
+      const secTitle = (isKo() && sec.ko ? sec.ko : sec).title;
+      const hideTitle = single && secTitle === tabLabel(tab);
+      const block = sectionHTML(sec, state.itemsBySection[sid] || [], { hideTitle });
       return sid === "tasting_set" ? block + infoHTML(["whisky-start"]) : block;
     }).join("");
 

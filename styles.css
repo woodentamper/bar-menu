@@ -203,34 +203,45 @@ html[data-theme="light"] .lang-btn[aria-pressed="true"] { color: #FFFDF8; }
 .tabs-wrap {
   position: relative;
 }
+/* left / right fades hint that the bar scrolls; each hides at its edge */
+.tabs-wrap::before,
 .tabs-wrap::after {
   content: "";
   position: absolute;
   top: 0;
-  right: 0;
   bottom: 10px;
-  width: 34px;
+  width: 30px;
   pointer-events: none;
-  background: linear-gradient(to right, transparent, var(--bg) 70%);
-  opacity: 1;
   transition: opacity .2s;
 }
+.tabs-wrap::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg) 30%, transparent);
+}
+.tabs-wrap::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg) 30%, transparent);
+}
 .tabs-wrap.at-end::after { opacity: 0; }
+.tabs-wrap.at-start::before { opacity: 0; }
 
 .tabs {
   display: flex;
-  gap: 6px;
+  gap: 7px;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  padding: 0 12px 9px;
-  scroll-padding-inline: 12px;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  padding: 2px 16px 10px;
+  scroll-padding-inline: 16px;
 }
 .tabs::-webkit-scrollbar { display: none; }
 
 .tab {
   flex: 0 0 auto;
+  scroll-snap-align: start;
   border: 1px solid var(--line);
   background: transparent;
   color: var(--fg-2);
@@ -241,9 +252,11 @@ html[data-theme="light"] .lang-btn[aria-pressed="true"] { color: #FFFDF8; }
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: color .16s, background .16s, border-color .16s;
 }
 .tab:hover { color: var(--fg); border-color: var(--line-2); }
+.tab:active { transform: scale(.97); }
 .tab[aria-selected="true"] {
   background: var(--gold);
   border-color: var(--gold);
@@ -294,6 +307,7 @@ html[data-theme="light"] .tab[aria-selected="true"] { color: #FFFDF8; }
 .sec { padding: 22px 0 4px; scroll-margin-top: 150px; }
 
 .sec-head { padding: 0 16px 12px; }
+.sec-head-plain h2 { display: none; }
 
 .sec-head h2 {
   margin: 0;

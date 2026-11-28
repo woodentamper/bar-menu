@@ -50,13 +50,28 @@ Every item carries both languages: the English fields at the top level and a `ko
   "tags": ["peat", "sweet"],      // what guests can search for
   "image": "assets/img/name.jpg", // optional
   "rec": true,                    // shows the gold ★
-  "badge": "New for Q2 2026",     // optional small chip
+  "badge": "New for Q2 2026",     // optional small chip ("badge_ko" for Korean)
   "ko": {                         // Korean version of the same item
     "name": "새 술",
-    "lines": ["- 설명 한두 문장."]
+    "lines": ["- 설명 한두 문장."],
+    "origin": "스페이사이드 / 올로로소 셰리 캐스크",   // optional, replaces `origin` in Korean
+    "pours": ["아드벡 10년 15ml"],                  // optional, replaces `pours` in Korean
+    "group": "...", "group_meta": "...", "group_note": "..."  // Korean of the group fields
   }
 }
 ```
+
+`grapes` has an optional `grapes_ko` (e.g. `"Shiraz"` → `"쉬라즈"`), `badge` an optional
+`badge_ko`. Anything Korean-specific goes inside the `ko` block; when a Korean field is
+missing the English one is shown.
+
+Tabs (top strip, in order): `all`, `event`, `best`, `signatures`, `highball`, `mocktail`,
+`long`, `short`, `beer`, `wine`, `whisky`, `tasting`, `coffee`, `food`. A tab whose single
+section carries the same name as the tab shows only the section's subtitle.
+
+Every visible string must exist in both languages: check with `python3 audit.py` in the
+task folder, which renders all tabs in EN and KO and flags `[object Object]` or a leftover
+in either language.
 
 To add a photo, drop a JPEG in `assets/img/` and point `image` at it. Nothing else changes.
 

@@ -19,11 +19,10 @@
    "sections": [
     "event",
     "signature",
-    "long",
-    "short",
     "highball",
     "mocktail",
-    "coffee",
+    "long",
+    "short",
     "beer",
     "wine",
     "tasting_set",
@@ -38,6 +37,7 @@
     "tequila",
     "vodka",
     "traditional",
+    "coffee",
     "food"
    ],
    "curated": false,
@@ -73,19 +73,52 @@
    "label_ko": "시그니처"
   },
   {
-   "id": "cocktails",
-   "label": "Cocktails",
+   "id": "highball",
+   "label": "Highballs",
+   "label_ko": "하이볼",
    "sections": [
-    "highball",
-    "mocktail",
-    "long",
-    "short",
-    "beer",
+    "highball"
+   ]
+  },
+  {
+   "id": "mocktail",
+   "label": "Non-Alcoholic",
+   "label_ko": "논알콜 칵테일",
+   "sections": [
+    "mocktail"
+   ]
+  },
+  {
+   "id": "long",
+   "label": "Long Drinks",
+   "label_ko": "롱 드링크",
+   "sections": [
+    "long"
+   ]
+  },
+  {
+   "id": "short",
+   "label": "Short Drinks",
+   "label_ko": "숏 드링크",
+   "sections": [
+    "short"
+   ]
+  },
+  {
+   "id": "beer",
+   "label": "Beer",
+   "label_ko": "맥주",
+   "sections": [
+    "beer"
+   ]
+  },
+  {
+   "id": "wine",
+   "label": "Wine",
+   "label_ko": "와인",
+   "sections": [
     "wine"
-   ],
-   "curated": false,
-   "info": false,
-   "label_ko": "칵테일"
+   ]
   },
   {
    "id": "whisky",
@@ -166,7 +199,7 @@
   },
   {
    "id": "long",
-   "tab": "cocktails",
+   "tab": "long",
    "title": "Long Drinks",
    "subtitle": "A lighter, lower-strength cocktail",
    "note": null,
@@ -177,7 +210,7 @@
   },
   {
    "id": "short",
-   "tab": "cocktails",
+   "tab": "short",
    "title": "Short Drinks",
    "subtitle": "A stronger cocktail, served short",
    "note": "◆ = about the strength of one shot of soju",
@@ -189,7 +222,7 @@
   },
   {
    "id": "highball",
-   "tab": "cocktails",
+   "tab": "highball",
    "title": "Highballs",
    "subtitle": "Spirit plus mixer — around 4% ABV and easy to drink",
    "note": "Soda > dry highball  /  Tonic > bright highball  /  Ginger ale > cocktail-like highball. Want a different spirit? We'll make your highball with anything we have.",
@@ -201,7 +234,7 @@
   },
   {
    "id": "mocktail",
-   "tab": "cocktails",
+   "tab": "mocktail",
    "title": "Mocktails",
    "subtitle": "Cocktails with no alcohol at all",
    "note": null,
@@ -224,7 +257,7 @@
   },
   {
    "id": "beer",
-   "tab": "cocktails",
+   "tab": "beer",
    "title": "Beer",
    "subtitle": "A drink made by fermenting grain — barley, wheat and the like",
    "note": null,
@@ -235,7 +268,7 @@
   },
   {
    "id": "wine",
-   "tab": "cocktails",
+   "tab": "wine",
    "title": "Wine",
    "subtitle": "A drink made by fermenting grapes — by the bottle",
    "note": null,
@@ -686,6 +719,7 @@
     "title": "찾아오시는 길",
     "lines": [
      "서울특별시 강서구 강서로29길 11, 1층 101호",
+     "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul, Korea (1F, #101)",
      "인스타그램 @bar_wdtp  ·  +82 10-3365-9517",
      "우든탬퍼 — BAR & Coffee"
     ]
@@ -980,7 +1014,8 @@
     "lines": [
      "다크럼과 데킬라의 묵직함, 살구브랜디와 라임즙의 산미, 시나몬향이 살짝 들어가는 어둡고 강렬한 한 잔."
     ]
-   }
+   },
+   "badge_ko": "2026 Q2 신메뉴"
   },
   {
    "id": "sig-creamy-sunset",
@@ -3279,7 +3314,8 @@
      "럼에서 비롯한 달콤한 향신료 아로마가 느껴져 전반적으로 부드러운 느낌을 줍니다,"
     ],
     "origin": "호주"
-   }
+   },
+   "grapes_ko": "쉬라즈, 메를로, 카베르네 소비뇽"
   },
   {
    "id": "wine-submission",
@@ -3312,7 +3348,8 @@
      "묵직하고 크리미한 와인, 과실향이 좋게 느껴져 부드러운 목 넘김이 좋습니다."
     ],
     "origin": "미국"
-   }
+   },
+   "grapes_ko": "카베르네 소비뇽, 메를로, 말벡"
   },
   {
    "id": "wine-elephant",
@@ -3345,7 +3382,8 @@
      "바디: ★★★ 타닌:★★ 당도:★★ 산미:★★★★  [ VIVINO 평점: 3.6 ]"
     ],
     "origin": "호주"
-   }
+   },
+   "grapes_ko": "피노누아"
   },
   {
    "id": "wine-twohands",
@@ -3378,7 +3416,8 @@
      "바디: ★★★★ 타닌:★★★ 당도:★ 산미:★★★  [ VIVINO 평점: 3.6 ]"
     ],
     "origin": "호주 맥라렌 베일"
-   }
+   },
+   "grapes_ko": "쉬라즈 100%"
   },
   {
    "id": "wine-wakefield",
@@ -3411,7 +3450,8 @@
      "바디: ★★★★ 타닌:★★★ 당도:★ 산미:★★★★"
     ],
     "origin": "호주"
-   }
+   },
+   "grapes_ko": "쉬라즈"
   },
   {
    "id": "wine-alamos",
@@ -3444,7 +3484,8 @@
      "미디엄 바디에 부드러운 타닌, 과실 향이 가득한 미디엄 피니시"
     ],
     "origin": "아르헨티나"
-   }
+   },
+   "grapes_ko": "말벡"
   },
   {
    "id": "wine-dondavid",
@@ -3477,7 +3518,8 @@
      "바디: ★★★★ 타닌:★★★ 당도:★★ 산미:★★★"
     ],
     "origin": "아르헨티나"
-   }
+   },
+   "grapes_ko": "말벡"
   },
   {
    "id": "wine-conosur",
@@ -3509,7 +3551,8 @@
      "피니시- 스모크, 다크 초콜릿, 묵직하고 매끄러운 여운",
      "바디: ★★★★ 타닌: ★★★★ 당도: ★ 산미: ★★★ [ vivino평점: 3.8 ]"
     ]
-   }
+   },
+   "grapes_ko": "시라 100%"
   },
   {
    "id": "wine-saintcosme",
@@ -3542,7 +3585,8 @@
      "바디: ★★★ 타닌:★★★ 당도:★ 산미:★★★"
     ],
     "origin": "프랑스"
-   }
+   },
+   "grapes_ko": "시라"
   },
   {
    "id": "wine-kungfugirl",
@@ -3575,7 +3619,8 @@
      "바디: ★★ 타닌:★ 당도:★★ 산미:★★★★"
     ],
     "origin": "미국"
-   }
+   },
+   "grapes_ko": "리슬링"
   },
   {
    "id": "wine-stonebay",
@@ -3608,7 +3653,8 @@
      "바디: ★★★ 타닌:★ 당도:★ 산미:★★★★"
     ],
     "origin": "뉴질랜드"
-   }
+   },
+   "grapes_ko": "소비뇽 블랑"
   },
   {
    "id": "set-starter",
@@ -3635,6 +3681,11 @@
     "name": "입문세트",
     "lines": [
      "부드럽고 균형 좋은 위스키 3종 각 15ml씩 3잔"
+    ],
+    "pours": [
+     "글렌모렌지 12 디 오리지널 15ml",
+     "글렌피딕 15년 15ml",
+     "맥켈란 12 더블 캐스크 15ml"
     ]
    }
   },
@@ -3662,6 +3713,11 @@
     "name": "피트세트",
     "lines": [
      "스모키한 위스키의 단계별 비교 각 15ml씩 3잔"
+    ],
+    "pours": [
+     "아드벡 10년 15ml",
+     "라프로익 쿼터 캐스크 15ml",
+     "킬호만 사니그 15ml"
     ]
    }
   },
@@ -3689,6 +3745,11 @@
     "name": "셰리세트",
     "lines": [
      "셰리 캐스크의 달콤하고 깊은 풍미 각 15ml씩 3잔"
+    ],
+    "pours": [
+     "맥켈란 12 더블 캐스크 15ml",
+     "글렌알라키 12년 15ml",
+     "달모어 12년 15ml"
     ]
    }
   },
@@ -3717,6 +3778,11 @@
     "name": "피트&셰리세트",
     "lines": [
      "피트와 셰리를 함께 즐기는 개성있는 구성 각 15ml씩 3잔"
+    ],
+    "pours": [
+     "하이랜드파크 12년 15ml",
+     "벤로막 10년 15ml",
+     "킬호만 사니그 15ml"
     ]
    }
   },
@@ -3748,7 +3814,12 @@
     "lines": [
      "일본 대표 위스키 3종을 한 번에 비교 테이스팅 — 각 15ml, 3잔"
     ],
-    "note": "각자의 개성을 느끼고 싶은 분들께 추천합니다."
+    "note": "각자의 개성을 느끼고 싶은 분들께 추천합니다.",
+    "pours": [
+     "히비키 블렌더스 초이스 15ml",
+     "하쿠슈 재패니즈 포레스트 비터스윗 에디션 15ml",
+     "하쿠슈 12년 15ml"
+    ]
    }
   },
   {
