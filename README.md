@@ -37,14 +37,33 @@ working files stay outside it.
   menu items. Their questions, chips and wording live in `picks` in `data/menu.json`.
   - Cocktail Pick draws only from the verified lists — Long Drinks, Short Drinks, Highballs and
     Non-Alcoholic. House **signatures are never offered**.
-  - A chosen taste (달콤·과일 / 상큼·시트러스 / 쌉쌀·드라이 / 깔끔·탄산) is a filter, not a hint:
-    each cocktail carries its own `taste` list in `data/menu.json`, so a sweet drink can never be
-    returned for 쌉쌀·드라이. When the chosen strength band holds nothing, the closest bands are
-    shown and both the count line and each reason say the pour is not at the chosen strength.
+  - A chosen taste is a filter, not a hint, and there are five of them — **달콤·과일 / 상큼·시트러스 /
+    쌉쌀 / 드라이 / 깔끔·탄산** (`sweet` · `citrus` · `bitter` · `dry` · `fizz`, the tag set Bar
+    Assistant uses). Each cocktail carries its own `taste` list in `data/menu.json`, so a sweet
+    drink can never come back for 쌉쌀. **dry is not bitter**: an unsweetened spirit-and-soda
+    highball, a martini, a Godfather, an Old Fashioned or a Manhattan is dry; only Campari /
+    Aperol / bitters / roasted-stout drinks are bitter. A gimlet, a gin & tonic and a gin rickey
+    are citrus and neither.
+  - Strength bands cover every pour with no hole: **0 % · 2–9 % · 10–20 % · 21 % +**. A drink whose
+    ABV is not printed carries its band in `pick_band` (`long-jack-and-coke`,
+    `long-irish-car-bomb`); the app never invents a percentage. If a combination really holds no
+    pour, the screen says so (`empty`) instead of quietly widening the filter.
+  - Ties are shuffled (`rankShuffled`), so the same answer twice does not always give the same
+    order, while the taste and strength filters stay hard.
   - Whisky Pick matches on each bottle's `notes` (peat / sherry / vanilla / japanese), written
-    from the cask and origin — never from stray words in the tasting prose.
-  - Results are de-duplicated and capped at ten (`PICK_LIMIT` in `app.js`); a narrow answer shows
-    only the pours that really match — fewer than ten honest results beat a padded list.
+    from the cask and origin — never from stray words in the tasting prose. Where a bottle has a
+    published distillery profile, the score inside that filter comes from the NESSIE 12-axis
+    tasting vectors (body, sweetness, smoky, medicinal, tobacco, honey, spicy, winey, nutty,
+    malty, fruity, floral — 0…4) taken from `cuducos/whiskyton` (MIT; University of Strathclyde /
+    WhiskyClassified data). Those numbers stay inside `WHISKY_VECTORS` in `app.js` and are never
+    printed — the guest only sees the friendly words.
+  - Whisky Pick also has a **"find a lookalike"** mode (`sim`): pick a bottle you liked and the
+    same 12-axis vectors are compared with Pearson's r, the nearest ten pours ranked, each with
+    its family (피트·스모키 / 셰리·과일 / 바닐라·꿀). It lists the 35 bottles that have a distillery
+    profile, grouped by family.
+  - Results are de-duplicated (and event duplicates marked `dupOf` never enter the pool) and
+    capped at ten (`PICK_LIMIT` in `app.js`); a narrow answer shows only the pours that really
+    match — fewer than ten honest results beat a padded list.
 - **All** lists the sections in menu order and ends with `event`; the temporary Event tab keeps its
   own place in the strip.
 - **Whisky** starts straight at the blended / single malt lists — tasting sets have their own tab.

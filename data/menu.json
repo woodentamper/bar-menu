@@ -3655,6 +3655,7 @@
     "spicy"
    ],
    "taste": [
+    "citrus",
     "fizz"
    ],
    "ko": {
@@ -4531,7 +4532,8 @@
     "lines": [
      "Jack Daniel's и кола."
     ]
-   }
+   },
+   "pick_band": "light"
   },
   {
    "id": "long-irish-car-bomb",
@@ -4595,7 +4597,8 @@
     "lines": [
      "Стаут Guinness, в который опускают стопку Baileys и Jameson."
     ]
-   }
+   },
+   "pick_band": "light"
   },
   {
    "id": "short-gimlet",
@@ -4950,7 +4953,7 @@
     "stirred"
    ],
    "taste": [
-    "bitter"
+    "dry"
    ],
    "ko": {
     "name": "드라이 마티니",
@@ -5025,7 +5028,7 @@
     "classic"
    ],
    "taste": [
-    "bitter"
+    "dry"
    ],
    "ko": {
     "name": "베스퍼 마티니",
@@ -6007,7 +6010,7 @@
     "sweet"
    ],
    "taste": [
-    "bitter"
+    "dry"
    ],
    "ko": {
     "name": "갓파더",
@@ -6225,7 +6228,7 @@
     "stirred"
    ],
    "taste": [
-    "bitter"
+    "dry"
    ],
    "ko": {
     "name": "올드패션드",
@@ -6299,7 +6302,7 @@
     "stirred"
    ],
    "taste": [
-    "bitter"
+    "dry"
    ],
    "ko": {
     "name": "맨하탄",
@@ -6372,7 +6375,7 @@
     "strong"
    ],
    "taste": [
-    "bitter"
+    "dry"
    ],
    "ko": {
     "name": "롭로이",
@@ -6446,7 +6449,7 @@
     "classic"
    ],
    "taste": [
-    "bitter"
+    "dry"
    ],
    "ko": {
     "name": "러스티 네일",
@@ -7065,7 +7068,7 @@
     "bacardi"
    ],
    "taste": [
-    "bitter",
+    "dry",
     "fizz"
    ],
    "ko": {
@@ -7131,7 +7134,7 @@
     "vodka"
    ],
    "taste": [
-    "bitter",
+    "dry",
     "fizz"
    ],
    "ko": {
@@ -7197,7 +7200,7 @@
     "tequila"
    ],
    "taste": [
-    "bitter",
+    "dry",
     "fizz"
    ],
    "ko": {
@@ -7264,7 +7267,7 @@
     "irish"
    ],
    "taste": [
-    "bitter",
+    "dry",
     "fizz"
    ],
    "ko": {
@@ -7332,7 +7335,7 @@
     "smoky"
    ],
    "taste": [
-    "bitter",
+    "dry",
     "fizz"
    ],
    "ko": {
@@ -7400,7 +7403,7 @@
     "malt"
    ],
    "taste": [
-    "bitter",
+    "dry",
     "fizz"
    ],
    "ko": {
@@ -7467,7 +7470,7 @@
     "whisky"
    ],
    "taste": [
-    "bitter",
+    "dry",
     "fizz"
    ],
    "ko": {
@@ -7536,7 +7539,7 @@
     "rice"
    ],
    "taste": [
-    "bitter",
+    "dry",
     "fizz"
    ],
    "ko": {
@@ -7604,7 +7607,7 @@
     "strong"
    ],
    "taste": [
-    "bitter",
+    "dry",
     "fizz"
    ],
    "ko": {
@@ -8363,7 +8366,7 @@
     "dry"
    ],
    "taste": [
-    "bitter",
+    "dry",
     "fizz"
    ],
    "ko": {
@@ -17265,8 +17268,9 @@
     "flavourWords": {
      "sweet": "sweet & fruity",
      "citrus": "fresh & citrus",
-     "bitter": "bitter & dry",
-     "fizz": "crisp & sparkling"
+     "bitter": "bitter",
+     "fizz": "crisp & sparkling",
+     "dry": "dry"
     },
     "styleWords": {
      "highball": "highball",
@@ -17284,15 +17288,15 @@
        },
        {
         "id": "light",
-        "label": "Light 2–7%"
+        "label": "Light 2–9%"
        },
        {
         "id": "mid",
-        "label": "Medium 10–17%"
+        "label": "Medium 10–20%"
        },
        {
         "id": "heavy",
-        "label": "Strong 20%+"
+        "label": "Strong 21%+"
        },
        {
         "id": "any",
@@ -17314,11 +17318,15 @@
        },
        {
         "id": "bitter",
-        "label": "Bitter & dry"
+        "label": "Bitter"
+       },
+       {
+        "id": "dry",
+        "label": "Dry"
        },
        {
         "id": "fizz",
-        "label": "Crisp · highball"
+        "label": "Crisp & fizzy"
        },
        {
         "id": "any",
@@ -17349,12 +17357,11 @@
       ]
      }
     ],
-    "abvNote": "Nothing sits at your strength, so these are the closest pours.",
-    "abvOff": "not your strength"
+    "empty": "No pour fits all of that. Try widening the strength or the taste."
    },
    "whisky": {
     "title": "Whisky Pick",
-    "subtitle": "Three quick questions for the right dram.",
+    "subtitle": "Answer three questions — or start from a bottle you already liked.",
     "hint": "Tap any answer — the suggestions appear straight away.",
     "reset": "Start over",
     "count": "{n} whiskies for you",
@@ -17435,7 +17442,24 @@
        }
       ]
      }
-    ]
+    ],
+    "modes": {
+     "cond": "By taste",
+     "sim": "Find a lookalike"
+    },
+    "sim": {
+     "label": "A whisky you liked",
+     "hint": "Pick one bottle and we'll pour the closest matches.",
+     "placeholder": "Choose a whisky",
+     "count": "The {n} closest to “{seed}”",
+     "why": "{words} family",
+     "note": "Compared on published distillery tasting profiles."
+    },
+    "familyWords": {
+     "peat": "smoky & peaty",
+     "sherry": "sherry & fruit",
+     "honey": "vanilla & honey"
+    }
    }
   },
   "ko": {
@@ -17454,8 +17478,9 @@
     "flavourWords": {
      "sweet": "달콤·과일",
      "citrus": "상큼·시트러스",
-     "bitter": "쌉쌀·드라이",
-     "fizz": "깔끔·탄산"
+     "bitter": "쌉쌀",
+     "fizz": "깔끔·탄산",
+     "dry": "드라이"
     },
     "styleWords": {
      "highball": "하이볼",
@@ -17473,15 +17498,15 @@
        },
        {
         "id": "light",
-        "label": "가볍게 2~7%"
+        "label": "가볍게 2~9%"
        },
        {
         "id": "mid",
-        "label": "적당히 10~17%"
+        "label": "적당히 10~20%"
        },
        {
         "id": "heavy",
-        "label": "묵직하게 20%+"
+        "label": "묵직하게 21%+"
        },
        {
         "id": "any",
@@ -17503,11 +17528,15 @@
        },
        {
         "id": "bitter",
-        "label": "쌉쌀·드라이"
+        "label": "쌉쌀"
+       },
+       {
+        "id": "dry",
+        "label": "드라이"
        },
        {
         "id": "fizz",
-        "label": "깔끔·탄산(하이볼)"
+        "label": "깔끔·탄산"
        },
        {
         "id": "any",
@@ -17538,12 +17567,11 @@
       ]
      }
     ],
-    "abvNote": "고르신 도수에 맞는 잔이 없어, 가장 가까운 도수로 골랐습니다.",
-    "abvOff": "고른 도수 아님"
+    "empty": "이 조건에 맞는 잔이 없습니다. 도수나 맛을 조금 넓혀보세요."
    },
    "whisky": {
     "title": "위스키 추천",
-    "subtitle": "세 가지만 골라주시면 딱 맞는 잔이나 세트를 골라드려요.",
+    "subtitle": "세 가지로 조건을 고르거나, 마음에 들었던 한 병과 비슷한 잔을 찾아보세요.",
     "hint": "아무 선택이나 눌러보세요. 추천이 바로 나옵니다.",
     "reset": "초기화",
     "count": "고르신 조건에 맞는 {n}종",
@@ -17624,7 +17652,24 @@
        }
       ]
      }
-    ]
+    ],
+    "modes": {
+     "cond": "조건으로 고르기",
+     "sim": "비슷한 잔 찾기"
+    },
+    "sim": {
+     "label": "마음에 들었던 위스키",
+     "hint": "한 병을 고르면 향이 가장 가까운 잔을 골라드려요.",
+     "placeholder": "위스키를 고르세요",
+     "count": "‘{seed}’에 가장 가까운 {n}잔",
+     "why": "{words} 계열",
+     "note": "증류소 테이스팅 프로필로 비교한 결과입니다."
+    },
+    "familyWords": {
+     "peat": "피트·스모키",
+     "sherry": "셰리·과일",
+     "honey": "바닐라·꿀"
+    }
    }
   },
   "de": {
@@ -17643,8 +17688,9 @@
     "flavourWords": {
      "sweet": "süß & fruchtig",
      "citrus": "frisch & zitrus",
-     "bitter": "bitter & trocken",
-     "fizz": "spritzig & klar"
+     "bitter": "bitter",
+     "fizz": "spritzig & klar",
+     "dry": "trocken"
     },
     "styleWords": {
      "highball": "Highball",
@@ -17662,15 +17708,15 @@
        },
        {
         "id": "light",
-        "label": "Leicht 2–7 %"
+        "label": "Leicht 2–9 %"
        },
        {
         "id": "mid",
-        "label": "Mittel 10–17 %"
+        "label": "Mittel 10–20 %"
        },
        {
         "id": "heavy",
-        "label": "Kräftig 20 % +"
+        "label": "Kräftig 21 % +"
        },
        {
         "id": "any",
@@ -17692,11 +17738,15 @@
        },
        {
         "id": "bitter",
-        "label": "Bitter & trocken"
+        "label": "Bitter"
+       },
+       {
+        "id": "dry",
+        "label": "Trocken"
        },
        {
         "id": "fizz",
-        "label": "Spritzig · Highball"
+        "label": "Spritzig"
        },
        {
         "id": "any",
@@ -17727,12 +17777,11 @@
       ]
      }
     ],
-    "abvNote": "Kein Drink in Ihrer Stärke — das sind die nächstliegenden.",
-    "abvOff": "nicht Ihre Stärke"
+    "empty": "Kein Drink passt dazu. Erweitern Sie Stärke oder Geschmack."
    },
    "whisky": {
     "title": "Whisky-Tipp",
-    "subtitle": "Drei kurze Fragen zum passenden Dram.",
+    "subtitle": "Drei Fragen beantworten — oder von einer Flasche ausgehen, die Sie mochten.",
     "hint": "Tippen Sie eine Antwort an, die Vorschläge erscheinen sofort.",
     "reset": "Zurücksetzen",
     "count": "{n} Whiskys passen zu Ihnen",
@@ -17813,7 +17862,24 @@
        }
       ]
      }
-    ]
+    ],
+    "modes": {
+     "cond": "Nach Geschmack",
+     "sim": "Ähnliches finden"
+    },
+    "sim": {
+     "label": "Ein Whisky, der Ihnen gefiel",
+     "hint": "Wählen Sie eine Flasche — wir finden die nächsten Verwandten.",
+     "placeholder": "Whisky wählen",
+     "count": "Die {n} nächsten zu „{seed}“",
+     "why": "Wie {words}",
+     "note": "Verglichen anhand veröffentlichter Destillerie-Profile."
+    },
+    "familyWords": {
+     "peat": "rauchig-torfig",
+     "sherry": "Sherry & Frucht",
+     "honey": "Vanille & Honig"
+    }
    }
   },
   "ja": {
@@ -17832,8 +17898,9 @@
     "flavourWords": {
      "sweet": "甘くフルーティー",
      "citrus": "爽やかシトラス",
-     "bitter": "ほろ苦ドライ",
-     "fizz": "すっきり炭酸"
+     "bitter": "ほろ苦",
+     "fizz": "すっきり炭酸",
+     "dry": "ドライ"
     },
     "styleWords": {
      "highball": "ハイボール",
@@ -17851,15 +17918,15 @@
        },
        {
         "id": "light",
-        "label": "軽め 2〜7%"
+        "label": "軽め 2〜9%"
        },
        {
         "id": "mid",
-        "label": "ほどよい 10〜17%"
+        "label": "ほどよい 10〜20%"
        },
        {
         "id": "heavy",
-        "label": "しっかり 20%以上"
+        "label": "しっかり 21%以上"
        },
        {
         "id": "any",
@@ -17881,7 +17948,11 @@
        },
        {
         "id": "bitter",
-        "label": "ほろ苦・ドライ"
+        "label": "ほろ苦"
+       },
+       {
+        "id": "dry",
+        "label": "ドライ"
        },
        {
         "id": "fizz",
@@ -17916,12 +17987,11 @@
       ]
      }
     ],
-    "abvNote": "選んだ度数に合う一杯がないため、近い度数から選びました。",
-    "abvOff": "選択と別の度数"
+    "empty": "この条件に合う一杯がありません。度数か味を少し広げてみてください。"
    },
    "whisky": {
     "title": "ウイスキー診断",
-    "subtitle": "3つの質問から、ぴったりの一杯・セットをご提案します。",
+    "subtitle": "3つの条件で選ぶか、気に入った一本から似た一杯を探せます。",
     "hint": "選択肢をタップすると、すぐにおすすめが表示されます。",
     "reset": "リセット",
     "count": "あなたに合う{n}本",
@@ -18002,7 +18072,24 @@
        }
       ]
      }
-    ]
+    ],
+    "modes": {
+     "cond": "条件で選ぶ",
+     "sim": "似た一杯を探す"
+    },
+    "sim": {
+     "label": "気に入ったウイスキー",
+     "hint": "一本選ぶと、香りのいちばん近い一杯をご提案します。",
+     "placeholder": "ウイスキーを選ぶ",
+     "count": "「{seed}」にいちばん近い{n}杯",
+     "why": "{words}系",
+     "note": "蒸留所のテイスティングプロファイルで比較しています。"
+    },
+    "familyWords": {
+     "peat": "ピート・スモーキー",
+     "sherry": "シェリー・フルーツ",
+     "honey": "バニラ・ハチミツ"
+    }
    }
   },
   "zh-CN": {
@@ -18021,8 +18108,9 @@
     "flavourWords": {
      "sweet": "香甜果味",
      "citrus": "清爽柑橘",
-     "bitter": "微苦干爽",
-     "fizz": "清爽气泡"
+     "bitter": "苦",
+     "fizz": "清爽气泡",
+     "dry": "干型"
     },
     "styleWords": {
      "highball": "嗨棒",
@@ -18040,19 +18128,19 @@
        },
        {
         "id": "light",
-        "label": "轻盈 2–7%"
+        "label": "清淡 2–9%"
        },
        {
         "id": "mid",
-        "label": "适中 10–17%"
+        "label": "适中 10–20%"
        },
        {
         "id": "heavy",
-        "label": "浓烈 20% 以上"
+        "label": "浓烈 21%+"
        },
        {
         "id": "any",
-        "label": "都可以"
+        "label": "无所谓"
        }
       ]
      },
@@ -18062,15 +18150,19 @@
       "chips": [
        {
         "id": "sweet",
-        "label": "香甜·果味"
+        "label": "甜·果香"
        },
        {
         "id": "citrus",
-        "label": "清爽·柑橘"
+        "label": "清新柑橘"
        },
        {
         "id": "bitter",
-        "label": "微苦·干爽"
+        "label": "苦"
+       },
+       {
+        "id": "dry",
+        "label": "干型"
        },
        {
         "id": "fizz",
@@ -18078,7 +18170,7 @@
        },
        {
         "id": "any",
-        "label": "都可以"
+        "label": "无所谓"
        }
       ]
      },
@@ -18105,12 +18197,11 @@
       ]
      }
     ],
-    "abvNote": "所选度数没有合适的酒，已挑度数最接近的。",
-    "abvOff": "非所选度数"
+    "empty": "没有同时符合这些条件的酒。请放宽度数或口味。"
    },
    "whisky": {
     "title": "威士忌推荐",
-    "subtitle": "回答三个小问题，挑出最适合你的一杯或一套。",
+    "subtitle": "按三个条件挑选，或从喜欢的一瓶找相似的一杯。",
     "hint": "点选任意选项，推荐会立刻出现。",
     "reset": "重新选择",
     "count": "适合你的 {n} 款",
@@ -18191,7 +18282,24 @@
        }
       ]
      }
-    ]
+    ],
+    "modes": {
+     "cond": "按口味选择",
+     "sim": "找相似的一杯"
+    },
+    "sim": {
+     "label": "喜欢的威士忌",
+     "hint": "选一瓶，我们为您找出香气最接近的酒。",
+     "placeholder": "选择威士忌",
+     "count": "与「{seed}」最接近的{n}杯",
+     "why": "{words}系",
+     "note": "依据酒厂公开的品鉴资料比较。"
+    },
+    "familyWords": {
+     "peat": "泥煤烟熏",
+     "sherry": "雪莉果香",
+     "honey": "香草蜂蜜"
+    }
    }
   },
   "zh-TW": {
@@ -18210,8 +18318,9 @@
     "flavourWords": {
      "sweet": "香甜果味",
      "citrus": "清爽柑橘",
-     "bitter": "微苦乾爽",
-     "fizz": "清爽氣泡"
+     "bitter": "苦",
+     "fizz": "清爽氣泡",
+     "dry": "乾型"
     },
     "styleWords": {
      "highball": "嗨棒",
@@ -18229,19 +18338,19 @@
        },
        {
         "id": "light",
-        "label": "輕盈 2–7%"
+        "label": "清淡 2–9%"
        },
        {
         "id": "mid",
-        "label": "適中 10–17%"
+        "label": "適中 10–20%"
        },
        {
         "id": "heavy",
-        "label": "濃烈 20% 以上"
+        "label": "濃烈 21%+"
        },
        {
         "id": "any",
-        "label": "都可以"
+        "label": "無所謂"
        }
       ]
      },
@@ -18251,15 +18360,19 @@
       "chips": [
        {
         "id": "sweet",
-        "label": "香甜·果味"
+        "label": "甜·果香"
        },
        {
         "id": "citrus",
-        "label": "清爽·柑橘"
+        "label": "清新柑橘"
        },
        {
         "id": "bitter",
-        "label": "微苦·乾爽"
+        "label": "苦"
+       },
+       {
+        "id": "dry",
+        "label": "乾型"
        },
        {
         "id": "fizz",
@@ -18267,7 +18380,7 @@
        },
        {
         "id": "any",
-        "label": "都可以"
+        "label": "無所謂"
        }
       ]
      },
@@ -18294,12 +18407,11 @@
       ]
      }
     ],
-    "abvNote": "所選度數沒有合適的酒，已挑度數最接近的。",
-    "abvOff": "非所選度數"
+    "empty": "沒有同時符合這些條件的酒。請放寬度數或口味。"
    },
    "whisky": {
     "title": "威士忌推薦",
-    "subtitle": "回答三個小問題，挑出最適合你的一杯或一組。",
+    "subtitle": "按三個條件挑選，或從喜歡的一瓶找相似的一杯。",
     "hint": "點選任一選項，推薦會立刻出現。",
     "reset": "重新選擇",
     "count": "適合你的 {n} 款",
@@ -18380,7 +18492,24 @@
        }
       ]
      }
-    ]
+    ],
+    "modes": {
+     "cond": "按口味選擇",
+     "sim": "找相似的一杯"
+    },
+    "sim": {
+     "label": "喜歡的威士忌",
+     "hint": "選一瓶，我們為您找出香氣最接近的酒。",
+     "placeholder": "選擇威士忌",
+     "count": "與「{seed}」最接近的{n}杯",
+     "why": "{words}系",
+     "note": "依據酒廠公開的品鑑資料比較。"
+    },
+    "familyWords": {
+     "peat": "泥煤煙燻",
+     "sherry": "雪莉果香",
+     "honey": "香草蜂蜜"
+    }
    }
   },
   "mn": {
@@ -18399,8 +18528,9 @@
     "flavourWords": {
      "sweet": "чихэрлэг ба жимстэй",
      "citrus": "сэрүүн ба цитрус",
-     "bitter": "гашуун ба хуурай",
-     "fizz": "хийжсэн ба цэвэр"
+     "bitter": "гашуун",
+     "fizz": "хийжсэн ба цэвэр",
+     "dry": "хуурай"
     },
     "styleWords": {
      "highball": "хайбол",
@@ -18418,15 +18548,15 @@
        },
        {
         "id": "light",
-        "label": "Хөнгөн 2–7%"
+        "label": "Хөнгөн 2–9%"
        },
        {
         "id": "mid",
-        "label": "Дунд 10–17%"
+        "label": "Дунд 10–20%"
        },
        {
         "id": "heavy",
-        "label": "Хүчтэй 20% +"
+        "label": "Хүчтэй 21%+"
        },
        {
         "id": "any",
@@ -18440,19 +18570,23 @@
       "chips": [
        {
         "id": "sweet",
-        "label": "Чихэрлэг, жимстэй"
+        "label": "Чихэрлэг·жимслэг"
        },
        {
         "id": "citrus",
-        "label": "Сэрүүн, цитрус"
+        "label": "Сэрүүн·цитрус"
        },
        {
         "id": "bitter",
-        "label": "Гашуун, хуурай"
+        "label": "Гашуун"
+       },
+       {
+        "id": "dry",
+        "label": "Хуурай"
        },
        {
         "id": "fizz",
-        "label": "Хийжсэн, хайбол"
+        "label": "Хийтэй·цэнгэг"
        },
        {
         "id": "any",
@@ -18483,12 +18617,11 @@
       ]
      }
     ],
-    "abvNote": "Сонгосон хүчтэй байдалд тохирох ундаа байхгүй тул хамгийн ойрыг нь сонголоо.",
-    "abvOff": "сонгосон хүч биш"
+    "empty": "Энэ нөхцөлд тохирох шил байхгүй. Хүч эсвэл амтыг бага зэрэг өргөтгөнө үү."
    },
    "whisky": {
     "title": "Виски сонголт",
-    "subtitle": "Гурван асуултад хариулахад тохирох хундага эсвэл сетаа санал болгоно.",
+    "subtitle": "Гурван нөхцөлөөр сонгох, эсвэл таалагдсан шилээс төстэйг олох.",
     "hint": "Сонголт дээр дармагц зөвлөмж шууд гарна.",
     "reset": "Дахин эхлэх",
     "count": "Танд тохирох {n} виски",
@@ -18569,7 +18702,24 @@
        }
       ]
      }
-    ]
+    ],
+    "modes": {
+     "cond": "Амтаар сонгох",
+     "sim": "Төстэй нэгийг олох"
+    },
+    "sim": {
+     "label": "Танд таалагдсан виски",
+     "hint": "Нэг шил сонгоход үнэр нь хамгийн ойрхон шилийг санал болгоно.",
+     "placeholder": "Виски сонгох",
+     "count": "«{seed}»-т хамгийн ойр {n} шил",
+     "why": "{words} бүлэг",
+     "note": "Үйлдвэрийн нийтэлсэн амтын профайлаар харьцуулсан."
+    },
+    "familyWords": {
+     "peat": "хирслэг·утаатай",
+     "sherry": "шерри·жимс",
+     "honey": "ваниль·зөгийн бал"
+    }
    }
   },
   "es": {
@@ -18588,8 +18738,9 @@
     "flavourWords": {
      "sweet": "dulce y frutal",
      "citrus": "fresco y cítrico",
-     "bitter": "amargo y seco",
-     "fizz": "burbujeante"
+     "bitter": "amargo",
+     "fizz": "burbujeante",
+     "dry": "seco"
     },
     "styleWords": {
      "highball": "highball",
@@ -18607,19 +18758,19 @@
        },
        {
         "id": "light",
-        "label": "Ligero 2–7 %"
+        "label": "Ligero 2–9 %"
        },
        {
         "id": "mid",
-        "label": "Medio 10–17 %"
+        "label": "Medio 10–20 %"
        },
        {
         "id": "heavy",
-        "label": "Fuerte 20 % +"
+        "label": "Fuerte 21 % +"
        },
        {
         "id": "any",
-        "label": "Da igual"
+        "label": "Cualquiera"
        }
       ]
      },
@@ -18637,15 +18788,19 @@
        },
        {
         "id": "bitter",
-        "label": "Amargo y seco"
+        "label": "Amargo"
+       },
+       {
+        "id": "dry",
+        "label": "Seco"
        },
        {
         "id": "fizz",
-        "label": "Burbujeante · highball"
+        "label": "Burbujeante"
        },
        {
         "id": "any",
-        "label": "Da igual"
+        "label": "Cualquiera"
        }
       ]
      },
@@ -18672,12 +18827,11 @@
       ]
      }
     ],
-    "abvNote": "No hay nada con esa graduación, así que van las más cercanas.",
-    "abvOff": "no es tu graduación"
+    "empty": "No hay ninguna copa con todo eso. Amplíe la graduación o el sabor."
    },
    "whisky": {
     "title": "Whisky a tu gusto",
-    "subtitle": "Tres preguntas rápidas y te proponemos el dram o el set que encaja.",
+    "subtitle": "Responda tres preguntas o parta de una botella que ya le gustó.",
     "hint": "Toca una opción y las propuestas aparecen al momento.",
     "reset": "Empezar de nuevo",
     "count": "{n} whiskies para ti",
@@ -18758,7 +18912,24 @@
        }
       ]
      }
-    ]
+    ],
+    "modes": {
+     "cond": "Por gusto",
+     "sim": "Buscar parecido"
+    },
+    "sim": {
+     "label": "Un whisky que le gustó",
+     "hint": "Elija una botella y le sacamos las más parecidas.",
+     "placeholder": "Elija un whisky",
+     "count": "Las {n} más cercanas a «{seed}»",
+     "why": "Perfil {words}",
+     "note": "Comparado con los perfiles publicados de cada destilería."
+    },
+    "familyWords": {
+     "peat": "turba y humo",
+     "sherry": "jerez y fruta",
+     "honey": "vainilla y miel"
+    }
    }
   },
   "ru": {
@@ -18777,8 +18948,9 @@
     "flavourWords": {
      "sweet": "сладкий и фруктовый",
      "citrus": "свежий и цитрусовый",
-     "bitter": "горький и сухой",
-     "fizz": "игристый"
+     "bitter": "горькое",
+     "fizz": "игристый",
+     "dry": "сухое"
     },
     "styleWords": {
      "highball": "хайбол",
@@ -18796,15 +18968,15 @@
        },
        {
         "id": "light",
-        "label": "Лёгкий 2–7 %"
+        "label": "Лёгкий 2–9 %"
        },
        {
         "id": "mid",
-        "label": "Средний 10–17 %"
+        "label": "Средний 10–20 %"
        },
        {
         "id": "heavy",
-        "label": "Крепкий 20 % +"
+        "label": "Крепкий 21 % +"
        },
        {
         "id": "any",
@@ -18826,11 +18998,15 @@
        },
        {
         "id": "bitter",
-        "label": "Горько и сухо"
+        "label": "Горько"
+       },
+       {
+        "id": "dry",
+        "label": "Сухо"
        },
        {
         "id": "fizz",
-        "label": "Игристо · хайбол"
+        "label": "Игристо"
        },
        {
         "id": "any",
@@ -18861,12 +19037,11 @@
       ]
      }
     ],
-    "abvNote": "Напитка вашей крепости нет — выбраны ближайшие.",
-    "abvOff": "не ваша крепость"
+    "empty": "Под все эти условия ничего нет. Расширьте крепость или вкус."
    },
    "whisky": {
     "title": "Подбор виски",
-    "subtitle": "Три коротких вопроса — и мы предложим нужный драм или сет.",
+    "subtitle": "Три вопроса — или начните с бутылки, которая вам понравилась.",
     "hint": "Нажмите любой вариант — предложения появятся сразу.",
     "reset": "Сбросить",
     "count": "Вам подойдёт {n} виски",
@@ -18947,7 +19122,24 @@
        }
       ]
      }
-    ]
+    ],
+    "modes": {
+     "cond": "По вкусу",
+     "sim": "Найти похожее"
+    },
+    "sim": {
+     "label": "Понравившийся виски",
+     "hint": "Выберите бутылку — подберём ближайшие по аромату.",
+     "placeholder": "Выберите виски",
+     "count": "Ближайшие {n} к «{seed}»",
+     "why": "Семейство: {words}",
+     "note": "Сравнение по опубликованным профилям дистиллерий."
+    },
+    "familyWords": {
+     "peat": "дымно-торфяное",
+     "sherry": "херес и фрукты",
+     "honey": "ваниль и мёд"
+    }
    }
   }
  }

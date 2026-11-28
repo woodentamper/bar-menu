@@ -1,6 +1,6 @@
 /* woodenTAMPER — bar menu
    Dark espresso + warm gold. Mobile first, 390px and up.
-   Eight languages, pick tabs. */
+   Nine languages, pick tabs. */
 
 @font-face {
   font-family: "Cormorant";
@@ -804,6 +804,79 @@ html[data-theme="light"] .pchip[aria-pressed="true"] { color: #FFFDF8; }
 }
 .pick-reset:hover { border-color: var(--gold); }
 .pick-reset[hidden] { display: none; }
+
+/* whisky pick: the two ways in — three questions, or a bottle you already liked */
+.pick-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 4px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--card);
+}
+.wmode {
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg-2);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .16s, color .16s;
+}
+.wmode:hover { color: var(--fg); }
+.wmode[aria-pressed="true"] {
+  background: var(--gold);
+  color: #17130F;
+  font-weight: 600;
+}
+html[data-theme="light"] .wmode[aria-pressed="true"] { color: #FFFDF8; }
+html[lang="ja"] .wmode, html[lang="zh-CN"] .wmode, html[lang="zh-TW"] .wmode,
+html[lang="mn"] .wmode { letter-spacing: 0; }
+
+.seed-q { margin-top: 18px; }
+.seedsel {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 14.5px;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 20px) 20px, calc(100% - 14px) 20px;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+.seedsel:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.pick-empty {
+  margin: 20px 16px 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--fg-2);
+}
+.pick-note {
+  margin: 0 16px 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--fg-3);
+}
 
 .pick-out { padding-top: 4px; }
 .pick-hint {
