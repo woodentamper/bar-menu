@@ -26,6 +26,9 @@
   ];
   const LANG_IDS = LANGS.map((l) => l.id);
   const PICK_TABS = new Set(["cocktail_pick", "whisky_pick"]);
+  /* how many pours a pick may return at most. A narrow answer stays short: the filters are
+     honest, so fewer than ten matching pours are shown as they are, never padded. */
+  const PICK_LIMIT = 10;
 
   const state = {
     tab: "guide", q: "", data: null, lang: "en",
@@ -779,7 +782,7 @@
       if (seen.has(key)) continue;          // the same whisky can sit under two ids
       seen.add(key);
       out.push(it);
-      if (out.length >= (cfg.limit || 4)) break;
+      if (out.length >= (cfg.limit || PICK_LIMIT)) break;
     }
     return { items: out, strengthMiss };
   }

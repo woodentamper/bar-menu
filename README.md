@@ -41,7 +41,8 @@ working files stay outside it.
     shown and both the count line and each reason say the pour is not at the chosen strength.
   - Whisky Pick matches on each bottle's `notes` (peat / sherry / vanilla / japanese), written
     from the cask and origin — never from stray words in the tasting prose.
-  - Results are de-duplicated and capped at four; fewer than four honest results beat a padded list.
+  - Results are de-duplicated and capped at ten (`PICK_LIMIT` in `app.js`); a narrow answer shows
+    only the pours that really match — fewer than ten honest results beat a padded list.
 - **All** lists the sections in menu order and ends with `event`; the temporary Event tab keeps its
   own place in the strip.
 - **Whisky** starts straight at the blended / single malt lists — tasting sets have their own tab.
