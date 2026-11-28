@@ -900,7 +900,13 @@ html[lang="mn"] .pick-why { font-weight: 600; letter-spacing: 0; }
 .dot { color: var(--gold); margin: 0 3px; }
 
 /* ---------------------------------------------------------- PDF menu link */
-.foot-pdf { margin-top: 16px; }
+.foot-pdf {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
 .pdf-btn {
   display: inline-flex;
   align-items: center;
@@ -922,8 +928,18 @@ html[lang="mn"] .pick-why { font-weight: 600; letter-spacing: 0; }
 }
 .pdf-btn:hover { background: var(--gold); color: #17130F; text-decoration: none; }
 html[data-theme="light"] .pdf-btn:hover { color: #FFFDF8; }
-.pdf-strip { padding: 16px 16px 2px; }
-.pdf-strip .pdf-btn { display: flex; width: 100%; }
+.pdf-strip {
+  display: flex;
+  gap: 10px;
+  padding: 16px 16px 2px;
+}
+.pdf-strip .pdf-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 8px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
 .pdf-ico { font-size: 15px; line-height: 1; }
 
 /* ------------------------------------------------------------- lightbox */

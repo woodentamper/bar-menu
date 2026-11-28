@@ -219,8 +219,10 @@
     const loadingEl = $("#loading");
     if (loadingEl) loadingEl.textContent = ui("loading");
     $("#brandsub").textContent = ui("brandsub");
-    const footPdf = $("#foot-pdf");
-    if (footPdf) footPdf.textContent = ui("pdf_menu");
+    ["ko", "en"].forEach((l) => {
+      const a = $("#foot-pdf-" + l);
+      if (a) a.textContent = ui("pdf_menu_" + l);
+    });
     $("#foot-hours").textContent = ui("footer_hours");
     $("#foot-note").textContent = ui("footer_note");
     $("#foot-updated").textContent = ui("updated") + " " + (state.data ? state.data.meta.updated : "");
@@ -864,8 +866,11 @@
 
   function pdfStrip() {
     return `<div class="pdf-strip">
+      <a class="pdf-btn" href="assets/woodenTAMPER_Menu_KO.pdf" target="_blank" rel="noopener">
+        ${esc(ui("pdf_menu_ko"))}
+      </a>
       <a class="pdf-btn" href="assets/woodenTAMPER_Menu_EN.pdf" target="_blank" rel="noopener">
-        ${esc(ui("pdf_menu"))}
+        ${esc(ui("pdf_menu_en"))}
       </a>
     </div>`;
   }
