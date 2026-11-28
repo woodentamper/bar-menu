@@ -2407,6 +2407,10 @@
     "sweet",
     "fragrant"
    ],
+   "taste": [
+    "sweet",
+    "citrus"
+   ],
    "ko": {
     "name": "들 꽃",
     "lines": [
@@ -2480,6 +2484,10 @@
     "sweet",
     "tropical"
    ],
+   "taste": [
+    "sweet",
+    "citrus"
+   ],
    "ko": {
     "name": "프루티 파라다이스",
     "lines": [
@@ -2539,6 +2547,10 @@
     "sweet",
     "bitter",
     "fruity"
+   ],
+   "taste": [
+    "sweet",
+    "citrus"
    ],
    "ko": {
     "name": "블러시",
@@ -2601,6 +2613,10 @@
     "fragrant",
     "sweet",
     "low alcohol"
+   ],
+   "taste": [
+    "sweet",
+    "citrus"
    ],
    "ko": {
     "name": "영 로즈",
@@ -2667,6 +2683,10 @@
     "sweet",
     "fruity"
    ],
+   "taste": [
+    "sweet",
+    "citrus"
+   ],
    "ko": {
     "name": "홍학",
     "lines": [
@@ -2729,6 +2749,9 @@
     "fruity",
     "low alcohol"
    ],
+   "taste": [
+    "sweet"
+   ],
    "ko": {
     "name": "엠버",
     "lines": [
@@ -2790,6 +2813,9 @@
     "sweet",
     "fragrant",
     "summer"
+   ],
+   "taste": [
+    "sweet"
    ],
    "ko": {
     "name": "코리아 펀치",
@@ -2854,6 +2880,10 @@
     "fragrant",
     "refreshing",
     "fruity"
+   ],
+   "taste": [
+    "citrus",
+    "sweet"
    ],
    "ko": {
     "name": "리자몽",
@@ -2926,6 +2956,9 @@
     "lemon",
     "botanical",
     "aromatic"
+   ],
+   "taste": [
+    "citrus"
    ],
    "ko": {
     "name": "보타닉 시트러스",
@@ -3001,6 +3034,9 @@
     "spicy",
     "new"
    ],
+   "taste": [
+    "citrus"
+   ],
    "ko": {
     "name": "언데드",
     "lines": [
@@ -3074,6 +3110,9 @@
     "hot",
     "sweet"
    ],
+   "taste": [
+    "sweet"
+   ],
    "ko": {
     "name": "크리미 선셋",
     "lines": [
@@ -3141,6 +3180,9 @@
     "light",
     "low alcohol"
    ],
+   "taste": [
+    "sweet"
+   ],
    "ko": {
     "name": "카시스 오렌지",
     "lines": [
@@ -3203,6 +3245,9 @@
     "pineapple",
     "sweet",
     "low alcohol"
+   ],
+   "taste": [
+    "sweet"
    ],
    "ko": {
     "name": "말리부 오렌지/ 말리부 파인애플",
@@ -3280,6 +3325,10 @@
     "bitter",
     "fruity"
    ],
+   "taste": [
+    "sweet",
+    "citrus"
+   ],
    "ko": {
     "name": "아페롤 쿨러",
     "lines": [
@@ -3339,6 +3388,10 @@
     "ginger ale",
     "fizzy",
     "refreshing"
+   ],
+   "taste": [
+    "citrus",
+    "fizz"
    ],
    "ko": {
     "name": "보스턴 쿨러",
@@ -3401,6 +3454,9 @@
     "whiskey",
     "beer",
     "strong"
+   ],
+   "taste": [
+    "bitter"
    ],
    "ko": {
     "name": "아이리쉬 보일러메이커",
@@ -3470,6 +3526,10 @@
     "sweet",
     "tropical"
    ],
+   "taste": [
+    "sweet",
+    "fizz"
+   ],
    "ko": {
     "name": "트로피칼 리치",
     "lines": [
@@ -3529,6 +3589,10 @@
     "cola",
     "lime",
     "classic"
+   ],
+   "taste": [
+    "sweet",
+    "fizz"
    ],
    "ko": {
     "name": "쿠바 리브레",
@@ -3590,6 +3654,9 @@
     "classic",
     "spicy"
    ],
+   "taste": [
+    "fizz"
+   ],
    "ko": {
     "name": "다크 앤 스토미",
     "lines": [
@@ -3649,6 +3716,9 @@
     "grenadine",
     "sweet",
     "classic"
+   ],
+   "taste": [
+    "sweet"
    ],
    "ko": {
     "name": "데킬라 썬라이즈",
@@ -3711,6 +3781,9 @@
     "fruity",
     "classic"
    ],
+   "taste": [
+    "sweet"
+   ],
    "ko": {
     "name": "섹스 온 더 비치",
     "lines": [
@@ -3772,6 +3845,10 @@
     "sour",
     "low alcohol"
    ],
+   "taste": [
+    "sweet",
+    "citrus"
+   ],
    "ko": {
     "name": "피치 크러쉬",
     "lines": [
@@ -3832,6 +3909,10 @@
     "cranberry",
     "orange",
     "fruity"
+   ],
+   "taste": [
+    "sweet",
+    "fizz"
    ],
    "ko": {
     "name": "피치 코코",
@@ -3895,6 +3976,10 @@
     "triple sec",
     "cola",
     "strong"
+   ],
+   "taste": [
+    "sweet",
+    "fizz"
    ],
    "ko": {
     "name": "롱아일랜드 아이스티",
@@ -3965,6 +4050,10 @@
     "soda",
     "refreshing",
     "classic"
+   ],
+   "taste": [
+    "citrus",
+    "fizz"
    ],
    "ko": {
     "name": "모히또",
@@ -4037,6 +4126,9 @@
     "pineapple",
     "sweet"
    ],
+   "taste": [
+    "sweet"
+   ],
    "ko": {
     "name": "준벅",
     "lines": [
@@ -4105,6 +4197,10 @@
     "herbal",
     "classic"
    ],
+   "taste": [
+    "citrus",
+    "fizz"
+   ],
    "ko": {
     "name": "진 피즈",
     "lines": [
@@ -4165,6 +4261,11 @@
     "soda",
     "herbal",
     "classic"
+   ],
+   "taste": [
+    "bitter",
+    "citrus",
+    "fizz"
    ],
    "ko": {
     "name": "진 리키",
@@ -4228,6 +4329,10 @@
     "classic",
     "refreshing",
     "bubbly"
+   ],
+   "taste": [
+    "bitter",
+    "fizz"
    ],
    "ko": {
     "name": "진 토닉",
@@ -4308,6 +4413,10 @@
     "classic",
     "spicy"
    ],
+   "taste": [
+    "citrus",
+    "fizz"
+   ],
    "ko": {
     "name": "모스코 뮬",
     "lines": [
@@ -4377,6 +4486,10 @@
     "coke",
     "classic"
    ],
+   "taste": [
+    "sweet",
+    "fizz"
+   ],
    "ko": {
     "name": "잭 콕",
     "lines": [
@@ -4437,6 +4550,9 @@
     "jameson",
     "beer",
     "strong"
+   ],
+   "taste": [
+    "sweet"
    ],
    "ko": {
     "name": "아이리쉬 카밤",
@@ -4499,6 +4615,10 @@
     "tart",
     "classic",
     "strong"
+   ],
+   "taste": [
+    "bitter",
+    "citrus"
    ],
    "ko": {
     "name": "김렛",
@@ -4570,6 +4690,9 @@
     "classic",
     "strong"
    ],
+   "taste": [
+    "citrus"
+   ],
    "ko": {
     "name": "다이키리",
     "lines": [
@@ -4632,6 +4755,9 @@
     "classic",
     "strong"
    ],
+   "taste": [
+    "citrus"
+   ],
    "ko": {
     "name": "마가리타",
     "lines": [
@@ -4693,6 +4819,10 @@
     "fruity",
     "classic"
    ],
+   "taste": [
+    "citrus",
+    "sweet"
+   ],
    "ko": {
     "name": "코스모폴리탄",
     "lines": [
@@ -4753,6 +4883,9 @@
     "lemon",
     "orange",
     "classic"
+   ],
+   "taste": [
+    "citrus"
    ],
    "ko": {
     "name": "사이드 카",
@@ -4817,6 +4950,9 @@
     "classic",
     "strong",
     "stirred"
+   ],
+   "taste": [
+    "bitter"
    ],
    "ko": {
     "name": "드라이 마티니",
@@ -4889,6 +5025,9 @@
     "martini",
     "strong",
     "classic"
+   ],
+   "taste": [
+    "bitter"
    ],
    "ko": {
     "name": "베스퍼 마티니",
@@ -4970,6 +5109,9 @@
     "coffee cocktail",
     "classic"
    ],
+   "taste": [
+    "sweet"
+   ],
    "ko": {
     "name": "에스프레소 마티니",
     "lines": [
@@ -5038,6 +5180,10 @@
     "fruity",
     "aromatic"
    ],
+   "taste": [
+    "sweet",
+    "citrus"
+   ],
    "ko": {
     "name": "발렌시아",
     "lines": [
@@ -5100,6 +5246,9 @@
     "very strong",
     "warning",
     "77"
+   ],
+   "taste": [
+    "sweet"
    ],
    "ko": {
     "name": "파우스트",
@@ -5172,6 +5321,10 @@
     "very strong",
     "warning"
    ],
+   "taste": [
+    "sweet",
+    "citrus"
+   ],
    "ko": {
     "name": "카타르시스",
     "lines": [
@@ -5241,6 +5394,9 @@
     "sweet",
     "dessert"
    ],
+   "taste": [
+    "sweet"
+   ],
    "ko": {
     "name": "PS. I LOVE YOU ♥",
     "lines": [
@@ -5301,6 +5457,10 @@
     "coconut",
     "tropical",
     "sweet"
+   ],
+   "taste": [
+    "sweet",
+    "citrus"
    ],
    "ko": {
     "name": "옥보단",
@@ -5363,6 +5523,9 @@
     "sweet",
     "cream"
    ],
+   "taste": [
+    "sweet"
+   ],
    "ko": {
     "name": "오르가즘",
     "lines": [
@@ -5424,6 +5587,9 @@
     "sweet",
     "cream",
     "low alcohol"
+   ],
+   "taste": [
+    "sweet"
    ],
    "ko": {
     "name": "베일리스 밀크",
@@ -5494,6 +5660,9 @@
     "sweet",
     "low alcohol"
    ],
+   "taste": [
+    "sweet"
+   ],
    "ko": {
     "name": "깔루아 밀크",
     "lines": [
@@ -5556,6 +5725,9 @@
     "bitter",
     "classic",
     "strong"
+   ],
+   "taste": [
+    "bitter"
    ],
    "ko": {
     "name": "네그로니",
@@ -5627,6 +5799,9 @@
     "bitter",
     "classic"
    ],
+   "taste": [
+    "bitter"
+   ],
    "ko": {
     "name": "불바디에",
     "lines": [
@@ -5696,6 +5871,9 @@
     "classic",
     "strong"
    ],
+   "taste": [
+    "sweet"
+   ],
    "ko": {
     "name": "블랙 러시안",
     "lines": [
@@ -5756,6 +5934,9 @@
     "tequila",
     "coffee",
     "strong"
+   ],
+   "taste": [
+    "sweet"
    ],
    "ko": {
     "name": "브레이브 불",
@@ -5827,6 +6008,9 @@
     "strong",
     "sweet"
    ],
+   "taste": [
+    "bitter"
+   ],
    "ko": {
     "name": "갓파더",
     "lines": [
@@ -5896,6 +6080,9 @@
     "sweet",
     "strong"
    ],
+   "taste": [
+    "sweet"
+   ],
    "ko": {
     "name": "갓마더",
     "lines": [
@@ -5964,6 +6151,9 @@
     "amaretto",
     "sweet",
     "classic"
+   ],
+   "taste": [
+    "sweet"
    ],
    "ko": {
     "name": "프렌치 커넥션",
@@ -6036,6 +6226,9 @@
     "strong",
     "stirred"
    ],
+   "taste": [
+    "bitter"
+   ],
    "ko": {
     "name": "올드패션드",
     "lines": [
@@ -6107,6 +6300,9 @@
     "strong",
     "stirred"
    ],
+   "taste": [
+    "bitter"
+   ],
    "ko": {
     "name": "맨하탄",
     "lines": [
@@ -6176,6 +6372,9 @@
     "bitters",
     "classic",
     "strong"
+   ],
+   "taste": [
+    "bitter"
    ],
    "ko": {
     "name": "롭로이",
@@ -6248,6 +6447,9 @@
     "strong",
     "classic"
    ],
+   "taste": [
+    "bitter"
+   ],
    "ko": {
     "name": "러스티 네일",
     "lines": [
@@ -6319,6 +6521,9 @@
     "strong",
     "shaken"
    ],
+   "taste": [
+    "citrus"
+   ],
    "ko": {
     "name": "위스키 사워",
     "lines": [
@@ -6386,6 +6591,10 @@
     "cassis",
     "sweet"
    ],
+   "taste": [
+    "sweet",
+    "fizz"
+   ],
    "ko": {
     "name": "카시스 하이볼",
     "lines": [
@@ -6450,6 +6659,10 @@
     "coconut",
     "sweet"
    ],
+   "taste": [
+    "sweet",
+    "fizz"
+   ],
    "ko": {
     "name": "말리부 하이볼",
     "lines": [
@@ -6512,6 +6725,10 @@
     "soda",
     "peach",
     "sweet"
+   ],
+   "taste": [
+    "sweet",
+    "fizz"
    ],
    "ko": {
     "name": "피치트리 하이볼",
@@ -6576,6 +6793,10 @@
     "midori",
     "melon",
     "sweet"
+   ],
+   "taste": [
+    "sweet",
+    "fizz"
    ],
    "ko": {
     "name": "미도리 하이볼",
@@ -6642,6 +6863,10 @@
     "herbal",
     "bitter"
    ],
+   "taste": [
+    "bitter",
+    "fizz"
+   ],
    "ko": {
     "name": "아페롤 하이볼",
     "lines": [
@@ -6705,6 +6930,10 @@
     "x-rated",
     "tropical",
     "fruity"
+   ],
+   "taste": [
+    "sweet",
+    "fizz"
    ],
    "ko": {
     "name": "엑스레이티드 하이볼",
@@ -6770,6 +6999,10 @@
     "wine",
     "sweet"
    ],
+   "taste": [
+    "sweet",
+    "fizz"
+   ],
    "ko": {
     "name": "화이트 포트 와인 하이볼",
     "lines": [
@@ -6833,6 +7066,10 @@
     "rum",
     "bacardi"
    ],
+   "taste": [
+    "bitter",
+    "fizz"
+   ],
    "ko": {
     "name": "바카디 럼 하이볼",
     "lines": [
@@ -6894,6 +7131,10 @@
     "highball",
     "soda",
     "vodka"
+   ],
+   "taste": [
+    "bitter",
+    "fizz"
    ],
    "ko": {
     "name": "보드카 하이볼",
@@ -6957,6 +7198,10 @@
     "soda",
     "tequila"
    ],
+   "taste": [
+    "bitter",
+    "fizz"
+   ],
    "ko": {
     "name": "데킬라 하이볼",
     "lines": [
@@ -7019,6 +7264,10 @@
     "soda",
     "whiskey",
     "irish"
+   ],
+   "taste": [
+    "bitter",
+    "fizz"
    ],
    "ko": {
     "name": "제임슨 하이볼",
@@ -7084,6 +7333,10 @@
     "whisky",
     "smoky"
    ],
+   "taste": [
+    "bitter",
+    "fizz"
+   ],
    "ko": {
     "name": "조니워커 블랙 하이볼",
     "lines": [
@@ -7148,6 +7401,10 @@
     "whisky",
     "malt"
    ],
+   "taste": [
+    "bitter",
+    "fizz"
+   ],
    "ko": {
     "name": "몽키숄더 하이볼",
     "lines": [
@@ -7210,6 +7467,10 @@
     "soda",
     "scotch",
     "whisky"
+   ],
+   "taste": [
+    "bitter",
+    "fizz"
    ],
    "ko": {
     "name": "올드 파 하이볼",
@@ -7276,6 +7537,10 @@
     "traditional",
     "rice"
    ],
+   "taste": [
+    "bitter",
+    "fizz"
+   ],
    "ko": {
     "name": "화요 53도 하이볼",
     "lines": [
@@ -7339,6 +7604,10 @@
     "absinthe",
     "anise",
     "strong"
+   ],
+   "taste": [
+    "bitter",
+    "fizz"
    ],
    "ko": {
     "name": "압생트 하이볼",
@@ -7406,6 +7675,10 @@
     "citrus",
     "floral"
    ],
+   "taste": [
+    "sweet",
+    "fizz"
+   ],
    "ko": {
     "name": "생제르맹 하이볼",
     "lines": [
@@ -7469,6 +7742,10 @@
     "herbal",
     "honey",
     "sweet"
+   ],
+   "taste": [
+    "sweet",
+    "fizz"
    ],
    "ko": {
     "name": "베네딕틴 하이볼",
@@ -7538,6 +7815,9 @@
     "herbal",
     "floral"
    ],
+   "taste": [
+    "citrus"
+   ],
    "ko": {
     "name": "레드 칠",
     "lines": [
@@ -7601,6 +7881,11 @@
     "soda",
     "refreshing"
    ],
+   "taste": [
+    "bitter",
+    "citrus",
+    "fizz"
+   ],
    "ko": {
     "name": "옐로우 휠 피즈",
     "lines": [
@@ -7662,6 +7947,10 @@
     "grenadine",
     "sweet",
     "classic"
+   ],
+   "taste": [
+    "sweet",
+    "fizz"
    ],
    "ko": {
     "name": "셜리 템플",
@@ -7728,6 +8017,10 @@
     "spicy",
     "classic"
    ],
+   "taste": [
+    "citrus",
+    "fizz"
+   ],
    "ko": {
     "name": "버진 뮬",
     "lines": [
@@ -7793,6 +8086,9 @@
     "passion fruit",
     "calm"
    ],
+   "taste": [
+    "citrus"
+   ],
    "ko": {
     "name": "그린티 브리즈",
     "lines": [
@@ -7857,6 +8153,10 @@
     "lime",
     "almond",
     "fruity"
+   ],
+   "taste": [
+    "sweet",
+    "citrus"
    ],
    "ko": {
     "name": "오렌지 브리즈",
@@ -7924,6 +8224,11 @@
     "floral",
     "bittersweet"
    ],
+   "taste": [
+    "bitter",
+    "citrus",
+    "fizz"
+   ],
    "ko": {
     "name": "엘더플라워 피즈",
     "lines": [
@@ -7990,6 +8295,10 @@
     "cranberry",
     "tropical"
    ],
+   "taste": [
+    "sweet",
+    "citrus"
+   ],
    "ko": {
     "name": "파인코코",
     "lines": [
@@ -8054,6 +8363,10 @@
     "nutty",
     "smoky",
     "dry"
+   ],
+   "taste": [
+    "bitter",
+    "fizz"
    ],
    "ko": {
     "name": "스모키 피칸 콜린스",
@@ -8123,6 +8436,9 @@
     "pumpkin spice",
     "sweet"
    ],
+   "taste": [
+    "sweet"
+   ],
    "ko": {
     "name": "허니스파이스 브리즈",
     "lines": [
@@ -8187,6 +8503,9 @@
     "floral",
     "cream",
     "soft"
+   ],
+   "taste": [
+    "sweet"
    ],
    "ko": {
     "name": "자스민 클라우드",
@@ -8253,6 +8572,9 @@
     "espresso",
     "oat milk",
     "spice"
+   ],
+   "taste": [
+    "sweet"
    ],
    "ko": {
     "name": "시나몬 선셋",
@@ -10061,6 +10383,9 @@
     "sweet",
     "beginner"
    ],
+   "notes": [
+    "vanilla"
+   ],
    "note": null,
    "source": "owner",
    "ko": {
@@ -10170,6 +10495,9 @@
     "smoky",
     "islay"
    ],
+   "notes": [
+    "peat"
+   ],
    "note": null,
    "source": "owner",
    "ko": {
@@ -10278,6 +10606,9 @@
     "sherry",
     "sweet",
     "rich"
+   ],
+   "notes": [
+    "sherry"
    ],
    "note": null,
    "source": "owner",
@@ -10389,6 +10720,10 @@
     "smoky",
     "sweet"
    ],
+   "notes": [
+    "peat",
+    "sherry"
+   ],
    "note": null,
    "source": "owner",
    "ko": {
@@ -10497,6 +10832,9 @@
     "japanese",
     "hibiki",
     "hakushu"
+   ],
+   "notes": [
+    "japanese"
    ],
    "note": "A side-by-side tasting of Japan's best-known whiskies — recommended if you want to feel each one's character.",
    "source": "owner",
@@ -10620,6 +10958,9 @@
     "nutty",
     "luxury"
    ],
+   "notes": [
+    "sherry"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "로얄살루트 21",
@@ -10688,6 +11029,9 @@
     "toffee",
     "smoky",
     "spice"
+   ],
+   "notes": [
+    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -10760,6 +11104,10 @@
     "luxury",
     "smoke"
    ],
+   "notes": [
+    "peat",
+    "sherry"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "조니워커 블루라벨",
@@ -10828,6 +11176,9 @@
     "pepper",
     "toffee"
    ],
+   "notes": [
+    "peat"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "조니워커 블랙라벨 12",
@@ -10895,6 +11246,9 @@
     "grassy",
     "espresso"
    ],
+   "notes": [
+    "peat"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "조니워커 그린라벨 15",
@@ -10955,6 +11309,9 @@
     "vanilla",
     "honey",
     "smooth"
+   ],
+   "notes": [
+    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -11025,6 +11382,10 @@
     "sherry",
     "cask strength"
    ],
+   "notes": [
+    "peat",
+    "sherry"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "맥네어스 럼릭 10 피티드 CS",
@@ -11093,6 +11454,10 @@
     "whisky",
     "single malt",
     "scotch"
+   ],
+   "notes": [
+    "sherry",
+    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -11169,6 +11534,10 @@
     "single malt",
     "scotch"
    ],
+   "notes": [
+    "sherry",
+    "vanilla"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "글렌피딕 18",
@@ -11237,6 +11606,10 @@
     "single malt",
     "scotch",
     "macallan"
+   ],
+   "notes": [
+    "sherry",
+    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -11313,6 +11686,10 @@
     "single malt",
     "scotch"
    ],
+   "notes": [
+    "sherry",
+    "vanilla"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "발베니 12 더블 우드",
@@ -11380,6 +11757,9 @@
     "whisky",
     "single malt",
     "scotch"
+   ],
+   "notes": [
+    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -11449,6 +11829,9 @@
     "single malt",
     "scotch"
    ],
+   "notes": [
+    "sherry"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "글렌알라키 15",
@@ -11516,6 +11899,9 @@
     "whisky",
     "single malt",
     "scotch"
+   ],
+   "notes": [
+    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -11585,6 +11971,10 @@
     "single malt",
     "scotch"
    ],
+   "notes": [
+    "sherry",
+    "vanilla"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "벤리악 12",
@@ -11652,6 +12042,10 @@
     "whisky",
     "single malt",
     "scotch"
+   ],
+   "notes": [
+    "sherry",
+    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -11722,6 +12116,9 @@
     "scotch",
     "cask strength"
    ],
+   "notes": [
+    "sherry"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "아벨라워 CS 아부나흐",
@@ -11789,6 +12186,10 @@
     "whisky",
     "single malt",
     "scotch"
+   ],
+   "notes": [
+    "peat",
+    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -11859,6 +12260,10 @@
     "scotch",
     "cask strength"
    ],
+   "notes": [
+    "peat",
+    "sherry"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "벤로막 빈티지 2014 Cask Strength 배치03",
@@ -11926,6 +12331,10 @@
     "whisky",
     "single malt",
     "scotch"
+   ],
+   "notes": [
+    "sherry",
+    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -11995,6 +12404,9 @@
     "single malt",
     "scotch"
    ],
+   "notes": [
+    "sherry"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "달모어 15",
@@ -12063,6 +12475,9 @@
     "single malt",
     "scotch"
    ],
+   "notes": [
+    "vanilla"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "글렌모렌지 12 디 오리지널",
@@ -12130,6 +12545,10 @@
     "whisky",
     "single malt",
     "scotch"
+   ],
+   "notes": [
+    "sherry",
+    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -12206,6 +12625,9 @@
     "single malt",
     "scotch"
    ],
+   "notes": [
+    "sherry"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "글렌모렌지 14 퀸타루반",
@@ -12273,6 +12695,9 @@
     "whisky",
     "single malt",
     "scotch"
+   ],
+   "notes": [
+    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -12342,6 +12767,9 @@
     "single malt",
     "scotch"
    ],
+   "notes": [
+    "sherry"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "글렌드로낙 12",
@@ -12409,6 +12837,10 @@
     "whisky",
     "single malt",
     "scotch"
+   ],
+   "notes": [
+    "sherry",
+    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -12479,6 +12911,9 @@
     "scotch",
     "cask strength"
    ],
+   "notes": [
+    "sherry"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "글렌파클라스 105 CS 캐스크 스트랭스",
@@ -12547,6 +12982,9 @@
     "single malt",
     "scotch"
    ],
+   "notes": [
+    "sherry"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "글렌파클라스 12",
@@ -12614,6 +13052,10 @@
     "whisky",
     "single malt",
     "scotch"
+   ],
+   "notes": [
+    "sherry",
+    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -12684,6 +13126,9 @@
     "scotch",
     "cask strength"
    ],
+   "notes": [
+    "sherry"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "글렌파클라스 12 CS(캐스크스트랭스) 배치 5번",
@@ -12751,6 +13196,10 @@
     "whisky",
     "single malt",
     "scotch"
+   ],
+   "notes": [
+    "sherry",
+    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -12821,6 +13270,10 @@
     "scotch",
     "peat"
    ],
+   "notes": [
+    "peat",
+    "sherry"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "하이랜드파크 12",
@@ -12888,6 +13341,9 @@
     "whisky",
     "single malt",
     "scotch"
+   ],
+   "notes": [
+    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -12958,6 +13414,9 @@
     "scotch",
     "cask strength"
    ],
+   "notes": [
+    "sherry"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "아란 셰리캐스크 CS",
@@ -13025,6 +13484,9 @@
     "whisky",
     "single malt",
     "scotch"
+   ],
+   "notes": [
+    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -13094,6 +13556,10 @@
     "single malt",
     "scotch",
     "peat"
+   ],
+   "notes": [
+    "peat",
+    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -13172,6 +13638,9 @@
     "scotch",
     "peat"
    ],
+   "notes": [
+    "peat"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "아드벡 10",
@@ -13239,6 +13708,9 @@
     "whisky",
     "single malt",
     "scotch",
+    "peat"
+   ],
+   "notes": [
     "peat"
    ],
    "price_label": "15 ml",
@@ -13310,6 +13782,9 @@
     "scotch",
     "peat"
    ],
+   "notes": [
+    "peat"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "라프로익 쿼터캐스크",
@@ -13378,6 +13853,10 @@
     "single malt",
     "scotch",
     "peat"
+   ],
+   "notes": [
+    "peat",
+    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -13448,6 +13927,9 @@
     "scotch",
     "peat"
    ],
+   "notes": [
+    "peat"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "옥토모어 15.1",
@@ -13514,6 +13996,9 @@
     "whisky",
     "single malt",
     "taiwan"
+   ],
+   "notes": [
+    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -13582,6 +14067,9 @@
     "single malt",
     "taiwan"
    ],
+   "notes": [
+    "sherry"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "카발란 솔리스트 포트 캐스크 CS [ 캐스크 스트렝스 ]",
@@ -13648,6 +14136,9 @@
     "whisky",
     "single malt",
     "australia"
+   ],
+   "notes": [
+    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -13716,6 +14207,9 @@
     "single malt",
     "australia"
    ],
+   "notes": [
+    "sherry"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "모리스 머스캣 배럴",
@@ -13783,6 +14277,9 @@
     "single malt",
     "india"
    ],
+   "notes": [
+    "vanilla"
+   ],
    "price_label": "15 ml",
    "ko": {
     "name": "암룻 인디안 CS 캐스크스트랭스",
@@ -13849,6 +14346,10 @@
     "whisky",
     "single malt",
     "japan"
+   ],
+   "notes": [
+    "japanese",
+    "vanilla"
    ],
    "note": "Soft, subtle fruit with a touch of wine-cask sweetness — Hibiki's upper-tier blend.",
    "price_label": "30 ml",
@@ -13926,6 +14427,10 @@
     "whisky",
     "single malt",
     "japan"
+   ],
+   "notes": [
+    "japanese",
+    "peat"
    ],
    "note": "Forest air, a faint smokiness, and a bitter-sweetness that lingers.",
    "price_label": "30 ml",
@@ -14005,6 +14510,9 @@
     "vanilla",
     "oak"
    ],
+   "notes": [
+    "vanilla"
+   ],
    "rec": false,
    "price_label": "15 ml",
    "ko": {
@@ -14065,6 +14573,9 @@
     "sweet",
     "vanilla",
     "oak"
+   ],
+   "notes": [
+    "vanilla"
    ],
    "rec": false,
    "blurb": "My favourite bourbon :)",
@@ -14136,6 +14647,9 @@
     "vanilla",
     "oak"
    ],
+   "notes": [
+    "vanilla"
+   ],
    "rec": false,
    "price_label": "15 ml",
    "ko": {
@@ -14196,6 +14710,9 @@
     "sweet",
     "vanilla",
     "oak"
+   ],
+   "notes": [
+    "vanilla"
    ],
    "rec": false,
    "origin": "barrel proof / a blend of 6, 8 and 12 year old",
@@ -14267,6 +14784,9 @@
     "vanilla",
     "oak"
    ],
+   "notes": [
+    "vanilla"
+   ],
    "rec": false,
    "origin": "Tennessee whiskey, maple-charcoal filtered",
    "price_label": "15 ml",
@@ -14336,6 +14856,9 @@
     "sweet",
     "vanilla",
     "oak"
+   ],
+   "notes": [
+    "vanilla"
    ],
    "rec": false,
    "origin": "undiluted from the barrel",
@@ -14407,6 +14930,9 @@
     "vanilla",
     "oak"
    ],
+   "notes": [
+    "vanilla"
+   ],
    "rec": false,
    "origin": "chosen by the master distiller",
    "price_label": "15 ml",
@@ -14477,6 +15003,9 @@
     "spicy",
     "pepper"
    ],
+   "notes": [
+    "sherry"
+   ],
    "note": "Finished in Martinique rum, Madeira and apricot brandy barrels",
    "price_label": "15 ml",
    "ko": {
@@ -14546,6 +15075,7 @@
     "spicy",
     "pepper"
    ],
+   "notes": [],
    "note": "95% rye, 5% malted barley / 6 years in American oak",
    "price_label": "15 ml",
    "ko": {
@@ -14615,6 +15145,7 @@
     "spicy",
     "pepper"
    ],
+   "notes": [],
    "note": "95% or 100% rye — one of the highest-rated rye whiskies ever (96 points)",
    "blurb": "Want to know what rye tastes like? Pick this!!",
    "price_label": "15 ml",
@@ -14693,6 +15224,7 @@
     "spicy",
     "pepper"
    ],
+   "notes": [],
    "price_label": "15 ml",
    "ko": {
     "name": "러셀 리저브 싱글배럴 라이",
@@ -14753,6 +15285,9 @@
     "sherry",
     "cask strength",
     "limited"
+   ],
+   "notes": [
+    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -15629,6 +16164,7 @@
    "id": "ev-hibiki-bc",
    "section": "event",
    "name": "Hibiki Blender's Choice",
+   "dupOf": "w-hibiki-blenders-choice",
    "abv": "43%",
    "style": "Blended whisky",
    "price": 32000,
@@ -15645,6 +16181,10 @@
     "honey",
     "fruit",
     "smoke"
+   ],
+   "notes": [
+    "japanese",
+    "vanilla"
    ],
    "source": "poster",
    "ko": {
@@ -15693,6 +16233,7 @@
    "id": "ev-hakushu-bittersweet",
    "section": "event",
    "name": "Hakushu Bittersweet Edition",
+   "dupOf": "w-hakushu-forest",
    "abv": "43%",
    "style": "Single malt whisky",
    "price": 32000,
@@ -15709,6 +16250,10 @@
     "peat",
     "cacao",
     "forest"
+   ],
+   "notes": [
+    "japanese",
+    "peat"
    ],
    "source": "poster",
    "ko": {
@@ -15776,6 +16321,10 @@
     "pear",
     "mint",
     "smoke"
+   ],
+   "notes": [
+    "japanese",
+    "peat"
    ],
    "source": "poster",
    "ko": {
@@ -16713,9 +17262,9 @@
      "fizz": "crisp & sparkling"
     },
     "styleWords": {
+     "highball": "highball",
      "long": "long drink",
-     "short": "short drink",
-     "signature": "signature"
+     "short": "short drink"
     },
     "questions": [
      {
@@ -16775,16 +17324,16 @@
       "label": "Style",
       "chips": [
        {
+        "id": "highball",
+        "label": "Highball"
+       },
+       {
         "id": "long",
-        "label": "Long · easy"
+        "label": "Long drink"
        },
        {
         "id": "short",
-        "label": "Short · classic"
-       },
-       {
-        "id": "signature",
-        "label": "Signature special"
+        "label": "Short drink"
        },
        {
         "id": "any",
@@ -16792,7 +17341,9 @@
        }
       ]
      }
-    ]
+    ],
+    "abvNote": "Nothing sits at your strength, so these are the closest pours.",
+    "abvOff": "not your strength"
    },
    "whisky": {
     "title": "Whisky Pick",
@@ -16900,9 +17451,9 @@
      "fizz": "깔끔·탄산"
     },
     "styleWords": {
+     "highball": "하이볼",
      "long": "롱 드링크",
-     "short": "숏 드링크",
-     "signature": "시그니처"
+     "short": "숏 드링크"
     },
     "questions": [
      {
@@ -16962,16 +17513,16 @@
       "label": "스타일",
       "chips": [
        {
+        "id": "highball",
+        "label": "하이볼"
+       },
+       {
         "id": "long",
-        "label": "롱·편하게"
+        "label": "롱 드링크"
        },
        {
         "id": "short",
-        "label": "숏·클래식"
-       },
-       {
-        "id": "signature",
-        "label": "시그니처 스페셜"
+        "label": "숏 드링크"
        },
        {
         "id": "any",
@@ -16979,7 +17530,9 @@
        }
       ]
      }
-    ]
+    ],
+    "abvNote": "고르신 도수에 맞는 잔이 없어, 가장 가까운 도수로 골랐습니다.",
+    "abvOff": "고른 도수 아님"
    },
    "whisky": {
     "title": "위스키 추천",
@@ -17087,9 +17640,9 @@
      "fizz": "spritzig & klar"
     },
     "styleWords": {
+     "highball": "Highball",
      "long": "Longdrink",
-     "short": "Shortdrink",
-     "signature": "Signature"
+     "short": "Shortdrink"
     },
     "questions": [
      {
@@ -17149,16 +17702,16 @@
       "label": "Stil",
       "chips": [
        {
+        "id": "highball",
+        "label": "Highball"
+       },
+       {
         "id": "long",
-        "label": "Longdrink · entspannt"
+        "label": "Longdrink"
        },
        {
         "id": "short",
-        "label": "Shortdrink · klassisch"
-       },
-       {
-        "id": "signature",
-        "label": "Signature Special"
+        "label": "Shortdrink"
        },
        {
         "id": "any",
@@ -17166,7 +17719,9 @@
        }
       ]
      }
-    ]
+    ],
+    "abvNote": "Kein Drink in Ihrer Stärke — das sind die nächstliegenden.",
+    "abvOff": "nicht Ihre Stärke"
    },
    "whisky": {
     "title": "Whisky-Tipp",
@@ -17274,9 +17829,9 @@
      "fizz": "すっきり炭酸"
     },
     "styleWords": {
+     "highball": "ハイボール",
      "long": "ロングドリンク",
-     "short": "ショートドリンク",
-     "signature": "シグネチャー"
+     "short": "ショートドリンク"
     },
     "questions": [
      {
@@ -17336,16 +17891,16 @@
       "label": "スタイル",
       "chips": [
        {
+        "id": "highball",
+        "label": "ハイボール"
+       },
+       {
         "id": "long",
-        "label": "ロング・気軽に"
+        "label": "ロング"
        },
        {
         "id": "short",
-        "label": "ショート・クラシック"
-       },
-       {
-        "id": "signature",
-        "label": "シグネチャー"
+        "label": "ショート"
        },
        {
         "id": "any",
@@ -17353,7 +17908,9 @@
        }
       ]
      }
-    ]
+    ],
+    "abvNote": "選んだ度数に合う一杯がないため、近い度数から選びました。",
+    "abvOff": "選択と別の度数"
    },
    "whisky": {
     "title": "ウイスキー診断",
@@ -17461,9 +18018,9 @@
      "fizz": "清爽气泡"
     },
     "styleWords": {
+     "highball": "嗨棒",
      "long": "长饮",
-     "short": "短饮",
-     "signature": "招牌特调"
+     "short": "短饮"
     },
     "questions": [
      {
@@ -17523,16 +18080,16 @@
       "label": "风格",
       "chips": [
        {
+        "id": "highball",
+        "label": "嗨棒"
+       },
+       {
         "id": "long",
-        "label": "长饮·轻松喝"
+        "label": "长饮"
        },
        {
         "id": "short",
-        "label": "短饮·经典"
-       },
-       {
-        "id": "signature",
-        "label": "招牌特调"
+        "label": "短饮"
        },
        {
         "id": "any",
@@ -17540,7 +18097,9 @@
        }
       ]
      }
-    ]
+    ],
+    "abvNote": "所选度数没有合适的酒，已挑度数最接近的。",
+    "abvOff": "非所选度数"
    },
    "whisky": {
     "title": "威士忌推荐",
@@ -17648,9 +18207,9 @@
      "fizz": "清爽氣泡"
     },
     "styleWords": {
+     "highball": "嗨棒",
      "long": "長飲",
-     "short": "短飲",
-     "signature": "招牌特調"
+     "short": "短飲"
     },
     "questions": [
      {
@@ -17710,16 +18269,16 @@
       "label": "風格",
       "chips": [
        {
+        "id": "highball",
+        "label": "嗨棒"
+       },
+       {
         "id": "long",
-        "label": "長飲·輕鬆喝"
+        "label": "長飲"
        },
        {
         "id": "short",
-        "label": "短飲·經典"
-       },
-       {
-        "id": "signature",
-        "label": "招牌特調"
+        "label": "短飲"
        },
        {
         "id": "any",
@@ -17727,7 +18286,9 @@
        }
       ]
      }
-    ]
+    ],
+    "abvNote": "所選度數沒有合適的酒，已挑度數最接近的。",
+    "abvOff": "非所選度數"
    },
    "whisky": {
     "title": "威士忌推薦",
@@ -17835,9 +18396,9 @@
      "fizz": "хийжсэн ба цэвэр"
     },
     "styleWords": {
+     "highball": "хайбол",
      "long": "урт ундаа",
-     "short": "богино ундаа",
-     "signature": "өөрийн гарын"
+     "short": "богино ундаа"
     },
     "questions": [
      {
@@ -17897,16 +18458,16 @@
       "label": "Загвар",
       "chips": [
        {
+        "id": "highball",
+        "label": "Хайбол"
+       },
+       {
         "id": "long",
-        "label": "Урт, тайван"
+        "label": "Урт ундаа"
        },
        {
         "id": "short",
-        "label": "Богино, сонгодог"
-       },
-       {
-        "id": "signature",
-        "label": "Өөрийн гарын"
+        "label": "Богино ундаа"
        },
        {
         "id": "any",
@@ -17914,7 +18475,9 @@
        }
       ]
      }
-    ]
+    ],
+    "abvNote": "Сонгосон хүчтэй байдалд тохирох ундаа байхгүй тул хамгийн ойрыг нь сонголоо.",
+    "abvOff": "сонгосон хүч биш"
    },
    "whisky": {
     "title": "Виски сонголт",
@@ -18022,9 +18585,9 @@
      "fizz": "burbujeante"
     },
     "styleWords": {
+     "highball": "highball",
      "long": "cóctel largo",
-     "short": "cóctel corto",
-     "signature": "de autor"
+     "short": "cóctel corto"
     },
     "questions": [
      {
@@ -18084,16 +18647,16 @@
       "label": "Estilo",
       "chips": [
        {
+        "id": "highball",
+        "label": "Highball"
+       },
+       {
         "id": "long",
-        "label": "Largo · tranquilo"
+        "label": "Largo"
        },
        {
         "id": "short",
-        "label": "Corto · clásico"
-       },
-       {
-        "id": "signature",
-        "label": "De autor"
+        "label": "Corto"
        },
        {
         "id": "any",
@@ -18101,7 +18664,9 @@
        }
       ]
      }
-    ]
+    ],
+    "abvNote": "No hay nada con esa graduación, así que van las más cercanas.",
+    "abvOff": "no es tu graduación"
    },
    "whisky": {
     "title": "Whisky a tu gusto",
@@ -18209,9 +18774,9 @@
      "fizz": "игристый"
     },
     "styleWords": {
+     "highball": "хайбол",
      "long": "лонг-дринк",
-     "short": "шорт-дринк",
-     "signature": "авторский"
+     "short": "шорт-дринк"
     },
     "questions": [
      {
@@ -18271,16 +18836,16 @@
       "label": "Стиль",
       "chips": [
        {
+        "id": "highball",
+        "label": "Хайбол"
+       },
+       {
         "id": "long",
-        "label": "Лонг · спокойно"
+        "label": "Лонг-дринк"
        },
        {
         "id": "short",
-        "label": "Шорт · классика"
-       },
-       {
-        "id": "signature",
-        "label": "Авторский"
+        "label": "Шорт-дринк"
        },
        {
         "id": "any",
@@ -18288,7 +18853,9 @@
        }
       ]
      }
-    ]
+    ],
+    "abvNote": "Напитка вашей крепости нет — выбраны ближайшие.",
+    "abvOff": "не ваша крепость"
    },
    "whisky": {
     "title": "Подбор виски",

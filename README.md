@@ -32,8 +32,16 @@ working files stay outside it.
 - **Guide** holds the house rules (hours, food, stamps, reviews, coffee, how to read the menu,
   how to order whisky, address), the PDF button and four quick links to the picks, Best and All.
 - **Cocktail Pick / Whisky Pick** are interactive: three chip questions each, scored against the
-  menu items, four results with a one-line reason. Their questions, chips and wording live in
-  `picks` in `data/menu.json`.
+  menu items. Their questions, chips and wording live in `picks` in `data/menu.json`.
+  - Cocktail Pick draws only from the verified lists — Long Drinks, Short Drinks, Highballs and
+    Non-Alcoholic. House **signatures are never offered**.
+  - A chosen taste (달콤·과일 / 상큼·시트러스 / 쌉쌀·드라이 / 깔끔·탄산) is a filter, not a hint:
+    each cocktail carries its own `taste` list in `data/menu.json`, so a sweet drink can never be
+    returned for 쌉쌀·드라이. When the chosen strength band holds nothing, the closest bands are
+    shown and both the count line and each reason say the pour is not at the chosen strength.
+  - Whisky Pick matches on each bottle's `notes` (peat / sherry / vanilla / japanese), written
+    from the cask and origin — never from stray words in the tasting prose.
+  - Results are de-duplicated and capped at four; fewer than four honest results beat a padded list.
 - **All** lists the sections in menu order and ends with `event`; the temporary Event tab keeps its
   own place in the strip.
 - **Whisky** starts straight at the blended / single malt lists — tasting sets have their own tab.
@@ -65,7 +73,10 @@ English lives in the base fields; every other language is a block with the same 
   "description": "One or two sentences in plain English.",
   "note": "Optional extra line.",
   "pours": ["Ardbeg 10", "Lagavulin 16"],  // tasting sets only
-  "tags": ["peat", "sweet"],      // also what the pick tabs score on
+  "tags": ["peat", "sweet"],      // search and section chips
+  "taste": ["bitter", "citrus"],   // cocktail only: sweet / citrus / bitter / fizz, from the recipe
+  "notes": ["peat", "sherry"],     // whisky only: peat / sherry / vanilla / japanese, from cask & origin
+  "dupOf": "w-other-entry",        // optional: same bottle already listed elsewhere, kept out of the pick
   "image": "assets/img/name.jpg",
   "rec": true,                    // shows the gold ★
   "ko": {

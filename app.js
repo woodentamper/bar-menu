@@ -35,7 +35,9 @@
 
   const SPIRIT_SECTIONS = new Set(["blended", "single_malt", "single_malt_other", "bourbon",
     "rye", "limited", "cognac", "rum", "tequila", "vodka", "traditional"]);
-  const COCKTAIL_PICK_SECTIONS = new Set(["signature", "long", "short", "highball", "mocktail"]);
+  /* the picker only offers drinks we can stand behind: the classics on the long, short,
+     highball and non-alcoholic lists. House signatures are left out on purpose. */
+  const COCKTAIL_PICK_SECTIONS = new Set(["long", "short", "highball", "mocktail"]);
   const WHISKY_PICK_SECTIONS = new Set(["blended", "single_malt", "single_malt_other", "bourbon",
     "rye", "limited", "tasting_set"]);
 
@@ -635,57 +637,45 @@
   const STRENGTH_OF = (abv) => (abv === 0 ? "none" : abv <= 8 ? "light" : abv < 19 ? "mid" : "heavy");
   const NEAR_STRENGTH = { none: ["light"], light: ["none", "mid"], mid: ["light", "heavy"], heavy: ["mid"] };
 
-  const FLAVOUR_TAGS = {
-    sweet: ["sweet", "fruity", "fruit", "tropical", "coconut", "lychee", "peach", "banana", "honey",
-      "chocolate", "coffee", "cream", "vanilla", "almond", "apricot", "grenadine", "cassis", "melon",
-      "mango", "pineapple", "dessert", "baileys", "kahlua", "amaretto", "malibu", "midori",
-      "strawberry", "raisin", "milk", "pumpkin"],
-    citrus: ["citrus", "lemon", "lime", "orange", "grapefruit", "tart", "sour", "refreshing", "fresh"],
-    bitter: ["bitter", "campari", "aperol", "herbal", "dry", "vermouth", "bitters", "tonic", "espresso",
-      "gentian", "spice", "spicy"],
-    fizz: ["soda", "tonic", "ginger ale", "sparkling", "highball", "beer", "bubbles", "fizzy", "carbonated"],
-  };
+  /* Each cocktail carries its own taste list in data/menu.json, written from the recipe:
+     no word is guessed from the description, so a peach-and-lemon drink can never land
+     in 쌉쌀·드라이 because the word "herbal" happens to appear in its tags. */
+  const TASTE_KEYS = ["sweet", "citrus", "bitter", "fizz"];
 
   function cockProfile(it) {
     if (it._cp) return it._cp;
-    const tags = new Set((it.tags || []).map((t) => String(t).toLowerCase()));
-    const text = norm([it.name, it.description, (it.tags || []).join(" "), it.blurb].join(" "));
+    const list = Array.isArray(it.taste) ? it.taste : [];
     const flavours = {};
-    for (const [k, words] of Object.entries(FLAVOUR_TAGS)) {
-      let n = 0;
-      for (const w of words) if (tags.has(w) || text.includes(" " + w + " ") || text.startsWith(w + " ")) n++;
-      flavours[k] = n;
-    }
+    for (const k of TASTE_KEYS) flavours[k] = list.includes(k) ? 1 : 0;
     const abv = abvNum(it);
     const p = {
       abv: abv == null ? 5 : abv,
       strength: STRENGTH_OF(abv == null ? 5 : abv),
-      style: it.section === "signature" ? "signature"
-        : (it.glass === "Short" || it.section === "short") ? "short" : "long",
+      style: it.section === "highball" ? "highball"
+        : (it.section === "short" || it.glass === "Short") ? "short" : "long",
       flavours,
     };
     it._cp = p;
     return p;
   }
 
-  const TRAIT_WORDS = {
-    peat: ["peat", "smoky", "smoke", "islay", "seaweed", "tar", "ash", "medicinal", "bonfire", "soot"],
-    sherry: ["sherry", "oloroso", "raisin", "fig", "dried fruit", "dark chocolate", "marmalade",
-      "plum", "date", "px", "fruit cake", "gingerbread", "walnut"],
-    vanilla: ["vanilla", "honey", "toffee", "caramel", "butter", "butterscotch", "cream", "soft",
-      "smooth", "malt", "biscuit", "apple", "pear"],
-    japanese: ["japanese", "japan", "hibiki", "hakushu", "yamazaki", "suntory", "mizunara"],
-  };
+  /* whisky traits, checked against the cask and origin printed on the menu and the two
+     axes of the Diageo / Dave Broom single malt flavour map (light↔rich, delicate↔smoky):
+     sherry = sherry, port or sweet-wine cask (the rich side); vanilla = bourbon cask and
+     the honey/caramel language (the light side); peat = peated malt or Islay smoke /
+     "smoky"; japanese = japan. A peated whisky is never offered as the vanilla answer. */
+  /* Whisky notes are authored per bottle in data/menu.json, from the cask and origin printed
+     on the menu (the facts Diageo's single malt flavour map plots): sherry / port / sweet-wine
+     cask on the rich side, bourbon cask and honey-caramel on the light side, peated malt and
+     Islay smoke on the smoky axis, and Japan for the Japanese bottles. Nothing is inferred
+     from a stray "light smoke" or "sherry oak" in the tasting prose. */
+  const TRAIT_KEYS = ["peat", "sherry", "vanilla", "japanese"];
 
   function whiskyProfile(it) {
     if (it._wp) return it._wp;
-    const text = " " + norm([it.name, it.description, (it.tags || []).join(" "), it.origin].join(" ")) + " ";
+    const list = Array.isArray(it.notes) ? it.notes : [];
     const traits = {};
-    for (const [k, words] of Object.entries(TRAIT_WORDS)) {
-      let n = 0;
-      for (const w of words) if (text.includes(" " + w + " ")) n++;
-      traits[k] = n;
-    }
+    for (const k of TRAIT_KEYS) traits[k] = list.includes(k) ? 1 : 0;
     const abv = abvNum(it);
     const p = {
       abv,
@@ -705,7 +695,7 @@
     const out = [];
     for (const it of state.data.items) {
       if (WHISKY_PICK_SECTIONS.has(it.section)) { out.push(it); continue; }
-      if (it.section === "event" && (it.tags || []).includes("whisky")) out.push(it);
+      if (it.section === "event" && (it.tags || []).includes("whisky") && !it.dupOf) out.push(it);
     }
     return out;
   }
@@ -719,15 +709,9 @@
       else if ((NEAR_STRENGTH[st] || []).includes(p.strength)) s += 1;
       else s -= 12;
     }
-    const fl = sel.taste;
-    if (fl && fl !== "any") {
-      const n = p.flavours[fl] || 0;
-      s += n > 0 ? 5 + Math.min(3, n) : -1.5;
-    }
-    const sty = sel.style;
-    if (sty && sty !== "any") s += sty === p.style ? 4 : -2.5;
+    // the taste is already a hard filter in pickResults; here only the classics come first
+    if ((it.tags || []).includes("classic")) s += 1;
     if (it.rec) s += 0.6;
-    if (it.flag === "Signature") s += 0.4;
     return s;
   }
 
@@ -740,8 +724,7 @@
       s += n > 0 ? 4 + Math.min(4, n) : -3;
     }
     // heavy peat covers the gentle notes: a smoke bomb is no answer to "vanilla & honey"
-    if (tr === "vanilla" && p.traits.peat >= 3) s -= 4;
-    const body = sel.body;
+    if (tr === "vanilla" && p.traits.peat > 0) s -= 5;    const body = sel.body;
     if (body && body !== "any") s += body === p.body ? 5 : -2;
     const form = sel.form;
     if (form && form !== "any") s += form === p.form ? 6 : -4;
@@ -753,6 +736,8 @@
      "a tasting set" should never come back with single drams and vice versa */
   function pickResults(kind, sel, cfg) {
     const cands = kind === "cocktail" ? cocktailCandidates() : whiskyCandidates();
+    const taste = kind === "cocktail" && sel.taste && sel.taste !== "any" ? sel.taste : null;
+    const carries = (it) => (cockProfile(it).flavours[taste] || 0) > 0;
     const passes = (it) => {
       if (kind === "cocktail") {
         const sty = sel.style;
@@ -761,25 +746,27 @@
       const form = sel.form;
       return !form || form === "any" || whiskyProfile(it).form === form;
     };
-    let pool = cands.filter(passes);
-    if (!pool.length) pool = cands;
-    // strength means what it says: keep the chosen band when at least two drinks sit in it
+    let pool = cands.filter((it) => passes(it) && (!taste || carries(it)));
+    // taste and style together can be too narrow — the taste stays, the style gives way
+    if (!pool.length) pool = cands.filter((it) => !taste || carries(it));
+    // a chosen taste never comes back as its opposite: two honest pours beat four wrong ones
+    let strengthMiss = false;
     if (kind === "cocktail" && sel.strength && sel.strength !== "any") {
       const band = pool.filter((it) => cockProfile(it).strength === sel.strength);
-      const near = pool.filter((it) => (NEAR_STRENGTH[sel.strength] || []).includes(cockProfile(it).strength));
-      if (band.length >= 3) pool = band;
-      else if (band.length) pool = band.concat(near);
+      if (band.length) pool = band;
+      else strengthMiss = true;   // nothing at that strength: nearest bands, and the list says so
+    }
+    // a chosen aroma keeps only whiskies that actually carry it — a peated dram is no answer
+    // to "vanilla & honey", and a Scottish set is no answer to "Japanese whisky"
+    if (kind === "whisky" && sel.style && sel.style !== "any") {
+      const matched = pool.filter((it) => (whiskyProfile(it).traits[sel.style] || 0) > 0);
+      if (matched.length) pool = matched;
     }
     if (kind === "whisky" && sel.body && sel.body !== "any") {
       const band = pool.filter((it) => whiskyProfile(it).body === sel.body);
       const other = pool.filter((it) => whiskyProfile(it).body !== sel.body);
       if (band.length >= 3) pool = band;
       else if (band.length) pool = band.concat(other);
-    }
-    // a chosen aroma keeps only whiskies that actually carry it, when enough do
-    if (kind === "whisky" && sel.style && sel.style !== "any") {
-      const matched = pool.filter((it) => (whiskyProfile(it).traits[sel.style] || 0) > 0);
-      if (matched.length >= 2) pool = matched;
     }
     const scored = pool.map((it) => ({
       it, s: kind === "cocktail" ? scoreCocktail(it, sel) : scoreWhisky(it, sel),
@@ -794,14 +781,14 @@
       out.push(it);
       if (out.length >= (cfg.limit || 4)) break;
     }
-    return out;
+    return { items: out, strengthMiss };
   }
 
-  function reasonCocktail(it, sel, cfg) {
+  function reasonCocktail(it, sel, cfg, offBand) {
     const p = cockProfile(it);
     const out = [];
     const abvText = abvLabel(it.abv) || abvLabel(p.abv + "%");
-    out.push(abvText + " " + t8(cfg.abvWords[p.strength]));
+    out.push(abvText + " " + t8(cfg.abvWords[p.strength]) + (offBand && cfg.abvOff ? " (" + t8(cfg.abvOff) + ")" : ""));
     const order = [];
     if (sel.taste && sel.taste !== "any" && p.flavours[sel.taste] > 0) order.push(sel.taste);
     Object.entries(p.flavours).sort((a, b) => b[1] - a[1])
@@ -847,10 +834,11 @@
     if (!answered) {
       body = `<p class="pick-hint">${esc(t8(cfg.hint))}</p>`;
     } else {
-      const top = pickResults(kind, sel, cfg);
-      body = `<p class="pick-count">${esc(t8(cfg.count).replace("{n}", top.length))}</p>
+      const { items: top, strengthMiss } = pickResults(kind, sel, cfg);
+      const missNote = strengthMiss && cfg.abvNote ? " · " + t8(cfg.abvNote) : "";
+      body = `<p class="pick-count">${esc(t8(cfg.count).replace("{n}", top.length))}${esc(missNote)}</p>
         <div class="items pick-items">${top.map((it) => itemHTML(it, {
-          reason: kind === "cocktail" ? reasonCocktail(it, sel, cfg) : reasonWhisky(it, sel, cfg),
+          reason: kind === "cocktail" ? reasonCocktail(it, sel, cfg, strengthMiss) : reasonWhisky(it, sel, cfg),
           noRec: false,
         })).join("")}</div>`;
     }
