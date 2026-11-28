@@ -16,6 +16,7 @@ styles.css                     all styling (dark by default, light theme toggle 
 app.js                         tabs, search, language picker, pick tabs, picture viewer
 data/menu.json                 every menu item, section, info card, tabs, picks and UI wording  ← edit this
 assets/img/                    food and bottle photos used by the menu
+assets/woodenTAMPER_Menu_KO.pdf  the printed 27-page Korean menu (linked from Guide and the footer)
 assets/woodenTAMPER_Menu_EN.pdf  the printed 27-page English menu (linked from Guide and the footer)
 assets/fonts/                  Cormorant Garamond (SIL Open Font License)
 ```
@@ -30,7 +31,8 @@ working files stay outside it.
 `food` · `event`
 
 - **Guide** holds the house rules (hours, food, stamps, reviews, coffee, how to read the menu,
-  how to order whisky, address), the PDF button and four quick links to the picks, Best and All.
+  how to order whisky, address), the two PDF menu buttons (Korean / English) and four quick links
+  to the picks, Best and All.
 - **Cocktail Pick / Whisky Pick** are interactive: three chip questions each, scored against the
   menu items. Their questions, chips and wording live in `picks` in `data/menu.json`.
   - Cocktail Pick draws only from the verified lists — Long Drinks, Short Drinks, Highballs and
