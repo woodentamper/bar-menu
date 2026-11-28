@@ -30,36 +30,6 @@
    "info": false
   },
   {
-   "id": "cocktail_pick",
-   "labels": {
-    "en": "Cocktail Pick",
-    "ko": "칵테일 추천",
-    "de": "Cocktail-Tipp",
-    "ja": "カクテル診断",
-    "zh-CN": "鸡尾酒推荐",
-    "zh-TW": "雞尾酒推薦",
-    "mn": "Коктейль сонголт",
-    "es": "Cóctel a tu gusto",
-    "ru": "Подбор коктейля"
-   },
-   "sections": []
-  },
-  {
-   "id": "whisky_pick",
-   "labels": {
-    "en": "Whisky Pick",
-    "ko": "위스키 추천",
-    "de": "Whisky-Tipp",
-    "ja": "ウイスキー診断",
-    "zh-CN": "威士忌推荐",
-    "zh-TW": "威士忌推薦",
-    "mn": "Виски сонголт",
-    "es": "Whisky a tu gusto",
-    "ru": "Подбор виски"
-   },
-   "sections": []
-  },
-  {
    "id": "best",
    "labels": {
     "en": "Best",
@@ -1317,8 +1287,8 @@
    "title": "우든탬퍼 베스트 콜렉션",
    "subtitle": "처음이라면, 여기에서 골라보세요. 가장 인기 있는 메뉴들입니다.",
    "groups": [
-    "★ 칵테일 추천 베스트 5",
-    "★ 위스키 추천 베스트 3",
+    "★ 칵테일 베스트 5",
+    "★ 위스키 베스트 3",
     "★ 우든탬퍼 시그니처 베스트 3"
    ]
   },
@@ -2407,10 +2377,6 @@
     "sweet",
     "fragrant"
    ],
-   "taste": [
-    "sweet",
-    "citrus"
-   ],
    "ko": {
     "name": "들 꽃",
     "lines": [
@@ -2484,10 +2450,6 @@
     "sweet",
     "tropical"
    ],
-   "taste": [
-    "sweet",
-    "citrus"
-   ],
    "ko": {
     "name": "프루티 파라다이스",
     "lines": [
@@ -2547,10 +2509,6 @@
     "sweet",
     "bitter",
     "fruity"
-   ],
-   "taste": [
-    "sweet",
-    "citrus"
    ],
    "ko": {
     "name": "블러시",
@@ -2613,10 +2571,6 @@
     "fragrant",
     "sweet",
     "low alcohol"
-   ],
-   "taste": [
-    "sweet",
-    "citrus"
    ],
    "ko": {
     "name": "영 로즈",
@@ -2683,10 +2637,6 @@
     "sweet",
     "fruity"
    ],
-   "taste": [
-    "sweet",
-    "citrus"
-   ],
    "ko": {
     "name": "홍학",
     "lines": [
@@ -2749,9 +2699,6 @@
     "fruity",
     "low alcohol"
    ],
-   "taste": [
-    "sweet"
-   ],
    "ko": {
     "name": "엠버",
     "lines": [
@@ -2813,9 +2760,6 @@
     "sweet",
     "fragrant",
     "summer"
-   ],
-   "taste": [
-    "sweet"
    ],
    "ko": {
     "name": "코리아 펀치",
@@ -2880,10 +2824,6 @@
     "fragrant",
     "refreshing",
     "fruity"
-   ],
-   "taste": [
-    "citrus",
-    "sweet"
    ],
    "ko": {
     "name": "리자몽",
@@ -2956,9 +2896,6 @@
     "lemon",
     "botanical",
     "aromatic"
-   ],
-   "taste": [
-    "citrus"
    ],
    "ko": {
     "name": "보타닉 시트러스",
@@ -3034,9 +2971,6 @@
     "spicy",
     "new"
    ],
-   "taste": [
-    "citrus"
-   ],
    "ko": {
     "name": "언데드",
     "lines": [
@@ -3110,9 +3044,6 @@
     "hot",
     "sweet"
    ],
-   "taste": [
-    "sweet"
-   ],
    "ko": {
     "name": "크리미 선셋",
     "lines": [
@@ -3180,9 +3111,6 @@
     "light",
     "low alcohol"
    ],
-   "taste": [
-    "sweet"
-   ],
    "ko": {
     "name": "카시스 오렌지",
     "lines": [
@@ -3245,9 +3173,6 @@
     "pineapple",
     "sweet",
     "low alcohol"
-   ],
-   "taste": [
-    "sweet"
    ],
    "ko": {
     "name": "말리부 오렌지/ 말리부 파인애플",
@@ -3325,10 +3250,6 @@
     "bitter",
     "fruity"
    ],
-   "taste": [
-    "sweet",
-    "citrus"
-   ],
    "ko": {
     "name": "아페롤 쿨러",
     "lines": [
@@ -3388,10 +3309,6 @@
     "ginger ale",
     "fizzy",
     "refreshing"
-   ],
-   "taste": [
-    "citrus",
-    "fizz"
    ],
    "ko": {
     "name": "보스턴 쿨러",
@@ -3454,9 +3371,6 @@
     "whiskey",
     "beer",
     "strong"
-   ],
-   "taste": [
-    "bitter"
    ],
    "ko": {
     "name": "아이리쉬 보일러메이커",
@@ -3526,10 +3440,6 @@
     "sweet",
     "tropical"
    ],
-   "taste": [
-    "sweet",
-    "fizz"
-   ],
    "ko": {
     "name": "트로피칼 리치",
     "lines": [
@@ -3589,10 +3499,6 @@
     "cola",
     "lime",
     "classic"
-   ],
-   "taste": [
-    "sweet",
-    "fizz"
    ],
    "ko": {
     "name": "쿠바 리브레",
@@ -3654,10 +3560,6 @@
     "classic",
     "spicy"
    ],
-   "taste": [
-    "citrus",
-    "fizz"
-   ],
    "ko": {
     "name": "다크 앤 스토미",
     "lines": [
@@ -3717,9 +3619,6 @@
     "grenadine",
     "sweet",
     "classic"
-   ],
-   "taste": [
-    "sweet"
    ],
    "ko": {
     "name": "데킬라 썬라이즈",
@@ -3782,9 +3681,6 @@
     "fruity",
     "classic"
    ],
-   "taste": [
-    "sweet"
-   ],
    "ko": {
     "name": "섹스 온 더 비치",
     "lines": [
@@ -3846,10 +3742,6 @@
     "sour",
     "low alcohol"
    ],
-   "taste": [
-    "sweet",
-    "citrus"
-   ],
    "ko": {
     "name": "피치 크러쉬",
     "lines": [
@@ -3910,10 +3802,6 @@
     "cranberry",
     "orange",
     "fruity"
-   ],
-   "taste": [
-    "sweet",
-    "fizz"
    ],
    "ko": {
     "name": "피치 코코",
@@ -3977,10 +3865,6 @@
     "triple sec",
     "cola",
     "strong"
-   ],
-   "taste": [
-    "sweet",
-    "fizz"
    ],
    "ko": {
     "name": "롱아일랜드 아이스티",
@@ -4051,10 +3935,6 @@
     "soda",
     "refreshing",
     "classic"
-   ],
-   "taste": [
-    "citrus",
-    "fizz"
    ],
    "ko": {
     "name": "모히또",
@@ -4127,9 +4007,6 @@
     "pineapple",
     "sweet"
    ],
-   "taste": [
-    "sweet"
-   ],
    "ko": {
     "name": "준벅",
     "lines": [
@@ -4198,10 +4075,6 @@
     "herbal",
     "classic"
    ],
-   "taste": [
-    "citrus",
-    "fizz"
-   ],
    "ko": {
     "name": "진 피즈",
     "lines": [
@@ -4262,10 +4135,6 @@
     "soda",
     "herbal",
     "classic"
-   ],
-   "taste": [
-    "citrus",
-    "fizz"
    ],
    "ko": {
     "name": "진 리키",
@@ -4329,10 +4198,6 @@
     "classic",
     "refreshing",
     "bubbly"
-   ],
-   "taste": [
-    "citrus",
-    "fizz"
    ],
    "ko": {
     "name": "진 토닉",
@@ -4413,10 +4278,6 @@
     "classic",
     "spicy"
    ],
-   "taste": [
-    "citrus",
-    "fizz"
-   ],
    "ko": {
     "name": "모스코 뮬",
     "lines": [
@@ -4486,10 +4347,6 @@
     "coke",
     "classic"
    ],
-   "taste": [
-    "sweet",
-    "fizz"
-   ],
    "ko": {
     "name": "잭 콕",
     "lines": [
@@ -4532,8 +4389,7 @@
     "lines": [
      "Jack Daniel's и кола."
     ]
-   },
-   "pick_band": "light"
+   }
   },
   {
    "id": "long-irish-car-bomb",
@@ -4551,9 +4407,6 @@
     "jameson",
     "beer",
     "strong"
-   ],
-   "taste": [
-    "sweet"
    ],
    "ko": {
     "name": "아이리쉬 카밤",
@@ -4597,8 +4450,7 @@
     "lines": [
      "Стаут Guinness, в который опускают стопку Baileys и Jameson."
     ]
-   },
-   "pick_band": "light"
+   }
   },
   {
    "id": "short-gimlet",
@@ -4617,9 +4469,6 @@
     "tart",
     "classic",
     "strong"
-   ],
-   "taste": [
-    "citrus"
    ],
    "ko": {
     "name": "김렛",
@@ -4691,9 +4540,6 @@
     "classic",
     "strong"
    ],
-   "taste": [
-    "citrus"
-   ],
    "ko": {
     "name": "다이키리",
     "lines": [
@@ -4756,9 +4602,6 @@
     "classic",
     "strong"
    ],
-   "taste": [
-    "citrus"
-   ],
    "ko": {
     "name": "마가리타",
     "lines": [
@@ -4820,10 +4663,6 @@
     "fruity",
     "classic"
    ],
-   "taste": [
-    "citrus",
-    "sweet"
-   ],
    "ko": {
     "name": "코스모폴리탄",
     "lines": [
@@ -4884,9 +4723,6 @@
     "lemon",
     "orange",
     "classic"
-   ],
-   "taste": [
-    "citrus"
    ],
    "ko": {
     "name": "사이드 카",
@@ -4951,9 +4787,6 @@
     "classic",
     "strong",
     "stirred"
-   ],
-   "taste": [
-    "dry"
    ],
    "ko": {
     "name": "드라이 마티니",
@@ -5026,9 +4859,6 @@
     "martini",
     "strong",
     "classic"
-   ],
-   "taste": [
-    "dry"
    ],
    "ko": {
     "name": "베스퍼 마티니",
@@ -5110,9 +4940,6 @@
     "coffee cocktail",
     "classic"
    ],
-   "taste": [
-    "sweet"
-   ],
    "ko": {
     "name": "에스프레소 마티니",
     "lines": [
@@ -5181,10 +5008,6 @@
     "fruity",
     "aromatic"
    ],
-   "taste": [
-    "sweet",
-    "citrus"
-   ],
    "ko": {
     "name": "발렌시아",
     "lines": [
@@ -5247,9 +5070,6 @@
     "very strong",
     "warning",
     "77"
-   ],
-   "taste": [
-    "sweet"
    ],
    "ko": {
     "name": "파우스트",
@@ -5322,10 +5142,6 @@
     "very strong",
     "warning"
    ],
-   "taste": [
-    "sweet",
-    "citrus"
-   ],
    "ko": {
     "name": "카타르시스",
     "lines": [
@@ -5395,9 +5211,6 @@
     "sweet",
     "dessert"
    ],
-   "taste": [
-    "sweet"
-   ],
    "ko": {
     "name": "PS. I LOVE YOU ♥",
     "lines": [
@@ -5458,10 +5271,6 @@
     "coconut",
     "tropical",
     "sweet"
-   ],
-   "taste": [
-    "sweet",
-    "citrus"
    ],
    "ko": {
     "name": "옥보단",
@@ -5524,9 +5333,6 @@
     "sweet",
     "cream"
    ],
-   "taste": [
-    "sweet"
-   ],
    "ko": {
     "name": "오르가즘",
     "lines": [
@@ -5588,9 +5394,6 @@
     "sweet",
     "cream",
     "low alcohol"
-   ],
-   "taste": [
-    "sweet"
    ],
    "ko": {
     "name": "베일리스 밀크",
@@ -5661,9 +5464,6 @@
     "sweet",
     "low alcohol"
    ],
-   "taste": [
-    "sweet"
-   ],
    "ko": {
     "name": "깔루아 밀크",
     "lines": [
@@ -5726,9 +5526,6 @@
     "bitter",
     "classic",
     "strong"
-   ],
-   "taste": [
-    "bitter"
    ],
    "ko": {
     "name": "네그로니",
@@ -5800,9 +5597,6 @@
     "bitter",
     "classic"
    ],
-   "taste": [
-    "bitter"
-   ],
    "ko": {
     "name": "불바디에",
     "lines": [
@@ -5872,9 +5666,6 @@
     "classic",
     "strong"
    ],
-   "taste": [
-    "sweet"
-   ],
    "ko": {
     "name": "블랙 러시안",
     "lines": [
@@ -5935,9 +5726,6 @@
     "tequila",
     "coffee",
     "strong"
-   ],
-   "taste": [
-    "sweet"
    ],
    "ko": {
     "name": "브레이브 불",
@@ -6009,9 +5797,6 @@
     "strong",
     "sweet"
    ],
-   "taste": [
-    "dry"
-   ],
    "ko": {
     "name": "갓파더",
     "lines": [
@@ -6081,9 +5866,6 @@
     "sweet",
     "strong"
    ],
-   "taste": [
-    "sweet"
-   ],
    "ko": {
     "name": "갓마더",
     "lines": [
@@ -6152,9 +5934,6 @@
     "amaretto",
     "sweet",
     "classic"
-   ],
-   "taste": [
-    "sweet"
    ],
    "ko": {
     "name": "프렌치 커넥션",
@@ -6227,9 +6006,6 @@
     "strong",
     "stirred"
    ],
-   "taste": [
-    "dry"
-   ],
    "ko": {
     "name": "올드패션드",
     "lines": [
@@ -6301,9 +6077,6 @@
     "strong",
     "stirred"
    ],
-   "taste": [
-    "dry"
-   ],
    "ko": {
     "name": "맨하탄",
     "lines": [
@@ -6373,9 +6146,6 @@
     "bitters",
     "classic",
     "strong"
-   ],
-   "taste": [
-    "dry"
    ],
    "ko": {
     "name": "롭로이",
@@ -6448,9 +6218,6 @@
     "strong",
     "classic"
    ],
-   "taste": [
-    "dry"
-   ],
    "ko": {
     "name": "러스티 네일",
     "lines": [
@@ -6522,9 +6289,6 @@
     "strong",
     "shaken"
    ],
-   "taste": [
-    "citrus"
-   ],
    "ko": {
     "name": "위스키 사워",
     "lines": [
@@ -6592,10 +6356,6 @@
     "cassis",
     "sweet"
    ],
-   "taste": [
-    "sweet",
-    "fizz"
-   ],
    "ko": {
     "name": "카시스 하이볼",
     "lines": [
@@ -6660,10 +6420,6 @@
     "coconut",
     "sweet"
    ],
-   "taste": [
-    "sweet",
-    "fizz"
-   ],
    "ko": {
     "name": "말리부 하이볼",
     "lines": [
@@ -6726,10 +6482,6 @@
     "soda",
     "peach",
     "sweet"
-   ],
-   "taste": [
-    "sweet",
-    "fizz"
    ],
    "ko": {
     "name": "피치트리 하이볼",
@@ -6794,10 +6546,6 @@
     "midori",
     "melon",
     "sweet"
-   ],
-   "taste": [
-    "sweet",
-    "fizz"
    ],
    "ko": {
     "name": "미도리 하이볼",
@@ -6864,10 +6612,6 @@
     "herbal",
     "bitter"
    ],
-   "taste": [
-    "bitter",
-    "fizz"
-   ],
    "ko": {
     "name": "아페롤 하이볼",
     "lines": [
@@ -6931,10 +6675,6 @@
     "x-rated",
     "tropical",
     "fruity"
-   ],
-   "taste": [
-    "sweet",
-    "fizz"
    ],
    "ko": {
     "name": "엑스레이티드 하이볼",
@@ -7000,10 +6740,6 @@
     "wine",
     "sweet"
    ],
-   "taste": [
-    "sweet",
-    "fizz"
-   ],
    "ko": {
     "name": "화이트 포트 와인 하이볼",
     "lines": [
@@ -7067,10 +6803,6 @@
     "rum",
     "bacardi"
    ],
-   "taste": [
-    "dry",
-    "fizz"
-   ],
    "ko": {
     "name": "바카디 럼 하이볼",
     "lines": [
@@ -7132,10 +6864,6 @@
     "highball",
     "soda",
     "vodka"
-   ],
-   "taste": [
-    "dry",
-    "fizz"
    ],
    "ko": {
     "name": "보드카 하이볼",
@@ -7199,10 +6927,6 @@
     "soda",
     "tequila"
    ],
-   "taste": [
-    "dry",
-    "fizz"
-   ],
    "ko": {
     "name": "데킬라 하이볼",
     "lines": [
@@ -7265,10 +6989,6 @@
     "soda",
     "whiskey",
     "irish"
-   ],
-   "taste": [
-    "dry",
-    "fizz"
    ],
    "ko": {
     "name": "제임슨 하이볼",
@@ -7334,10 +7054,6 @@
     "whisky",
     "smoky"
    ],
-   "taste": [
-    "dry",
-    "fizz"
-   ],
    "ko": {
     "name": "조니워커 블랙 하이볼",
     "lines": [
@@ -7402,10 +7118,6 @@
     "whisky",
     "malt"
    ],
-   "taste": [
-    "dry",
-    "fizz"
-   ],
    "ko": {
     "name": "몽키숄더 하이볼",
     "lines": [
@@ -7468,10 +7180,6 @@
     "soda",
     "scotch",
     "whisky"
-   ],
-   "taste": [
-    "dry",
-    "fizz"
    ],
    "ko": {
     "name": "올드 파 하이볼",
@@ -7538,10 +7246,6 @@
     "traditional",
     "rice"
    ],
-   "taste": [
-    "dry",
-    "fizz"
-   ],
    "ko": {
     "name": "화요 53도 하이볼",
     "lines": [
@@ -7605,10 +7309,6 @@
     "absinthe",
     "anise",
     "strong"
-   ],
-   "taste": [
-    "dry",
-    "fizz"
    ],
    "ko": {
     "name": "압생트 하이볼",
@@ -7676,10 +7376,6 @@
     "citrus",
     "floral"
    ],
-   "taste": [
-    "sweet",
-    "fizz"
-   ],
    "ko": {
     "name": "생제르맹 하이볼",
     "lines": [
@@ -7743,10 +7439,6 @@
     "herbal",
     "honey",
     "sweet"
-   ],
-   "taste": [
-    "sweet",
-    "fizz"
    ],
    "ko": {
     "name": "베네딕틴 하이볼",
@@ -7816,9 +7508,6 @@
     "herbal",
     "floral"
    ],
-   "taste": [
-    "citrus"
-   ],
    "ko": {
     "name": "레드 칠",
     "lines": [
@@ -7882,11 +7571,6 @@
     "soda",
     "refreshing"
    ],
-   "taste": [
-    "bitter",
-    "citrus",
-    "fizz"
-   ],
    "ko": {
     "name": "옐로우 휠 피즈",
     "lines": [
@@ -7948,10 +7632,6 @@
     "grenadine",
     "sweet",
     "classic"
-   ],
-   "taste": [
-    "sweet",
-    "fizz"
    ],
    "ko": {
     "name": "셜리 템플",
@@ -8018,10 +7698,6 @@
     "spicy",
     "classic"
    ],
-   "taste": [
-    "citrus",
-    "fizz"
-   ],
    "ko": {
     "name": "버진 뮬",
     "lines": [
@@ -8087,9 +7763,6 @@
     "passion fruit",
     "calm"
    ],
-   "taste": [
-    "citrus"
-   ],
    "ko": {
     "name": "그린티 브리즈",
     "lines": [
@@ -8154,10 +7827,6 @@
     "lime",
     "almond",
     "fruity"
-   ],
-   "taste": [
-    "sweet",
-    "citrus"
    ],
    "ko": {
     "name": "오렌지 브리즈",
@@ -8225,11 +7894,6 @@
     "floral",
     "bittersweet"
    ],
-   "taste": [
-    "bitter",
-    "citrus",
-    "fizz"
-   ],
    "ko": {
     "name": "엘더플라워 피즈",
     "lines": [
@@ -8296,10 +7960,6 @@
     "cranberry",
     "tropical"
    ],
-   "taste": [
-    "sweet",
-    "citrus"
-   ],
    "ko": {
     "name": "파인코코",
     "lines": [
@@ -8364,10 +8024,6 @@
     "nutty",
     "smoky",
     "dry"
-   ],
-   "taste": [
-    "dry",
-    "fizz"
    ],
    "ko": {
     "name": "스모키 피칸 콜린스",
@@ -8437,9 +8093,6 @@
     "pumpkin spice",
     "sweet"
    ],
-   "taste": [
-    "sweet"
-   ],
    "ko": {
     "name": "허니스파이스 브리즈",
     "lines": [
@@ -8504,9 +8157,6 @@
     "floral",
     "cream",
     "soft"
-   ],
-   "taste": [
-    "sweet"
    ],
    "ko": {
     "name": "자스민 클라우드",
@@ -8573,9 +8223,6 @@
     "espresso",
     "oat milk",
     "spice"
-   ],
-   "taste": [
-    "sweet"
    ],
    "ko": {
     "name": "시나몬 선셋",
@@ -10384,9 +10031,6 @@
     "sweet",
     "beginner"
    ],
-   "notes": [
-    "vanilla"
-   ],
    "note": null,
    "source": "owner",
    "ko": {
@@ -10496,9 +10140,6 @@
     "smoky",
     "islay"
    ],
-   "notes": [
-    "peat"
-   ],
    "note": null,
    "source": "owner",
    "ko": {
@@ -10607,9 +10248,6 @@
     "sherry",
     "sweet",
     "rich"
-   ],
-   "notes": [
-    "sherry"
    ],
    "note": null,
    "source": "owner",
@@ -10721,10 +10359,6 @@
     "smoky",
     "sweet"
    ],
-   "notes": [
-    "peat",
-    "sherry"
-   ],
    "note": null,
    "source": "owner",
    "ko": {
@@ -10833,9 +10467,6 @@
     "japanese",
     "hibiki",
     "hakushu"
-   ],
-   "notes": [
-    "japanese"
    ],
    "note": "A side-by-side tasting of Japan's best-known whiskies — recommended if you want to feel each one's character.",
    "source": "owner",
@@ -10959,9 +10590,6 @@
     "nutty",
     "luxury"
    ],
-   "notes": [
-    "sherry"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "로얄살루트 21",
@@ -11030,9 +10658,6 @@
     "toffee",
     "smoky",
     "spice"
-   ],
-   "notes": [
-    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -11105,10 +10730,6 @@
     "luxury",
     "smoke"
    ],
-   "notes": [
-    "peat",
-    "sherry"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "조니워커 블루라벨",
@@ -11177,9 +10798,6 @@
     "pepper",
     "toffee"
    ],
-   "notes": [
-    "peat"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "조니워커 블랙라벨 12",
@@ -11247,9 +10865,6 @@
     "grassy",
     "espresso"
    ],
-   "notes": [
-    "peat"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "조니워커 그린라벨 15",
@@ -11310,9 +10925,6 @@
     "vanilla",
     "honey",
     "smooth"
-   ],
-   "notes": [
-    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -11383,10 +10995,6 @@
     "sherry",
     "cask strength"
    ],
-   "notes": [
-    "peat",
-    "sherry"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "맥네어스 럼릭 10 피티드 CS",
@@ -11455,10 +11063,6 @@
     "whisky",
     "single malt",
     "scotch"
-   ],
-   "notes": [
-    "sherry",
-    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -11535,10 +11139,6 @@
     "single malt",
     "scotch"
    ],
-   "notes": [
-    "sherry",
-    "vanilla"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "글렌피딕 18",
@@ -11607,10 +11207,6 @@
     "single malt",
     "scotch",
     "macallan"
-   ],
-   "notes": [
-    "sherry",
-    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -11687,10 +11283,6 @@
     "single malt",
     "scotch"
    ],
-   "notes": [
-    "sherry",
-    "vanilla"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "발베니 12 더블 우드",
@@ -11758,9 +11350,6 @@
     "whisky",
     "single malt",
     "scotch"
-   ],
-   "notes": [
-    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -11830,9 +11419,6 @@
     "single malt",
     "scotch"
    ],
-   "notes": [
-    "sherry"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "글렌알라키 15",
@@ -11900,9 +11486,6 @@
     "whisky",
     "single malt",
     "scotch"
-   ],
-   "notes": [
-    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -11972,10 +11555,6 @@
     "single malt",
     "scotch"
    ],
-   "notes": [
-    "sherry",
-    "vanilla"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "벤리악 12",
@@ -12043,10 +11622,6 @@
     "whisky",
     "single malt",
     "scotch"
-   ],
-   "notes": [
-    "sherry",
-    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -12117,9 +11692,6 @@
     "scotch",
     "cask strength"
    ],
-   "notes": [
-    "sherry"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "아벨라워 CS 아부나흐",
@@ -12187,10 +11759,6 @@
     "whisky",
     "single malt",
     "scotch"
-   ],
-   "notes": [
-    "peat",
-    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -12261,10 +11829,6 @@
     "scotch",
     "cask strength"
    ],
-   "notes": [
-    "peat",
-    "sherry"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "벤로막 빈티지 2014 Cask Strength 배치03",
@@ -12332,10 +11896,6 @@
     "whisky",
     "single malt",
     "scotch"
-   ],
-   "notes": [
-    "sherry",
-    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -12405,9 +11965,6 @@
     "single malt",
     "scotch"
    ],
-   "notes": [
-    "sherry"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "달모어 15",
@@ -12476,9 +12033,6 @@
     "single malt",
     "scotch"
    ],
-   "notes": [
-    "vanilla"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "글렌모렌지 12 디 오리지널",
@@ -12546,10 +12100,6 @@
     "whisky",
     "single malt",
     "scotch"
-   ],
-   "notes": [
-    "sherry",
-    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -12626,9 +12176,6 @@
     "single malt",
     "scotch"
    ],
-   "notes": [
-    "sherry"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "글렌모렌지 14 퀸타루반",
@@ -12696,9 +12243,6 @@
     "whisky",
     "single malt",
     "scotch"
-   ],
-   "notes": [
-    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -12768,9 +12312,6 @@
     "single malt",
     "scotch"
    ],
-   "notes": [
-    "sherry"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "글렌드로낙 12",
@@ -12838,10 +12379,6 @@
     "whisky",
     "single malt",
     "scotch"
-   ],
-   "notes": [
-    "sherry",
-    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -12912,9 +12449,6 @@
     "scotch",
     "cask strength"
    ],
-   "notes": [
-    "sherry"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "글렌파클라스 105 CS 캐스크 스트랭스",
@@ -12983,9 +12517,6 @@
     "single malt",
     "scotch"
    ],
-   "notes": [
-    "sherry"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "글렌파클라스 12",
@@ -13053,10 +12584,6 @@
     "whisky",
     "single malt",
     "scotch"
-   ],
-   "notes": [
-    "sherry",
-    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -13127,9 +12654,6 @@
     "scotch",
     "cask strength"
    ],
-   "notes": [
-    "sherry"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "글렌파클라스 12 CS(캐스크스트랭스) 배치 5번",
@@ -13197,10 +12721,6 @@
     "whisky",
     "single malt",
     "scotch"
-   ],
-   "notes": [
-    "sherry",
-    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -13271,10 +12791,6 @@
     "scotch",
     "peat"
    ],
-   "notes": [
-    "peat",
-    "sherry"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "하이랜드파크 12",
@@ -13342,9 +12858,6 @@
     "whisky",
     "single malt",
     "scotch"
-   ],
-   "notes": [
-    "vanilla"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -13415,9 +12928,6 @@
     "scotch",
     "cask strength"
    ],
-   "notes": [
-    "sherry"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "아란 셰리캐스크 CS",
@@ -13485,9 +12995,6 @@
     "whisky",
     "single malt",
     "scotch"
-   ],
-   "notes": [
-    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -13557,10 +13064,6 @@
     "single malt",
     "scotch",
     "peat"
-   ],
-   "notes": [
-    "peat",
-    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -13639,9 +13142,6 @@
     "scotch",
     "peat"
    ],
-   "notes": [
-    "peat"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "아드벡 10",
@@ -13709,9 +13209,6 @@
     "whisky",
     "single malt",
     "scotch",
-    "peat"
-   ],
-   "notes": [
     "peat"
    ],
    "price_label": "15 ml",
@@ -13783,9 +13280,6 @@
     "scotch",
     "peat"
    ],
-   "notes": [
-    "peat"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "라프로익 쿼터캐스크",
@@ -13854,10 +13348,6 @@
     "single malt",
     "scotch",
     "peat"
-   ],
-   "notes": [
-    "peat",
-    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -13928,9 +13418,6 @@
     "scotch",
     "peat"
    ],
-   "notes": [
-    "peat"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "옥토모어 15.1",
@@ -13997,9 +13484,6 @@
     "whisky",
     "single malt",
     "taiwan"
-   ],
-   "notes": [
-    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -14068,9 +13552,6 @@
     "single malt",
     "taiwan"
    ],
-   "notes": [
-    "sherry"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "카발란 솔리스트 포트 캐스크 CS [ 캐스크 스트렝스 ]",
@@ -14137,9 +13618,6 @@
     "whisky",
     "single malt",
     "australia"
-   ],
-   "notes": [
-    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -14208,9 +13686,6 @@
     "single malt",
     "australia"
    ],
-   "notes": [
-    "sherry"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "모리스 머스캣 배럴",
@@ -14278,9 +13753,6 @@
     "single malt",
     "india"
    ],
-   "notes": [
-    "vanilla"
-   ],
    "price_label": "15 ml",
    "ko": {
     "name": "암룻 인디안 CS 캐스크스트랭스",
@@ -14347,10 +13819,6 @@
     "whisky",
     "single malt",
     "japan"
-   ],
-   "notes": [
-    "japanese",
-    "vanilla"
    ],
    "note": "Soft, subtle fruit with a touch of wine-cask sweetness — Hibiki's upper-tier blend.",
    "price_label": "30 ml",
@@ -14428,10 +13896,6 @@
     "whisky",
     "single malt",
     "japan"
-   ],
-   "notes": [
-    "japanese",
-    "peat"
    ],
    "note": "Forest air, a faint smokiness, and a bitter-sweetness that lingers.",
    "price_label": "30 ml",
@@ -14511,9 +13975,6 @@
     "vanilla",
     "oak"
    ],
-   "notes": [
-    "vanilla"
-   ],
    "rec": false,
    "price_label": "15 ml",
    "ko": {
@@ -14574,9 +14035,6 @@
     "sweet",
     "vanilla",
     "oak"
-   ],
-   "notes": [
-    "vanilla"
    ],
    "rec": false,
    "blurb": "My favourite bourbon :)",
@@ -14648,9 +14106,6 @@
     "vanilla",
     "oak"
    ],
-   "notes": [
-    "vanilla"
-   ],
    "rec": false,
    "price_label": "15 ml",
    "ko": {
@@ -14711,9 +14166,6 @@
     "sweet",
     "vanilla",
     "oak"
-   ],
-   "notes": [
-    "vanilla"
    ],
    "rec": false,
    "origin": "barrel proof / a blend of 6, 8 and 12 year old",
@@ -14785,9 +14237,6 @@
     "vanilla",
     "oak"
    ],
-   "notes": [
-    "vanilla"
-   ],
    "rec": false,
    "origin": "Tennessee whiskey, maple-charcoal filtered",
    "price_label": "15 ml",
@@ -14857,9 +14306,6 @@
     "sweet",
     "vanilla",
     "oak"
-   ],
-   "notes": [
-    "vanilla"
    ],
    "rec": false,
    "origin": "undiluted from the barrel",
@@ -14931,9 +14377,6 @@
     "vanilla",
     "oak"
    ],
-   "notes": [
-    "vanilla"
-   ],
    "rec": false,
    "origin": "chosen by the master distiller",
    "price_label": "15 ml",
@@ -15004,9 +14447,6 @@
     "spicy",
     "pepper"
    ],
-   "notes": [
-    "sherry"
-   ],
    "note": "Finished in Martinique rum, Madeira and apricot brandy barrels",
    "price_label": "15 ml",
    "ko": {
@@ -15076,7 +14516,6 @@
     "spicy",
     "pepper"
    ],
-   "notes": [],
    "note": "95% rye, 5% malted barley / 6 years in American oak",
    "price_label": "15 ml",
    "ko": {
@@ -15146,7 +14585,6 @@
     "spicy",
     "pepper"
    ],
-   "notes": [],
    "note": "95% or 100% rye — one of the highest-rated rye whiskies ever (96 points)",
    "blurb": "Want to know what rye tastes like? Pick this!!",
    "price_label": "15 ml",
@@ -15225,7 +14663,6 @@
     "spicy",
     "pepper"
    ],
-   "notes": [],
    "price_label": "15 ml",
    "ko": {
     "name": "러셀 리저브 싱글배럴 라이",
@@ -15286,9 +14723,6 @@
     "sherry",
     "cask strength",
     "limited"
-   ],
-   "notes": [
-    "sherry"
    ],
    "price_label": "15 ml",
    "ko": {
@@ -16165,7 +15599,6 @@
    "id": "ev-hibiki-bc",
    "section": "event",
    "name": "Hibiki Blender's Choice",
-   "dupOf": "w-hibiki-blenders-choice",
    "abv": "43%",
    "style": "Blended whisky",
    "price": 32000,
@@ -16182,10 +15615,6 @@
     "honey",
     "fruit",
     "smoke"
-   ],
-   "notes": [
-    "japanese",
-    "vanilla"
    ],
    "source": "poster",
    "ko": {
@@ -16234,7 +15663,6 @@
    "id": "ev-hakushu-bittersweet",
    "section": "event",
    "name": "Hakushu Bittersweet Edition",
-   "dupOf": "w-hakushu-forest",
    "abv": "43%",
    "style": "Single malt whisky",
    "price": 32000,
@@ -16251,10 +15679,6 @@
     "peat",
     "cacao",
     "forest"
-   ],
-   "notes": [
-    "japanese",
-    "peat"
    ],
    "source": "poster",
    "ko": {
@@ -16322,10 +15746,6 @@
     "pear",
     "mint",
     "smoke"
-   ],
-   "notes": [
-    "japanese",
-    "peat"
    ],
    "source": "poster",
    "ko": {
@@ -16813,7 +16233,7 @@
    "menu_sections": "Menu sections",
    "close_picture": "Close picture",
    "light_dark": "Light / dark",
-   "guide_sub": "First time here? Start here — picks, hours, house rules and the printed menu as a PDF.",
+   "guide_sub": "First time here? Start here — hours, house rules and the printed menu as a PDF.",
    "warn": "Warning",
    "rec": "recommended",
    "glass_short": "Short",
@@ -16867,7 +16287,7 @@
    "menu_sections": "메뉴 분류",
    "close_picture": "사진 닫기",
    "light_dark": "라이트 / 다크",
-   "guide_sub": "처음 오셨나요? 여기서 시작하세요 — 추천, 영업시간, 이용 안내, 국문·영문 메뉴판 PDF까지.",
+   "guide_sub": "처음 오셨나요? 여기서 시작하세요 — 영업시간, 이용 안내, 국문·영문 메뉴판 PDF까지.",
    "warn": "주의",
    "rec": "추천",
    "glass_short": "숏",
@@ -16942,7 +16362,7 @@
    "w_bottle": "Flasche",
    "w_can": "{n} ml Dose",
    "w_dram": "{n} Drams",
-   "guide_sub": "Zum ersten Mal hier? Hier starten — Empfehlungen, Öffnungszeiten, Hausregeln und die gedruckte Karte als PDF."
+   "guide_sub": "Zum ersten Mal hier? Hier starten — Öffnungszeiten, Hausregeln und die gedruckte Karte als PDF."
   },
   "ja": {
    "title": "woodenTAMPER — バーメニュー",
@@ -16993,7 +16413,7 @@
    "w_bottle": "ボトル",
    "w_can": "{n}ml缶",
    "w_dram": "{n}杯",
-   "guide_sub": "初めての方はここからどうぞ — おすすめ、営業時間、ご利用案内、印刷メニューのPDF。"
+   "guide_sub": "初めての方はここからどうぞ — 営業時間、ご利用案内、印刷メニューのPDF。"
   },
   "zh-CN": {
    "title": "woodenTAMPER — 酒吧菜单",
@@ -17044,7 +16464,7 @@
    "w_bottle": "瓶",
    "w_can": "{n}ml 罐",
    "w_dram": "{n} 杯",
-   "guide_sub": "第一次来？从这里开始 — 推荐、营业时间、店内规则和印刷菜单 PDF。"
+   "guide_sub": "第一次来？从这里开始 — 营业时间、店内规则和印刷菜单 PDF。"
   },
   "zh-TW": {
    "title": "woodenTAMPER — 酒吧菜單",
@@ -17095,7 +16515,7 @@
    "w_bottle": "瓶",
    "w_can": "{n}ml 罐",
    "w_dram": "{n} 杯",
-   "guide_sub": "第一次來？從這裡開始 — 推薦、營業時間、店內規則和印刷菜單 PDF。"
+   "guide_sub": "第一次來？從這裡開始 — 營業時間、店內規則和印刷菜單 PDF。"
   },
   "mn": {
    "title": "woodenTAMPER — Барны цэс",
@@ -17146,7 +16566,7 @@
    "w_bottle": "шил",
    "w_can": "{n} мл лааз",
    "w_dram": "{n} хундага",
-   "guide_sub": "Анх ирж байна уу? Эндээс эхэл — зөвлөмж, ажиллах цаг, байрны дүрэм, хэвлэмэл цэсийн PDF."
+   "guide_sub": "Анх ирж байна уу? Эндээс эхэл — ажиллах цаг, байрны дүрэм, хэвлэмэл цэсийн PDF."
   },
   "es": {
    "title": "woodenTAMPER — Carta del bar",
@@ -17197,7 +16617,7 @@
    "w_bottle": "botella",
    "w_can": "lata de {n} ml",
    "w_dram": "{n} drams",
-   "guide_sub": "¿Primera vez? Empieza aquí — recomendaciones, horario, normas de la casa y la carta impresa en PDF."
+   "guide_sub": "¿Primera vez? Empieza aquí — horario, normas de la casa y la carta impresa en PDF."
   },
   "ru": {
    "title": "woodenTAMPER — Барное меню",
@@ -17209,7 +16629,7 @@
    "menu_sections": "Разделы меню",
    "close_picture": "Закрыть фото",
    "light_dark": "Светлая / тёмная",
-   "guide_sub": "Впервые у нас? Начните здесь — подборки, часы работы, правила бара и печатное меню в PDF.",
+   "guide_sub": "Впервые у нас? Начните здесь — часы работы, правила бара и печатное меню в PDF.",
    "search": "Поиск: торф, сладкое, джин, Macallan…",
    "results": "«{q}» — найдено {n}",
    "noresult": "По запросу «{q}» ничего нет — попробуйте вкус (торф, сладкое), напиток (джин, ром) или название",
@@ -17249,1952 +16669,6 @@
    "w_bottle": "бутылка",
    "w_can": "банка {n} мл",
    "w_dram": "{n} драм"
-  }
- },
- "picks": {
-  "en": {
-   "cocktail": {
-    "title": "Cocktail Pick",
-    "subtitle": "Three quick questions and we'll pick what fits.",
-    "hint": "Tap any answer — the suggestions appear straight away.",
-    "reset": "Start over",
-    "count": "{n} drinks for you",
-    "abvWords": {
-     "none": "no alcohol",
-     "light": "light",
-     "mid": "medium",
-     "heavy": "strong"
-    },
-    "flavourWords": {
-     "sweet": "sweet & fruity",
-     "citrus": "fresh & citrus",
-     "bitter": "bitter",
-     "fizz": "crisp & sparkling",
-     "dry": "dry"
-    },
-    "styleWords": {
-     "highball": "highball",
-     "long": "long drink",
-     "short": "short drink"
-    },
-    "questions": [
-     {
-      "id": "strength",
-      "label": "Strength",
-      "chips": [
-       {
-        "id": "none",
-        "label": "No alcohol 0%"
-       },
-       {
-        "id": "light",
-        "label": "Light 2–9%"
-       },
-       {
-        "id": "mid",
-        "label": "Medium 10–20%"
-       },
-       {
-        "id": "heavy",
-        "label": "Strong 21%+"
-       },
-       {
-        "id": "any",
-        "label": "Any"
-       }
-      ]
-     },
-     {
-      "id": "taste",
-      "label": "Taste & mood",
-      "chips": [
-       {
-        "id": "sweet",
-        "label": "Sweet & fruity"
-       },
-       {
-        "id": "citrus",
-        "label": "Fresh & citrus"
-       },
-       {
-        "id": "bitter",
-        "label": "Bitter"
-       },
-       {
-        "id": "dry",
-        "label": "Dry"
-       },
-       {
-        "id": "fizz",
-        "label": "Crisp & fizzy"
-       },
-       {
-        "id": "any",
-        "label": "Any"
-       }
-      ]
-     },
-     {
-      "id": "style",
-      "label": "Style",
-      "chips": [
-       {
-        "id": "highball",
-        "label": "Highball"
-       },
-       {
-        "id": "long",
-        "label": "Long drink"
-       },
-       {
-        "id": "short",
-        "label": "Short drink"
-       },
-       {
-        "id": "any",
-        "label": "Any"
-       }
-      ]
-     }
-    ],
-    "empty": "No pour fits all of that. Try widening the strength or the taste."
-   },
-   "whisky": {
-    "title": "Whisky Pick",
-    "subtitle": "Answer three questions — or start from a bottle you already liked.",
-    "hint": "Tap any answer — the suggestions appear straight away.",
-    "reset": "Start over",
-    "count": "{n} whiskies for you",
-    "traitWords": {
-     "peat": "peat & smoke",
-     "sherry": "sherry & dried fruit",
-     "vanilla": "vanilla & honey",
-     "japanese": "Japanese",
-     "peat_sherry": "peat & sherry"
-    },
-    "bodyWords": {
-     "soft": "soft body",
-     "bold": "bold body"
-    },
-    "formWords": {
-     "single": "a single dram",
-     "set": "tasting set of 3"
-    },
-    "questions": [
-     {
-      "id": "style",
-      "label": "Aroma & style",
-      "chips": [
-       {
-        "id": "peat",
-        "label": "Peat & smoky"
-       },
-       {
-        "id": "sherry",
-        "label": "Sherry & dried fruit"
-       },
-       {
-        "id": "peat_sherry",
-        "label": "Peat & sherry"
-       },
-       {
-        "id": "vanilla",
-        "label": "Vanilla & honey"
-       },
-       {
-        "id": "japanese",
-        "label": "Japanese whisky"
-       },
-       {
-        "id": "any",
-        "label": "Any"
-       }
-      ]
-     },
-     {
-      "id": "body",
-      "label": "Strength & body",
-      "chips": [
-       {
-        "id": "soft",
-        "label": "40–43% · gentle"
-       },
-       {
-        "id": "bold",
-        "label": "46%+ · bold"
-       },
-       {
-        "id": "any",
-        "label": "Any"
-       }
-      ]
-     },
-     {
-      "id": "form",
-      "label": "Form",
-      "chips": [
-       {
-        "id": "single",
-        "label": "Single dram 15–30 ml"
-       },
-       {
-        "id": "set",
-        "label": "Tasting set · 3 drams"
-       },
-       {
-        "id": "any",
-        "label": "Any"
-       }
-      ]
-     }
-    ],
-    "modes": {
-     "cond": "By taste",
-     "sim": "Find a lookalike"
-    },
-    "sim": {
-     "label": "A whisky you liked",
-     "hint": "Pick one bottle and we'll pour the closest matches.",
-     "placeholder": "Choose a whisky",
-     "count": "The {n} closest to “{seed}”",
-     "why": "{words} family",
-     "note": "Compared on published distillery tasting profiles."
-    },
-    "familyWords": {
-     "peat": "smoky & peaty",
-     "sherry": "sherry & fruit",
-     "honey": "vanilla & honey"
-    },
-    "empty": "No whisky on the list carries all of that — try letting one answer go."
-   }
-  },
-  "ko": {
-   "cocktail": {
-    "title": "칵테일 추천",
-    "subtitle": "세 가지만 골라주시면 딱 맞는 잔을 골라드려요.",
-    "hint": "아무 선택이나 눌러보세요. 추천이 바로 나옵니다.",
-    "reset": "초기화",
-    "count": "고르신 조건에 맞는 {n}잔",
-    "abvWords": {
-     "none": "무알콜",
-     "light": "가볍게",
-     "mid": "적당히",
-     "heavy": "묵직하게"
-    },
-    "flavourWords": {
-     "sweet": "달콤·과일",
-     "citrus": "상큼·시트러스",
-     "bitter": "쌉쌀",
-     "fizz": "깔끔·탄산",
-     "dry": "드라이"
-    },
-    "styleWords": {
-     "highball": "하이볼",
-     "long": "롱 드링크",
-     "short": "숏 드링크"
-    },
-    "questions": [
-     {
-      "id": "strength",
-      "label": "도수",
-      "chips": [
-       {
-        "id": "none",
-        "label": "무알콜 0%"
-       },
-       {
-        "id": "light",
-        "label": "가볍게 2~9%"
-       },
-       {
-        "id": "mid",
-        "label": "적당히 10~20%"
-       },
-       {
-        "id": "heavy",
-        "label": "묵직하게 21%+"
-       },
-       {
-        "id": "any",
-        "label": "상관없음"
-       }
-      ]
-     },
-     {
-      "id": "taste",
-      "label": "맛·분위기",
-      "chips": [
-       {
-        "id": "sweet",
-        "label": "달콤·과일"
-       },
-       {
-        "id": "citrus",
-        "label": "상큼·시트러스"
-       },
-       {
-        "id": "bitter",
-        "label": "쌉쌀"
-       },
-       {
-        "id": "dry",
-        "label": "드라이"
-       },
-       {
-        "id": "fizz",
-        "label": "깔끔·탄산"
-       },
-       {
-        "id": "any",
-        "label": "상관없음"
-       }
-      ]
-     },
-     {
-      "id": "style",
-      "label": "스타일",
-      "chips": [
-       {
-        "id": "highball",
-        "label": "하이볼"
-       },
-       {
-        "id": "long",
-        "label": "롱 드링크"
-       },
-       {
-        "id": "short",
-        "label": "숏 드링크"
-       },
-       {
-        "id": "any",
-        "label": "상관없음"
-       }
-      ]
-     }
-    ],
-    "empty": "이 조건에 맞는 잔이 없습니다. 도수나 맛을 조금 넓혀보세요."
-   },
-   "whisky": {
-    "title": "위스키 추천",
-    "subtitle": "세 가지로 조건을 고르거나, 마음에 들었던 한 병과 비슷한 잔을 찾아보세요.",
-    "hint": "아무 선택이나 눌러보세요. 추천이 바로 나옵니다.",
-    "reset": "초기화",
-    "count": "고르신 조건에 맞는 {n}종",
-    "traitWords": {
-     "peat": "피트·스모키",
-     "sherry": "셰리·말린과일",
-     "vanilla": "바닐라·꿀",
-     "japanese": "일본 위스키",
-     "peat_sherry": "피트·셰리"
-    },
-    "bodyWords": {
-     "soft": "부드러운 입문",
-     "bold": "진하고 묵직함"
-    },
-    "formWords": {
-     "single": "싱글 잔",
-     "set": "3종 테이스팅 세트"
-    },
-    "questions": [
-     {
-      "id": "style",
-      "label": "향·스타일",
-      "chips": [
-       {
-        "id": "peat",
-        "label": "피트·스모키"
-       },
-       {
-        "id": "sherry",
-        "label": "셰리·말린과일·달콤"
-       },
-       {
-        "id": "peat_sherry",
-        "label": "피트 & 셰리"
-       },
-       {
-        "id": "vanilla",
-        "label": "바닐라·꿀·부드러움"
-       },
-       {
-        "id": "japanese",
-        "label": "일본 위스키"
-       },
-       {
-        "id": "any",
-        "label": "상관없음"
-       }
-      ]
-     },
-     {
-      "id": "body",
-      "label": "도수·바디",
-      "chips": [
-       {
-        "id": "soft",
-        "label": "40~43% 부드러운 입문"
-       },
-       {
-        "id": "bold",
-        "label": "46%+ 진하고 묵직"
-       },
-       {
-        "id": "any",
-        "label": "상관없음"
-       }
-      ]
-     },
-     {
-      "id": "form",
-      "label": "형태",
-      "chips": [
-       {
-        "id": "single",
-        "label": "싱글 잔 15~30ml"
-       },
-       {
-        "id": "set",
-        "label": "3종 테이스팅 세트"
-       },
-       {
-        "id": "any",
-        "label": "상관없음"
-       }
-      ]
-     }
-    ],
-    "modes": {
-     "cond": "조건으로 고르기",
-     "sim": "비슷한 잔 찾기"
-    },
-    "sim": {
-     "label": "마음에 들었던 위스키",
-     "hint": "한 병을 고르면 향이 가장 가까운 잔을 골라드려요.",
-     "placeholder": "위스키를 고르세요",
-     "count": "‘{seed}’에 가장 가까운 {n}잔",
-     "why": "{words} 계열",
-     "note": "증류소 테이스팅 프로필로 비교한 결과입니다."
-    },
-    "familyWords": {
-     "peat": "피트·스모키",
-     "sherry": "셰리·과일",
-     "honey": "바닐라·꿀"
-    },
-    "empty": "고르신 조건에 모두 맞는 위스키는 없습니다. 조건 하나를 풀어보세요."
-   }
-  },
-  "de": {
-   "cocktail": {
-    "title": "Cocktail-Tipp",
-    "subtitle": "Drei kurze Fragen — wir schlagen Ihnen vor, was dazu passt.",
-    "hint": "Tippen Sie eine Antwort an, die Vorschläge erscheinen sofort.",
-    "reset": "Zurücksetzen",
-    "count": "{n} Drinks passen zu Ihnen",
-    "abvWords": {
-     "none": "alkoholfrei",
-     "light": "leicht",
-     "mid": "mittel",
-     "heavy": "kräftig"
-    },
-    "flavourWords": {
-     "sweet": "süß & fruchtig",
-     "citrus": "frisch & zitrus",
-     "bitter": "bitter",
-     "fizz": "spritzig & klar",
-     "dry": "trocken"
-    },
-    "styleWords": {
-     "highball": "Highball",
-     "long": "Longdrink",
-     "short": "Shortdrink"
-    },
-    "questions": [
-     {
-      "id": "strength",
-      "label": "Stärke",
-      "chips": [
-       {
-        "id": "none",
-        "label": "Alkoholfrei 0 %"
-       },
-       {
-        "id": "light",
-        "label": "Leicht 2–9 %"
-       },
-       {
-        "id": "mid",
-        "label": "Mittel 10–20 %"
-       },
-       {
-        "id": "heavy",
-        "label": "Kräftig 21 % +"
-       },
-       {
-        "id": "any",
-        "label": "Egal"
-       }
-      ]
-     },
-     {
-      "id": "taste",
-      "label": "Geschmack",
-      "chips": [
-       {
-        "id": "sweet",
-        "label": "Süß & fruchtig"
-       },
-       {
-        "id": "citrus",
-        "label": "Frisch & Zitrus"
-       },
-       {
-        "id": "bitter",
-        "label": "Bitter"
-       },
-       {
-        "id": "dry",
-        "label": "Trocken"
-       },
-       {
-        "id": "fizz",
-        "label": "Spritzig"
-       },
-       {
-        "id": "any",
-        "label": "Egal"
-       }
-      ]
-     },
-     {
-      "id": "style",
-      "label": "Stil",
-      "chips": [
-       {
-        "id": "highball",
-        "label": "Highball"
-       },
-       {
-        "id": "long",
-        "label": "Longdrink"
-       },
-       {
-        "id": "short",
-        "label": "Shortdrink"
-       },
-       {
-        "id": "any",
-        "label": "Egal"
-       }
-      ]
-     }
-    ],
-    "empty": "Kein Drink passt dazu. Erweitern Sie Stärke oder Geschmack."
-   },
-   "whisky": {
-    "title": "Whisky-Tipp",
-    "subtitle": "Drei Fragen beantworten — oder von einer Flasche ausgehen, die Sie mochten.",
-    "hint": "Tippen Sie eine Antwort an, die Vorschläge erscheinen sofort.",
-    "reset": "Zurücksetzen",
-    "count": "{n} Whiskys passen zu Ihnen",
-    "traitWords": {
-     "peat": "Torf & Rauch",
-     "sherry": "Sherry & Trockenfrüchte",
-     "vanilla": "Vanille & Honig",
-     "japanese": "japanischer Whisky",
-     "peat_sherry": "Torf & Sherry"
-    },
-    "bodyWords": {
-     "soft": "weicher Körper",
-     "bold": "kräftiger Körper"
-    },
-    "formWords": {
-     "single": "einzelner Dram",
-     "set": "Tasting-Set, 3 Drams"
-    },
-    "questions": [
-     {
-      "id": "style",
-      "label": "Aroma & Stil",
-      "chips": [
-       {
-        "id": "peat",
-        "label": "Torf & rauchig"
-       },
-       {
-        "id": "sherry",
-        "label": "Sherry & Trockenfrüchte"
-       },
-       {
-        "id": "peat_sherry",
-        "label": "Torf & Sherry"
-       },
-       {
-        "id": "vanilla",
-        "label": "Vanille & Honig"
-       },
-       {
-        "id": "japanese",
-        "label": "japanischer Whisky"
-       },
-       {
-        "id": "any",
-        "label": "Egal"
-       }
-      ]
-     },
-     {
-      "id": "body",
-      "label": "Stärke & Körper",
-      "chips": [
-       {
-        "id": "soft",
-        "label": "40–43 % · sanft"
-       },
-       {
-        "id": "bold",
-        "label": "46 % + · kräftig"
-       },
-       {
-        "id": "any",
-        "label": "Egal"
-       }
-      ]
-     },
-     {
-      "id": "form",
-      "label": "Form",
-      "chips": [
-       {
-        "id": "single",
-        "label": "ein Dram, 15–30 ml"
-       },
-       {
-        "id": "set",
-        "label": "Tasting-Set · 3 Sorten"
-       },
-       {
-        "id": "any",
-        "label": "Egal"
-       }
-      ]
-     }
-    ],
-    "modes": {
-     "cond": "Nach Geschmack",
-     "sim": "Ähnliches finden"
-    },
-    "sim": {
-     "label": "Ein Whisky, der Ihnen gefiel",
-     "hint": "Wählen Sie eine Flasche — wir finden die nächsten Verwandten.",
-     "placeholder": "Whisky wählen",
-     "count": "Die {n} nächsten zu „{seed}“",
-     "why": "Wie {words}",
-     "note": "Verglichen anhand veröffentlichter Destillerie-Profile."
-    },
-    "familyWords": {
-     "peat": "rauchig-torfig",
-     "sherry": "Sherry & Frucht",
-     "honey": "Vanille & Honig"
-    },
-    "empty": "Kein Whisky auf der Karte passt zu allem davon — lassen Sie eine Antwort offen."
-   }
-  },
-  "ja": {
-   "cocktail": {
-    "title": "カクテル診断",
-    "subtitle": "3つの質問に答えるだけで、あなたに合うお酒をいくつかご提案します。",
-    "hint": "選択肢をタップすると、すぐにおすすめが表示されます。",
-    "reset": "リセット",
-    "count": "あなたに合う{n}杯",
-    "abvWords": {
-     "none": "ノンアルコール",
-     "light": "軽め",
-     "mid": "ほどよい",
-     "heavy": "しっかり"
-    },
-    "flavourWords": {
-     "sweet": "甘くフルーティー",
-     "citrus": "爽やかシトラス",
-     "bitter": "ほろ苦",
-     "fizz": "すっきり炭酸",
-     "dry": "ドライ"
-    },
-    "styleWords": {
-     "highball": "ハイボール",
-     "long": "ロングドリンク",
-     "short": "ショートドリンク"
-    },
-    "questions": [
-     {
-      "id": "strength",
-      "label": "アルコール度数",
-      "chips": [
-       {
-        "id": "none",
-        "label": "ノンアルコール 0%"
-       },
-       {
-        "id": "light",
-        "label": "軽め 2〜9%"
-       },
-       {
-        "id": "mid",
-        "label": "ほどよい 10〜20%"
-       },
-       {
-        "id": "heavy",
-        "label": "しっかり 21%以上"
-       },
-       {
-        "id": "any",
-        "label": "こだわらない"
-       }
-      ]
-     },
-     {
-      "id": "taste",
-      "label": "味・気分",
-      "chips": [
-       {
-        "id": "sweet",
-        "label": "甘い・フルーティー"
-       },
-       {
-        "id": "citrus",
-        "label": "爽やか・シトラス"
-       },
-       {
-        "id": "bitter",
-        "label": "ほろ苦"
-       },
-       {
-        "id": "dry",
-        "label": "ドライ"
-       },
-       {
-        "id": "fizz",
-        "label": "すっきり炭酸"
-       },
-       {
-        "id": "any",
-        "label": "こだわらない"
-       }
-      ]
-     },
-     {
-      "id": "style",
-      "label": "スタイル",
-      "chips": [
-       {
-        "id": "highball",
-        "label": "ハイボール"
-       },
-       {
-        "id": "long",
-        "label": "ロング"
-       },
-       {
-        "id": "short",
-        "label": "ショート"
-       },
-       {
-        "id": "any",
-        "label": "こだわらない"
-       }
-      ]
-     }
-    ],
-    "empty": "この条件に合う一杯がありません。度数か味を少し広げてみてください。"
-   },
-   "whisky": {
-    "title": "ウイスキー診断",
-    "subtitle": "3つの条件で選ぶか、気に入った一本から似た一杯を探せます。",
-    "hint": "選択肢をタップすると、すぐにおすすめが表示されます。",
-    "reset": "リセット",
-    "count": "あなたに合う{n}本",
-    "traitWords": {
-     "peat": "ピート・スモーキー",
-     "sherry": "シェリー・ドライフルーツ",
-     "vanilla": "バニラ・はちみつ",
-     "japanese": "ジャパニーズウイスキー",
-     "peat_sherry": "ピート＆シェリー"
-    },
-    "bodyWords": {
-     "soft": "やわらかなボディ",
-     "bold": "力強いボディ"
-    },
-    "formWords": {
-     "single": "シングル 1杯",
-     "set": "3種テイスティングセット"
-    },
-    "questions": [
-     {
-      "id": "style",
-      "label": "香り・スタイル",
-      "chips": [
-       {
-        "id": "peat",
-        "label": "ピート・スモーキー"
-       },
-       {
-        "id": "sherry",
-        "label": "シェリー・ドライフルーツ"
-       },
-       {
-        "id": "peat_sherry",
-        "label": "ピート＆シェリー"
-       },
-       {
-        "id": "vanilla",
-        "label": "バニラ・はちみつ"
-       },
-       {
-        "id": "japanese",
-        "label": "ジャパニーズウイスキー"
-       },
-       {
-        "id": "any",
-        "label": "こだわらない"
-       }
-      ]
-     },
-     {
-      "id": "body",
-      "label": "度数・ボディ",
-      "chips": [
-       {
-        "id": "soft",
-        "label": "40〜43% やわらか"
-       },
-       {
-        "id": "bold",
-        "label": "46%以上 力強い"
-       },
-       {
-        "id": "any",
-        "label": "こだわらない"
-       }
-      ]
-     },
-     {
-      "id": "form",
-      "label": "スタイル",
-      "chips": [
-       {
-        "id": "single",
-        "label": "シングル 15〜30ml"
-       },
-       {
-        "id": "set",
-        "label": "3種テイスティングセット"
-       },
-       {
-        "id": "any",
-        "label": "こだわらない"
-       }
-      ]
-     }
-    ],
-    "modes": {
-     "cond": "条件で選ぶ",
-     "sim": "似た一杯を探す"
-    },
-    "sim": {
-     "label": "気に入ったウイスキー",
-     "hint": "一本選ぶと、香りのいちばん近い一杯をご提案します。",
-     "placeholder": "ウイスキーを選ぶ",
-     "count": "「{seed}」にいちばん近い{n}杯",
-     "why": "{words}系",
-     "note": "蒸留所のテイスティングプロファイルで比較しています。"
-    },
-    "familyWords": {
-     "peat": "ピート・スモーキー",
-     "sherry": "シェリー・フルーツ",
-     "honey": "バニラ・ハチミツ"
-    },
-    "empty": "その条件にすべて合うウイスキーはありません。条件をひとつ外してみてください。"
-   }
-  },
-  "zh-CN": {
-   "cocktail": {
-    "title": "鸡尾酒推荐",
-    "subtitle": "回答三个小问题，我们马上为你挑出最合适的几杯。",
-    "hint": "点选任意选项，推荐会立刻出现。",
-    "reset": "重新选择",
-    "count": "适合你的 {n} 杯",
-    "abvWords": {
-     "none": "无酒精",
-     "light": "轻盈",
-     "mid": "适中",
-     "heavy": "浓烈"
-    },
-    "flavourWords": {
-     "sweet": "香甜果味",
-     "citrus": "清爽柑橘",
-     "bitter": "苦",
-     "fizz": "清爽气泡",
-     "dry": "干型"
-    },
-    "styleWords": {
-     "highball": "嗨棒",
-     "long": "长饮",
-     "short": "短饮"
-    },
-    "questions": [
-     {
-      "id": "strength",
-      "label": "酒精度",
-      "chips": [
-       {
-        "id": "none",
-        "label": "无酒精 0%"
-       },
-       {
-        "id": "light",
-        "label": "清淡 2–9%"
-       },
-       {
-        "id": "mid",
-        "label": "适中 10–20%"
-       },
-       {
-        "id": "heavy",
-        "label": "浓烈 21%+"
-       },
-       {
-        "id": "any",
-        "label": "无所谓"
-       }
-      ]
-     },
-     {
-      "id": "taste",
-      "label": "口味·心情",
-      "chips": [
-       {
-        "id": "sweet",
-        "label": "甜·果香"
-       },
-       {
-        "id": "citrus",
-        "label": "清新柑橘"
-       },
-       {
-        "id": "bitter",
-        "label": "苦"
-       },
-       {
-        "id": "dry",
-        "label": "干型"
-       },
-       {
-        "id": "fizz",
-        "label": "清爽气泡"
-       },
-       {
-        "id": "any",
-        "label": "无所谓"
-       }
-      ]
-     },
-     {
-      "id": "style",
-      "label": "风格",
-      "chips": [
-       {
-        "id": "highball",
-        "label": "嗨棒"
-       },
-       {
-        "id": "long",
-        "label": "长饮"
-       },
-       {
-        "id": "short",
-        "label": "短饮"
-       },
-       {
-        "id": "any",
-        "label": "都可以"
-       }
-      ]
-     }
-    ],
-    "empty": "没有同时符合这些条件的酒。请放宽度数或口味。"
-   },
-   "whisky": {
-    "title": "威士忌推荐",
-    "subtitle": "按三个条件挑选，或从喜欢的一瓶找相似的一杯。",
-    "hint": "点选任意选项，推荐会立刻出现。",
-    "reset": "重新选择",
-    "count": "适合你的 {n} 款",
-    "traitWords": {
-     "peat": "泥煤·烟熏",
-     "sherry": "雪莉·果干",
-     "vanilla": "香草·蜂蜜",
-     "japanese": "日本威士忌",
-     "peat_sherry": "泥煤&雪莉"
-    },
-    "bodyWords": {
-     "soft": "柔和酒体",
-     "bold": "厚实酒体"
-    },
-    "formWords": {
-     "single": "单杯",
-     "set": "三款品鉴套装"
-    },
-    "questions": [
-     {
-      "id": "style",
-      "label": "香气·风格",
-      "chips": [
-       {
-        "id": "peat",
-        "label": "泥煤·烟熏"
-       },
-       {
-        "id": "sherry",
-        "label": "雪莉·果干"
-       },
-       {
-        "id": "peat_sherry",
-        "label": "泥煤&雪莉"
-       },
-       {
-        "id": "vanilla",
-        "label": "香草·蜂蜜"
-       },
-       {
-        "id": "japanese",
-        "label": "日本威士忌"
-       },
-       {
-        "id": "any",
-        "label": "都可以"
-       }
-      ]
-     },
-     {
-      "id": "body",
-      "label": "度数·酒体",
-      "chips": [
-       {
-        "id": "soft",
-        "label": "40–43% 柔和"
-       },
-       {
-        "id": "bold",
-        "label": "46% 以上 厚实"
-       },
-       {
-        "id": "any",
-        "label": "都可以"
-       }
-      ]
-     },
-     {
-      "id": "form",
-      "label": "形式",
-      "chips": [
-       {
-        "id": "single",
-        "label": "单杯 15–30ml"
-       },
-       {
-        "id": "set",
-        "label": "三款品鉴套装"
-       },
-       {
-        "id": "any",
-        "label": "都可以"
-       }
-      ]
-     }
-    ],
-    "modes": {
-     "cond": "按口味选择",
-     "sim": "找相似的一杯"
-    },
-    "sim": {
-     "label": "喜欢的威士忌",
-     "hint": "选一瓶，我们为您找出香气最接近的酒。",
-     "placeholder": "选择威士忌",
-     "count": "与「{seed}」最接近的{n}杯",
-     "why": "{words}系",
-     "note": "依据酒厂公开的品鉴资料比较。"
-    },
-    "familyWords": {
-     "peat": "泥煤烟熏",
-     "sherry": "雪莉果香",
-     "honey": "香草蜂蜜"
-    },
-    "empty": "没有同时符合这些条件的威士忌，试着放宽一个条件。"
-   }
-  },
-  "zh-TW": {
-   "cocktail": {
-    "title": "雞尾酒推薦",
-    "subtitle": "回答三個小問題，我們馬上為你挑出最合適的幾杯。",
-    "hint": "點選任一選項，推薦會立刻出現。",
-    "reset": "重新選擇",
-    "count": "適合你的 {n} 杯",
-    "abvWords": {
-     "none": "無酒精",
-     "light": "輕盈",
-     "mid": "適中",
-     "heavy": "濃烈"
-    },
-    "flavourWords": {
-     "sweet": "香甜果味",
-     "citrus": "清爽柑橘",
-     "bitter": "苦",
-     "fizz": "清爽氣泡",
-     "dry": "乾型"
-    },
-    "styleWords": {
-     "highball": "嗨棒",
-     "long": "長飲",
-     "short": "短飲"
-    },
-    "questions": [
-     {
-      "id": "strength",
-      "label": "酒精濃度",
-      "chips": [
-       {
-        "id": "none",
-        "label": "無酒精 0%"
-       },
-       {
-        "id": "light",
-        "label": "清淡 2–9%"
-       },
-       {
-        "id": "mid",
-        "label": "適中 10–20%"
-       },
-       {
-        "id": "heavy",
-        "label": "濃烈 21%+"
-       },
-       {
-        "id": "any",
-        "label": "無所謂"
-       }
-      ]
-     },
-     {
-      "id": "taste",
-      "label": "口味·心情",
-      "chips": [
-       {
-        "id": "sweet",
-        "label": "甜·果香"
-       },
-       {
-        "id": "citrus",
-        "label": "清新柑橘"
-       },
-       {
-        "id": "bitter",
-        "label": "苦"
-       },
-       {
-        "id": "dry",
-        "label": "乾型"
-       },
-       {
-        "id": "fizz",
-        "label": "清爽氣泡"
-       },
-       {
-        "id": "any",
-        "label": "無所謂"
-       }
-      ]
-     },
-     {
-      "id": "style",
-      "label": "風格",
-      "chips": [
-       {
-        "id": "highball",
-        "label": "嗨棒"
-       },
-       {
-        "id": "long",
-        "label": "長飲"
-       },
-       {
-        "id": "short",
-        "label": "短飲"
-       },
-       {
-        "id": "any",
-        "label": "都可以"
-       }
-      ]
-     }
-    ],
-    "empty": "沒有同時符合這些條件的酒。請放寬度數或口味。"
-   },
-   "whisky": {
-    "title": "威士忌推薦",
-    "subtitle": "按三個條件挑選，或從喜歡的一瓶找相似的一杯。",
-    "hint": "點選任一選項，推薦會立刻出現。",
-    "reset": "重新選擇",
-    "count": "適合你的 {n} 款",
-    "traitWords": {
-     "peat": "泥煤·煙燻",
-     "sherry": "雪莉·果乾",
-     "vanilla": "香草·蜂蜜",
-     "japanese": "日本威士忌",
-     "peat_sherry": "泥煤&雪莉"
-    },
-    "bodyWords": {
-     "soft": "柔和酒體",
-     "bold": "厚實酒體"
-    },
-    "formWords": {
-     "single": "單杯",
-     "set": "三款品飲組合"
-    },
-    "questions": [
-     {
-      "id": "style",
-      "label": "香氣·風格",
-      "chips": [
-       {
-        "id": "peat",
-        "label": "泥煤·煙燻"
-       },
-       {
-        "id": "sherry",
-        "label": "雪莉·果乾"
-       },
-       {
-        "id": "peat_sherry",
-        "label": "泥煤&雪莉"
-       },
-       {
-        "id": "vanilla",
-        "label": "香草·蜂蜜"
-       },
-       {
-        "id": "japanese",
-        "label": "日本威士忌"
-       },
-       {
-        "id": "any",
-        "label": "都可以"
-       }
-      ]
-     },
-     {
-      "id": "body",
-      "label": "濃度·酒體",
-      "chips": [
-       {
-        "id": "soft",
-        "label": "40–43% 柔和"
-       },
-       {
-        "id": "bold",
-        "label": "46% 以上 厚實"
-       },
-       {
-        "id": "any",
-        "label": "都可以"
-       }
-      ]
-     },
-     {
-      "id": "form",
-      "label": "形式",
-      "chips": [
-       {
-        "id": "single",
-        "label": "單杯 15–30ml"
-       },
-       {
-        "id": "set",
-        "label": "三款品飲組合"
-       },
-       {
-        "id": "any",
-        "label": "都可以"
-       }
-      ]
-     }
-    ],
-    "modes": {
-     "cond": "按口味選擇",
-     "sim": "找相似的一杯"
-    },
-    "sim": {
-     "label": "喜歡的威士忌",
-     "hint": "選一瓶，我們為您找出香氣最接近的酒。",
-     "placeholder": "選擇威士忌",
-     "count": "與「{seed}」最接近的{n}杯",
-     "why": "{words}系",
-     "note": "依據酒廠公開的品鑑資料比較。"
-    },
-    "familyWords": {
-     "peat": "泥煤煙燻",
-     "sherry": "雪莉果香",
-     "honey": "香草蜂蜜"
-    },
-    "empty": "沒有同時符合這些條件的威士忌，試著放寬一個條件。"
-   }
-  },
-  "mn": {
-   "cocktail": {
-    "title": "Коктейль сонголт",
-    "subtitle": "Гурван асуултад хариулахад танд тохирох ундаануудыг санал болгоно.",
-    "hint": "Сонголт дээр дармагц зөвлөмж шууд гарна.",
-    "reset": "Дахин эхлэх",
-    "count": "Танд тохирох {n} ундаа",
-    "abvWords": {
-     "none": "архигүй",
-     "light": "хөнгөн",
-     "mid": "дунд",
-     "heavy": "хүчтэй"
-    },
-    "flavourWords": {
-     "sweet": "чихэрлэг ба жимстэй",
-     "citrus": "сэрүүн ба цитрус",
-     "bitter": "гашуун",
-     "fizz": "хийжсэн ба цэвэр",
-     "dry": "хуурай"
-    },
-    "styleWords": {
-     "highball": "хайбол",
-     "long": "урт ундаа",
-     "short": "богино ундаа"
-    },
-    "questions": [
-     {
-      "id": "strength",
-      "label": "Архины хүч",
-      "chips": [
-       {
-        "id": "none",
-        "label": "Архигүй 0%"
-       },
-       {
-        "id": "light",
-        "label": "Хөнгөн 2–9%"
-       },
-       {
-        "id": "mid",
-        "label": "Дунд 10–20%"
-       },
-       {
-        "id": "heavy",
-        "label": "Хүчтэй 21%+"
-       },
-       {
-        "id": "any",
-        "label": "Хамаагүй"
-       }
-      ]
-     },
-     {
-      "id": "taste",
-      "label": "Амт, уур амьсгал",
-      "chips": [
-       {
-        "id": "sweet",
-        "label": "Чихэрлэг·жимслэг"
-       },
-       {
-        "id": "citrus",
-        "label": "Сэрүүн·цитрус"
-       },
-       {
-        "id": "bitter",
-        "label": "Гашуун"
-       },
-       {
-        "id": "dry",
-        "label": "Хуурай"
-       },
-       {
-        "id": "fizz",
-        "label": "Хийтэй·цэнгэг"
-       },
-       {
-        "id": "any",
-        "label": "Хамаагүй"
-       }
-      ]
-     },
-     {
-      "id": "style",
-      "label": "Загвар",
-      "chips": [
-       {
-        "id": "highball",
-        "label": "Хайбол"
-       },
-       {
-        "id": "long",
-        "label": "Урт ундаа"
-       },
-       {
-        "id": "short",
-        "label": "Богино ундаа"
-       },
-       {
-        "id": "any",
-        "label": "Хамаагүй"
-       }
-      ]
-     }
-    ],
-    "empty": "Энэ нөхцөлд тохирох шил байхгүй. Хүч эсвэл амтыг бага зэрэг өргөтгөнө үү."
-   },
-   "whisky": {
-    "title": "Виски сонголт",
-    "subtitle": "Гурван нөхцөлөөр сонгох, эсвэл таалагдсан шилээс төстэйг олох.",
-    "hint": "Сонголт дээр дармагц зөвлөмж шууд гарна.",
-    "reset": "Дахин эхлэх",
-    "count": "Танд тохирох {n} виски",
-    "traitWords": {
-     "peat": "хүлэр, утаа",
-     "sherry": "шерри, хатаасан жимс",
-     "vanilla": "ванил, зөгийн бал",
-     "japanese": "япон виски",
-     "peat_sherry": "хүлэр ба шерри"
-    },
-    "bodyWords": {
-     "soft": "зөөлөн бие",
-     "bold": "хүчирхэг бие"
-    },
-    "formWords": {
-     "single": "ганц хундага",
-     "set": "3 төрлийн амталгын сет"
-    },
-    "questions": [
-     {
-      "id": "style",
-      "label": "Үнэр, загвар",
-      "chips": [
-       {
-        "id": "peat",
-        "label": "Хүлэр, утаа"
-       },
-       {
-        "id": "sherry",
-        "label": "Шерри, хатаасан жимс"
-       },
-       {
-        "id": "peat_sherry",
-        "label": "Хүлэр ба шерри"
-       },
-       {
-        "id": "vanilla",
-        "label": "Ванил, зөгийн бал"
-       },
-       {
-        "id": "japanese",
-        "label": "Япон виски"
-       },
-       {
-        "id": "any",
-        "label": "Хамаагүй"
-       }
-      ]
-     },
-     {
-      "id": "body",
-      "label": "Хүч, бие",
-      "chips": [
-       {
-        "id": "soft",
-        "label": "40–43% зөөлөн"
-       },
-       {
-        "id": "bold",
-        "label": "46% + хүчирхэг"
-       },
-       {
-        "id": "any",
-        "label": "Хамаагүй"
-       }
-      ]
-     },
-     {
-      "id": "form",
-      "label": "Хэлбэр",
-      "chips": [
-       {
-        "id": "single",
-        "label": "Ганц хундага 15–30 мл"
-       },
-       {
-        "id": "set",
-        "label": "3 төрлийн амталгын сет"
-       },
-       {
-        "id": "any",
-        "label": "Хамаагүй"
-       }
-      ]
-     }
-    ],
-    "modes": {
-     "cond": "Амтаар сонгох",
-     "sim": "Төстэй нэгийг олох"
-    },
-    "sim": {
-     "label": "Танд таалагдсан виски",
-     "hint": "Нэг шил сонгоход үнэр нь хамгийн ойрхон шилийг санал болгоно.",
-     "placeholder": "Виски сонгох",
-     "count": "«{seed}»-т хамгийн ойр {n} шил",
-     "why": "{words} бүлэг",
-     "note": "Үйлдвэрийн нийтэлсэн амтын профайлаар харьцуулсан."
-    },
-    "familyWords": {
-     "peat": "хирслэг·утаатай",
-     "sherry": "шерри·жимс",
-     "honey": "ваниль·зөгийн бал"
-    },
-    "empty": "Эдгээр бүх нөхцөлд тохирох виски байхгүй — нэг нөхцөлөө сулруулж үзээрэй."
-   }
-  },
-  "es": {
-   "cocktail": {
-    "title": "Cóctel a tu gusto",
-    "subtitle": "Tres preguntas rápidas y te proponemos lo que mejor encaja.",
-    "hint": "Toca una opción y las propuestas aparecen al momento.",
-    "reset": "Empezar de nuevo",
-    "count": "{n} cócteles para ti",
-    "abvWords": {
-     "none": "sin alcohol",
-     "light": "ligero",
-     "mid": "medio",
-     "heavy": "fuerte"
-    },
-    "flavourWords": {
-     "sweet": "dulce y frutal",
-     "citrus": "fresco y cítrico",
-     "bitter": "amargo",
-     "fizz": "burbujeante",
-     "dry": "seco"
-    },
-    "styleWords": {
-     "highball": "highball",
-     "long": "cóctel largo",
-     "short": "cóctel corto"
-    },
-    "questions": [
-     {
-      "id": "strength",
-      "label": "Fuerza",
-      "chips": [
-       {
-        "id": "none",
-        "label": "Sin alcohol 0 %"
-       },
-       {
-        "id": "light",
-        "label": "Ligero 2–9 %"
-       },
-       {
-        "id": "mid",
-        "label": "Medio 10–20 %"
-       },
-       {
-        "id": "heavy",
-        "label": "Fuerte 21 % +"
-       },
-       {
-        "id": "any",
-        "label": "Cualquiera"
-       }
-      ]
-     },
-     {
-      "id": "taste",
-      "label": "Sabor y ambiente",
-      "chips": [
-       {
-        "id": "sweet",
-        "label": "Dulce y frutal"
-       },
-       {
-        "id": "citrus",
-        "label": "Fresco y cítrico"
-       },
-       {
-        "id": "bitter",
-        "label": "Amargo"
-       },
-       {
-        "id": "dry",
-        "label": "Seco"
-       },
-       {
-        "id": "fizz",
-        "label": "Burbujeante"
-       },
-       {
-        "id": "any",
-        "label": "Cualquiera"
-       }
-      ]
-     },
-     {
-      "id": "style",
-      "label": "Estilo",
-      "chips": [
-       {
-        "id": "highball",
-        "label": "Highball"
-       },
-       {
-        "id": "long",
-        "label": "Largo"
-       },
-       {
-        "id": "short",
-        "label": "Corto"
-       },
-       {
-        "id": "any",
-        "label": "Da igual"
-       }
-      ]
-     }
-    ],
-    "empty": "No hay ninguna copa con todo eso. Amplíe la graduación o el sabor."
-   },
-   "whisky": {
-    "title": "Whisky a tu gusto",
-    "subtitle": "Responda tres preguntas o parta de una botella que ya le gustó.",
-    "hint": "Toca una opción y las propuestas aparecen al momento.",
-    "reset": "Empezar de nuevo",
-    "count": "{n} whiskies para ti",
-    "traitWords": {
-     "peat": "turba y humo",
-     "sherry": "jerez y fruta seca",
-     "vanilla": "vainilla y miel",
-     "japanese": "japonés",
-     "peat_sherry": "turba y jerez"
-    },
-    "bodyWords": {
-     "soft": "cuerpo suave",
-     "bold": "cuerpo potente"
-    },
-    "formWords": {
-     "single": "un dram",
-     "set": "set de cata de 3"
-    },
-    "questions": [
-     {
-      "id": "style",
-      "label": "Aroma y estilo",
-      "chips": [
-       {
-        "id": "peat",
-        "label": "Turba y humo"
-       },
-       {
-        "id": "sherry",
-        "label": "Jerez y fruta seca"
-       },
-       {
-        "id": "peat_sherry",
-        "label": "Turba y jerez"
-       },
-       {
-        "id": "vanilla",
-        "label": "Vainilla y miel"
-       },
-       {
-        "id": "japanese",
-        "label": "Whisky japonés"
-       },
-       {
-        "id": "any",
-        "label": "Da igual"
-       }
-      ]
-     },
-     {
-      "id": "body",
-      "label": "Grado y cuerpo",
-      "chips": [
-       {
-        "id": "soft",
-        "label": "40–43 % · suave"
-       },
-       {
-        "id": "bold",
-        "label": "46 % + · potente"
-       },
-       {
-        "id": "any",
-        "label": "Da igual"
-       }
-      ]
-     },
-     {
-      "id": "form",
-      "label": "Formato",
-      "chips": [
-       {
-        "id": "single",
-        "label": "Un dram de 15–30 ml"
-       },
-       {
-        "id": "set",
-        "label": "Set de cata · 3 whiskies"
-       },
-       {
-        "id": "any",
-        "label": "Da igual"
-       }
-      ]
-     }
-    ],
-    "modes": {
-     "cond": "Por gusto",
-     "sim": "Buscar parecido"
-    },
-    "sim": {
-     "label": "Un whisky que le gustó",
-     "hint": "Elija una botella y le sacamos las más parecidas.",
-     "placeholder": "Elija un whisky",
-     "count": "Las {n} más cercanas a «{seed}»",
-     "why": "Perfil {words}",
-     "note": "Comparado con los perfiles publicados de cada destilería."
-    },
-    "familyWords": {
-     "peat": "turba y humo",
-     "sherry": "jerez y fruta",
-     "honey": "vainilla y miel"
-    },
-    "empty": "Ningún whisky de la carta encaja con todo eso: prueba a quitar una condición."
-   }
-  },
-  "ru": {
-   "cocktail": {
-    "title": "Подбор коктейля",
-    "subtitle": "Три коротких вопроса — и мы предложим то, что подойдёт.",
-    "hint": "Нажмите любой вариант — предложения появятся сразу.",
-    "reset": "Сбросить",
-    "count": "Вам подойдёт {n} коктейлей",
-    "abvWords": {
-     "none": "без алкоголя",
-     "light": "лёгкий",
-     "mid": "средний",
-     "heavy": "крепкий"
-    },
-    "flavourWords": {
-     "sweet": "сладкий и фруктовый",
-     "citrus": "свежий и цитрусовый",
-     "bitter": "горькое",
-     "fizz": "игристый",
-     "dry": "сухое"
-    },
-    "styleWords": {
-     "highball": "хайбол",
-     "long": "лонг-дринк",
-     "short": "шорт-дринк"
-    },
-    "questions": [
-     {
-      "id": "strength",
-      "label": "Крепость",
-      "chips": [
-       {
-        "id": "none",
-        "label": "Без алкоголя 0 %"
-       },
-       {
-        "id": "light",
-        "label": "Лёгкий 2–9 %"
-       },
-       {
-        "id": "mid",
-        "label": "Средний 10–20 %"
-       },
-       {
-        "id": "heavy",
-        "label": "Крепкий 21 % +"
-       },
-       {
-        "id": "any",
-        "label": "Не важно"
-       }
-      ]
-     },
-     {
-      "id": "taste",
-      "label": "Вкус и настроение",
-      "chips": [
-       {
-        "id": "sweet",
-        "label": "Сладко и фруктово"
-       },
-       {
-        "id": "citrus",
-        "label": "Свежо и цитрусово"
-       },
-       {
-        "id": "bitter",
-        "label": "Горько"
-       },
-       {
-        "id": "dry",
-        "label": "Сухо"
-       },
-       {
-        "id": "fizz",
-        "label": "Игристо"
-       },
-       {
-        "id": "any",
-        "label": "Не важно"
-       }
-      ]
-     },
-     {
-      "id": "style",
-      "label": "Стиль",
-      "chips": [
-       {
-        "id": "highball",
-        "label": "Хайбол"
-       },
-       {
-        "id": "long",
-        "label": "Лонг-дринк"
-       },
-       {
-        "id": "short",
-        "label": "Шорт-дринк"
-       },
-       {
-        "id": "any",
-        "label": "Не важно"
-       }
-      ]
-     }
-    ],
-    "empty": "Под все эти условия ничего нет. Расширьте крепость или вкус."
-   },
-   "whisky": {
-    "title": "Подбор виски",
-    "subtitle": "Три вопроса — или начните с бутылки, которая вам понравилась.",
-    "hint": "Нажмите любой вариант — предложения появятся сразу.",
-    "reset": "Сбросить",
-    "count": "Вам подойдёт {n} виски",
-    "traitWords": {
-     "peat": "торф и дым",
-     "sherry": "шери и сухофрукты",
-     "vanilla": "ваниль и мёд",
-     "japanese": "японский виски",
-     "peat_sherry": "торф и шери"
-    },
-    "bodyWords": {
-     "soft": "мягкое тело",
-     "bold": "плотное тело"
-    },
-    "formWords": {
-     "single": "один драм",
-     "set": "сет из трёх"
-    },
-    "questions": [
-     {
-      "id": "style",
-      "label": "Аромат и стиль",
-      "chips": [
-       {
-        "id": "peat",
-        "label": "Торф и дым"
-       },
-       {
-        "id": "sherry",
-        "label": "Шери и сухофрукты"
-       },
-       {
-        "id": "peat_sherry",
-        "label": "Торф и шери"
-       },
-       {
-        "id": "vanilla",
-        "label": "Ваниль и мёд"
-       },
-       {
-        "id": "japanese",
-        "label": "Японский виски"
-       },
-       {
-        "id": "any",
-        "label": "Не важно"
-       }
-      ]
-     },
-     {
-      "id": "body",
-      "label": "Крепость и тело",
-      "chips": [
-       {
-        "id": "soft",
-        "label": "40–43 % · мягко"
-       },
-       {
-        "id": "bold",
-        "label": "46 % + · плотно"
-       },
-       {
-        "id": "any",
-        "label": "Не важно"
-       }
-      ]
-     },
-     {
-      "id": "form",
-      "label": "Формат",
-      "chips": [
-       {
-        "id": "single",
-        "label": "Один драм 15–30 мл"
-       },
-       {
-        "id": "set",
-        "label": "Сет для дегустации · 3"
-       },
-       {
-        "id": "any",
-        "label": "Не важно"
-       }
-      ]
-     }
-    ],
-    "modes": {
-     "cond": "По вкусу",
-     "sim": "Найти похожее"
-    },
-    "sim": {
-     "label": "Понравившийся виски",
-     "hint": "Выберите бутылку — подберём ближайшие по аромату.",
-     "placeholder": "Выберите виски",
-     "count": "Ближайшие {n} к «{seed}»",
-     "why": "Семейство: {words}",
-     "note": "Сравнение по опубликованным профилям дистиллерий."
-    },
-    "familyWords": {
-     "peat": "дымно-торфяное",
-     "sherry": "херес и фрукты",
-     "honey": "ваниль и мёд"
-    },
-    "empty": "Под все эти условия не подходит ни один виски — попробуйте снять один пункт."
-   }
   }
  }
 }

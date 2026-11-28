@@ -1,6 +1,6 @@
 /* woodenTAMPER — bar menu
    Renders data/menu.json · 한국어 / English / Deutsch / 日本語 / 简体中文 / 繁體中文 / Монгол / Русский / Español.
-   Includes the 🍸 Cocktail Pick and 🥃 Whisky Pick tabs. No dependencies. */
+   Tabs, search, language picker, guide, best collection, picture viewer. No dependencies. */
 (() => {
   "use strict";
 
@@ -25,26 +25,17 @@
     { id: "es", native: "Español", code: "ES" },
   ];
   const LANG_IDS = LANGS.map((l) => l.id);
-  const PICK_TABS = new Set(["cocktail_pick", "whisky_pick"]);
-  /* how many pours a pick may return at most. A narrow answer stays short: the filters are
-     honest, so fewer than ten matching pours are shown as they are, never padded. */
-  const PICK_LIMIT = 10;
+  /* tabs that used to exist and must never open on a stale link: they land on the guide */
+  const RETIRED_TABS = { cocktail_pick: "guide", "cocktail-pick": "guide",
+    whisky_pick: "guide", "whisky-pick": "guide" };
 
   const state = {
     tab: "guide", q: "", data: null, lang: "en",
     itemsBySection: {}, itemsById: {}, sectionsById: {},
-    picks: { cocktail: {}, whisky: {} },
-    /* whisky pick: "cond" = the three questions, "sim" = start from a bottle you liked */
-    wmode: "cond", wseed: null,
   };
 
   const SPIRIT_SECTIONS = new Set(["blended", "single_malt", "single_malt_other", "bourbon",
     "rye", "limited", "cognac", "rum", "tequila", "vodka", "traditional"]);
-  /* the picker only offers drinks we can stand behind: the classics on the long, short,
-     highball and non-alcoholic lists. House signatures are left out on purpose. */
-  const COCKTAIL_PICK_SECTIONS = new Set(["long", "short", "highball", "mocktail"]);
-  const WHISKY_PICK_SECTIONS = new Set(["blended", "single_malt", "single_malt_other", "bourbon",
-    "rye", "limited", "tasting_set"]);
 
   /* ------------------------------------------------------------ helpers */
   const esc = (s) => String(s == null ? "" : s)
@@ -82,10 +73,6 @@
   };
 
   const isKo = () => state.lang === "ko";
-  const abvNum = (it) => {
-    const m = String(it.abv == null ? "" : it.abv).match(/(\d+(?:\.\d+)?)/);
-    return m ? parseFloat(m[1]) : null;
-  };
 
   /* -------------------------------------------------------------- theme */
   function applyTheme(theme) {
@@ -476,7 +463,7 @@
       : "";
     const rank = opts.rank ? `<span class="rank">${esc(opts.rank)}</span>` : "";
     const kr = it.korean_name && !isKo() ? ` <span class="kr">${esc(it.korean_name)}</span>` : "";
-    const rec = it.rec && !opts.noRec
+    const rec = it.rec
       ? ` <span class="rec" aria-label="${esc(ui("rec"))}">★</span>` : "";
 
     return `
@@ -488,7 +475,6 @@
             <div class="price">${priceHTML(it)}</div>
           </div>
           ${chipsHTML(it)}
-          ${opts.reason ? `<p class="pick-why">${esc(opts.reason)}</p>` : ""}
           ${bodyHTML(it, opts)}
         </div>
       </article>`;
@@ -595,8 +581,6 @@
     const tab = state.data.tabs.find((t) => t.id === "guide");
     const title = tab ? tabLabel(tab) : "";
     const links = [
-      { id: "cocktail_pick", emoji: "🍸" },
-      { id: "whisky_pick", emoji: "🥃" },
       { id: "best", emoji: "⭐" },
       { id: "all", emoji: "📖" },
     ].map((l) => {
@@ -630,477 +614,6 @@
         <div class="guide-links">${links}</div>
         ${pdfStrip()}
         <div class="info">${body}</div>
-      </section>`;
-  }
-
-  /* --------------------------------------------------------------- picks */
-  const pickCfg = (kind) => {
-    const all = state.data.picks || {};
-    const cur = all[state.lang] || all.en || {};
-    return cur[kind] || (all.en || {})[kind] || null;
-  };
-  const pickSel = (kind) => state.picks[kind];
-
-  /* Strength bands with no hole: 0 % · 2–9 % · 10–20 % · 21 % +. Every pour on the
-     cocktail lists lands in exactly one of them, so no answer is unreachable. A drink
-     whose ABV is not printed on the menu carries its band in `pick_band` — the band is
-     ours, the number is never invented. */
-  const BAND_ORDER = ["none", "light", "mid", "heavy"];
-  const bandOf = (abv) => (abv == null ? null
-    : abv <= 0 ? "none" : abv <= 9 ? "light" : abv <= 20 ? "mid" : "heavy");
-
-  /* Every cocktail carries its own taste list, written from the recipe, in the five
-     words Bar Assistant's tag set uses: sweet · citrus · bitter · dry · fizz.
-     dry is not bitter — an unsweetened spirit-and-soda highball, a martini, a Godfather,
-     an Old Fashioned or a Manhattan is dry, while only Campari / Aperol / bitters /
-     roasted-stout drinks are bitter. A gimlet, a gin & tonic or a gin rickey is neither:
-     it is citrus, and 지훈 님 asked for exactly that. */
-  const TASTE_KEYS = ["sweet", "citrus", "bitter", "dry", "fizz"];
-
-  function cockProfile(it) {
-    if (it._cp) return it._cp;
-    const list = Array.isArray(it.taste) ? it.taste : [];
-    const flavours = {};
-    for (const k of TASTE_KEYS) flavours[k] = list.includes(k) ? 1 : 0;
-    const abv = abvNum(it);
-    const p = {
-      abv,
-      band: bandOf(abv) || (BAND_ORDER.includes(it.pick_band) ? it.pick_band : "light"),
-      style: it.section === "highball" ? "highball"
-        : (it.section === "short" || it.glass === "Short") ? "short" : "long",
-      flavours,
-    };
-    it._cp = p;
-    return p;
-  }
-
-  /* NESSIE 12-axis distillery profiles — body, sweetness, smoky, medicinal, tobacco,
-     honey, spicy, winey, nutty, malty, fruity, floral, each 0…4. Source: the public
-     University of Strathclyde / WhiskyClassified dataset (Wishart) as distributed with
-     cuducos/whiskyton (MIT). Internal arithmetic only: no score or axis value is ever
-     printed on the page, only the friendly family words. */
-  const WHISKY_VECTORS = {
-    "w-glenfiddich-15": [1, 3, 1, 0, 0, 0, 0, 0, 0, 2, 2, 2],
-    "w-glenfiddich-18": [1, 3, 1, 0, 0, 0, 0, 0, 0, 2, 2, 2],
-    "w-macallan-12-double-cask": [4, 3, 1, 0, 0, 2, 1, 4, 2, 2, 3, 1],
-    "w-balvenie-12-doublewood": [3, 2, 1, 0, 0, 3, 2, 1, 0, 2, 2, 2],
-    "w-glenallachie-12": [1, 3, 1, 0, 0, 1, 1, 0, 1, 2, 2, 2],
-    "w-glenallachie-15": [1, 3, 1, 0, 0, 1, 1, 0, 1, 2, 2, 2],
-    "w-glen-grant-15": [1, 2, 0, 0, 0, 1, 0, 1, 2, 1, 2, 1],
-    "w-benriach-12": [2, 2, 1, 0, 0, 2, 2, 0, 0, 2, 3, 2],
-    "w-aberlour-12": [3, 3, 1, 0, 0, 4, 3, 2, 2, 3, 3, 2],
-    "w-aberlour-abunadh": [3, 3, 1, 0, 0, 4, 3, 2, 2, 3, 3, 2],
-    "w-benromach-10": [2, 2, 2, 0, 0, 2, 2, 1, 2, 2, 2, 2],
-    "w-benromach-2014-cs": [2, 2, 2, 0, 0, 2, 2, 1, 2, 2, 2, 2],
-    "w-dalmore-12": [3, 2, 2, 1, 0, 1, 2, 2, 1, 2, 3, 1],
-    "w-dalmore-15": [3, 2, 2, 1, 0, 1, 2, 2, 1, 2, 3, 1],
-    "w-glenmorangie-12-original": [2, 2, 1, 1, 0, 1, 2, 0, 2, 1, 2, 2],
-    "w-glenmorangie-15-lasanta": [2, 2, 1, 1, 0, 1, 2, 0, 2, 1, 2, 2],
-    "w-glenmorangie-14-quinta-ruban": [2, 2, 1, 1, 0, 1, 2, 0, 2, 1, 2, 2],
-    "w-glenmorangie-16-nectar": [2, 2, 1, 1, 0, 1, 2, 0, 2, 1, 2, 2],
-    "w-glendronach-12": [4, 2, 2, 0, 0, 2, 1, 4, 2, 2, 2, 0],
-    "w-royal-brackla-12": [2, 3, 2, 1, 1, 1, 2, 1, 0, 2, 3, 2],
-    "w-glenfarclas-105": [2, 4, 1, 0, 0, 1, 2, 3, 2, 3, 2, 2],
-    "w-glenfarclas-12": [2, 4, 1, 0, 0, 1, 2, 3, 2, 3, 2, 2],
-    "w-glenfarclas-heritage": [2, 4, 1, 0, 0, 1, 2, 3, 2, 3, 2, 2],
-    "w-glenfarclas-12-cs-b5": [2, 4, 1, 0, 0, 1, 2, 3, 2, 3, 2, 2],
-    "w-aberfeldy-16": [2, 2, 2, 0, 0, 2, 1, 2, 2, 2, 2, 2],
-    "w-highland-park-12": [2, 2, 3, 1, 0, 2, 1, 1, 1, 2, 1, 1],
-    "w-oban-14": [2, 2, 2, 2, 0, 0, 2, 0, 2, 2, 2, 0],
-    "w-arran-sherry-cask": [2, 3, 1, 1, 0, 1, 1, 1, 0, 1, 1, 2],
-    "w-arran-port-cask": [2, 3, 1, 1, 0, 1, 1, 1, 0, 1, 1, 2],
-    "w-ardbeg-10": [4, 1, 4, 4, 0, 0, 2, 0, 1, 2, 1, 0],
-    "w-ardbeg-corryvreckan": [4, 1, 4, 4, 0, 0, 2, 0, 1, 2, 1, 0],
-    "w-laphroaig-quarter-cask": [4, 2, 4, 4, 1, 0, 0, 1, 1, 1, 0, 0],
-    "w-lagavulin-16": [4, 1, 4, 4, 1, 0, 1, 2, 1, 1, 1, 0],
-    "w-octomore-15-1": [1, 1, 2, 2, 0, 2, 2, 1, 2, 2, 2, 2],
-    "w-aberlour-abunadh-b77": [3, 3, 1, 0, 0, 4, 3, 2, 2, 3, 3, 2],
-  };
-
-  /* whisky traits, checked against the cask and origin printed on the menu and the two
-     axes of the Diageo / Dave Broom single malt flavour map (light↔rich, delicate↔smoky):
-     sherry = sherry, port or sweet-wine cask (the rich side); vanilla = bourbon cask and
-     the honey/caramel language (the light side); peat = peated malt or Islay smoke /
-     "smoky"; japanese = japan. A peated whisky is never offered as the vanilla answer.
-     Whisky notes are authored per bottle in data/menu.json, from the cask and origin
-     printed on the menu; nothing is inferred from stray words in the tasting prose. */
-  const TRAIT_KEYS = ["peat", "sherry", "vanilla", "japanese"];
-
-  /* the aroma answers and the traits each one promises. `셰리` and `피트 & 셰리` are two
-     different questions: a guest who taps 셰리 must never get a smoky dram back, and one
-     who taps 피트 & 셰리 wants only the bottles that carry both at once. */
-  const STYLE_TRAITS = {
-    peat: ["peat"],
-    sherry: ["sherry"],
-    peat_sherry: ["peat", "sherry"],
-    vanilla: ["vanilla"],
-    japanese: ["japanese"],
-  };
-  /* a clean bourbon/refill-cask peat stands ahead of a sherry-finished smoke bomb when
-     피트·스모키 is asked for; the tier sits far above any taste score, so it always wins */
-  const PEAT_TIER = 1000;
-
-  function whiskyProfile(it) {
-    if (it._wp) return it._wp;
-    const list = Array.isArray(it.notes) ? it.notes : [];
-    const traits = {};
-    for (const k of TRAIT_KEYS) traits[k] = list.includes(k) ? 1 : 0;
-    const abv = abvNum(it);
-    const p = {
-      abv,
-      traits,
-      vec: WHISKY_VECTORS[it.id] || null,
-      body: abv != null && abv > 44 ? "bold" : "soft",
-      form: it.section === "tasting_set" ? "set" : "single",
-    };
-    it._wp = p;
-    return p;
-  }
-
-  /* the three families a guest can name, used for the seed list and the reason line */
-  function whiskyFamily(it) {
-    const notes = Array.isArray(it.notes) ? it.notes : [];
-    if (notes.includes("peat")) return "peat";
-    if (notes.includes("sherry")) return "sherry";
-    return "honey";
-  }
-
-  function cocktailCandidates() {
-    return state.data.items.filter((it) => COCKTAIL_PICK_SECTIONS.has(it.section));
-  }
-
-  function whiskyCandidates() {
-    const out = [];
-    for (const it of state.data.items) {
-      if (WHISKY_PICK_SECTIONS.has(it.section)) { out.push(it); continue; }
-      if (it.section === "event" && (it.tags || []).includes("whisky") && !it.dupOf) out.push(it);
-    }
-    return out;
-  }
-
-  function shuffle(list) {
-    for (let i = list.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [list[i], list[j]] = [list[j], list[i]];
-    }
-    return list;
-  }
-
-  /* sort by score, then shuffle inside each tie — the same answer twice never gives the
-     same order twice, while the hard filters above stay untouched */
-  function rankShuffled(scored, limit) {
-    const byScore = new Map();
-    for (const { it, s } of scored) {
-      if (!byScore.has(s)) byScore.set(s, []);
-      byScore.get(s).push(it);
-    }
-    const out = [];
-    const seen = new Set();
-    for (const s of [...byScore.keys()].sort((a, b) => b - a)) {
-      for (const it of shuffle(byScore.get(s))) {
-        const key = norm(itemName(it));
-        if (seen.has(key)) continue;
-        seen.add(key);
-        out.push(it);
-        if (out.length >= limit) return out;
-      }
-    }
-    return out;
-  }
-
-  function scoreCocktail(it) {
-    let s = 0;
-    if ((it.tags || []).includes("classic")) s += 1;
-    if (it.rec) s += 0.6;
-    return s;
-  }
-
-  /* the NESSIE axes that answer each aroma question, for the bottles we have a
-     distillery profile for; the other bottles fall back to the authored notes */
-  const STYLE_AXIS = {
-    peat: (v) => v[2] * 2 + v[3] * 1.4,
-    sherry: (v) => v[7] * 1.8 + v[1] * 0.9 + v[10] * 0.6,
-    vanilla: (v) => v[5] * 1.4 + v[9] * 0.7 + v[8] * 0.5 + v[1] * 0.5 - v[2] * 1.6,
-  };
-
-  function scoreWhisky(it, sel) {
-    const p = whiskyProfile(it);
-    let s = 0;
-    const tr = sel.style;
-    if (tr && tr !== "any") {
-      if (tr === "peat") {
-        // the clean peat first, the peat & sherry bottles after them
-        s += (p.traits.sherry ? 0 : PEAT_TIER) + (p.vec ? STYLE_AXIS.peat(p.vec) : 4);
-      } else if (tr === "peat_sherry") {
-        s += PEAT_TIER + (p.vec ? STYLE_AXIS.peat(p.vec) : 4);
-      } else if (tr === "japanese") {
-        s += p.traits.japanese ? 8 : -3;
-      } else if (p.vec) {
-        s += STYLE_AXIS[tr](p.vec);
-      } else {
-        const n = p.traits[tr] || 0;
-        s += n > 0 ? 4 + Math.min(4, n) : -3;
-      }
-    }
-    // heavy peat covers the gentle notes: a smoke bomb is no answer to "vanilla & honey"
-    if (tr === "vanilla" && p.traits.peat > 0) s -= 5;
-    const body = sel.body;
-    if (body && body !== "any") {
-      if (p.vec) {
-        const target = body === "bold" ? 3.4 : 1.4;
-        s += Math.max(0, 3 - Math.abs(p.vec[0] - target)) * 2.2;
-      } else {
-        s += body === p.body ? 5 : -2;
-      }
-      if (body === "bold" && p.abv && p.abv > 44) s += 0.8;
-      if (body === "soft" && p.abv && p.abv <= 43) s += 0.4;
-    }
-    const form = sel.form;
-    if (form && form !== "any") s += form === p.form ? 6 : -4;
-    if (it.rec) s += 0.5;
-    return s;
-  }
-
-  /* the answer to the style/form question is a filter, not a preference:
-     "a tasting set" should never come back with single drams and vice versa */
-  function pickResults(kind, sel, cfg) {
-    const limit = (cfg && cfg.limit) || PICK_LIMIT;
-
-    if (kind === "cocktail") {
-      const band = sel.strength && sel.strength !== "any" ? sel.strength : null;
-      const taste = sel.taste && sel.taste !== "any" ? sel.taste : null;
-      const style = sel.style && sel.style !== "any" ? sel.style : null;
-      let pool = cocktailCandidates();
-      // taste and strength are promises: nothing outside them is ever returned
-      if (taste) pool = pool.filter((it) => cockProfile(it).flavours[taste] > 0);
-      if (band) pool = pool.filter((it) => cockProfile(it).band === band);
-      // style is a preference: if the taste and the strength leave no highball, a long
-      // drink is better than an empty screen
-      if (style) {
-        const styled = pool.filter((it) => cockProfile(it).style === style);
-        if (styled.length) pool = styled;
-      }
-      if (!pool.length) return { items: [], empty: true };
-      return { items: rankShuffled(pool.map((it) => ({ it, s: scoreCocktail(it) })), limit), empty: false };
-    }
-
-    let pool = whiskyCandidates();
-    const form = sel.form;
-    if (form && form !== "any") pool = pool.filter((it) => whiskyProfile(it).form === form);
-    /* the aroma answer is a hard filter, never a hint:
-       · sherry → sherry/wine-cask whisky with NO peat, so nothing smoky slips in
-       · peat → every peated bottle, the clean peat ahead of the peat & sherry ones
-       · peat_sherry → only the bottles that carry both at once
-       · vanilla → bourbon-cask character, never a peated dram
-       · japanese → Japan only
-       A combination that truly holds nothing says so instead of silently widening. */
-    const style = sel.style && sel.style !== "any" ? sel.style : null;
-    if (style === "japanese") {
-      pool = pool.filter((it) => whiskyProfile(it).traits.japanese > 0);
-    } else if (style === "sherry") {
-      pool = pool.filter((it) => {
-        const tr = whiskyProfile(it).traits;
-        return tr.sherry > 0 && tr.peat === 0;
-      });
-    } else if (style === "peat_sherry") {
-      pool = pool.filter((it) => {
-        const tr = whiskyProfile(it).traits;
-        return tr.peat > 0 && tr.sherry > 0;
-      });
-    } else if (style === "peat") {
-      pool = pool.filter((it) => whiskyProfile(it).traits.peat > 0);
-    } else if (style === "vanilla") {
-      pool = pool.filter((it) => {
-        const tr = whiskyProfile(it).traits;
-        return tr.vanilla > 0 && tr.peat === 0;
-      });
-    }
-    if (sel.body && sel.body !== "any") {
-      const band = pool.filter((it) => whiskyProfile(it).body === sel.body);
-      const other = pool.filter((it) => whiskyProfile(it).body !== sel.body);
-      if (band.length >= 3) pool = band;
-      else if (band.length) pool = band.concat(other);
-    }
-    if (!pool.length) return { items: [], empty: true };
-    return { items: rankShuffled(pool.map((it) => ({ it, s: scoreWhisky(it, sel) })), limit), empty: false };
-  }
-
-  /* ---- "a whisky I liked, only similar" --------------------------------- */
-  function pearson(x, y) {
-    const n = x.length;
-    let sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
-    for (let i = 0; i < n; i++) {
-      sx += x[i]; sy += y[i];
-      sxx += x[i] * x[i]; syy += y[i] * y[i];
-      sxy += x[i] * y[i];
-    }
-    const num = sxy - (sx * sy) / n;
-    const den = Math.sqrt((sxx - (sx * sx) / n) * (syy - (sy * sy) / n));
-    return den ? num / den : 0;
-  }
-
-  /* seeds: the bottles that have a published distillery profile — one tap is enough,
-     no questionnaire. Grouped by family so a guest can find their bottle quickly. */
-  function seedGroups() {
-    const fam = { peat: [], sherry: [], honey: [] };
-    for (const it of whiskyCandidates()) {
-      if (!WHISKY_VECTORS[it.id]) continue;
-      fam[whiskyFamily(it)].push(it);
-    }
-    const collate = new Intl.Collator(state.lang);
-    return ["peat", "sherry", "honey"]
-      .map((k) => ({ key: k, items: fam[k].sort((a, b) => collate.compare(itemName(a), itemName(b))) }))
-      .filter((g) => g.items.length);
-  }
-
-  function similarWhisky(seedId, limit) {
-    const seedVec = WHISKY_VECTORS[seedId];
-    if (!seedVec) return [];
-    const scored = whiskyCandidates()
-      .filter((it) => it.id !== seedId && WHISKY_VECTORS[it.id])
-      .map((it) => ({ it, r: Math.round(pearson(seedVec, WHISKY_VECTORS[it.id]) * 1000) / 1000 }));
-    return rankShuffled(scored.map((x) => ({ it: x.it, s: x.r })), limit);
-  }
-
-  function reasonCocktail(it, sel, cfg) {
-    const p = cockProfile(it);
-    const out = [];
-    const abvText = abvLabel(it.abv);
-    out.push((abvText ? abvText + " " : "") + t8(cfg.abvWords[p.band]));
-    const order = [];
-    if (sel.taste && sel.taste !== "any" && p.flavours[sel.taste] > 0) order.push(sel.taste);
-    TASTE_KEYS.forEach((k) => { if (p.flavours[k] > 0 && !order.includes(k)) order.push(k); });
-    order.slice(0, 2).forEach((k) => out.push(t8(cfg.flavourWords[k])));
-    out.push(t8(cfg.styleWords[p.style]));
-    return out.filter(Boolean).join(" · ");
-  }
-
-  function reasonWhisky(it, sel, cfg) {
-    const p = whiskyProfile(it);
-    const out = [];
-    const order = [];
-    const style = sel.style && sel.style !== "any" ? sel.style : null;
-    const covered = style ? (STYLE_TRAITS[style] || [style]) : [];
-    // the chosen smell leads the line as its own family word ("peat & sherry", never
-    // "peat & smoke · sherry & dried fruit" saying the same thing twice)
-    if (style && covered.every((k) => p.traits[k] > 0)) order.push(style);
-    Object.entries(p.traits).sort((a, b) => b[1] - a[1])
-      .forEach(([k, v]) => {
-        if (v > 0 && !order.includes(k) && !covered.includes(k)) order.push(k);
-      });
-    order.slice(0, 2).forEach((k) => out.push(t8(cfg.traitWords[k])));
-    const abvText = abvLabel(it.abv);
-    if (abvText) out.push(abvText);
-    out.push(t8(cfg.bodyWords[p.body]));
-    out.push(t8(cfg.formWords[p.form]));
-    return out.filter(Boolean).join(" · ");
-  }
-
-  function reasonSimilar(it, cfg) {
-    const words = t8(cfg.familyWords[whiskyFamily(it)]);
-    return t8(cfg.sim.why).replace("{words}", words);
-  }
-
-  function pickChipsHTML(kind, cfg, sel) {
-    return cfg.questions.map((q, qi) => `
-      <div class="pick-q">
-        <p class="pick-qlabel"><span class="pick-qn">${qi + 1}</span>${esc(t8(q.label))}</p>
-        <div class="pick-chips" role="group" aria-label="${esc(t8(q.label))}">
-          ${q.chips.map((c) => `
-            <button class="pchip" type="button" data-pick="${esc(kind)}" data-q="${esc(q.id)}"
-                    data-v="${esc(c.id)}" aria-pressed="${sel[q.id] === c.id}">
-              ${c.emoji ? `<span class="pchip-emoji" aria-hidden="true">${esc(c.emoji)}</span>` : ""}${esc(t8(c.label))}
-            </button>`).join("")}
-        </div>
-      </div>`).join("");
-  }
-
-  function seedSelectHTML(cfg) {
-    const groups = seedGroups();
-    return `
-      <div class="pick-q seed-q">
-        <label class="pick-qlabel" for="seedsel">${esc(t8(cfg.sim.label))}</label>
-        <select id="seedsel" class="seedsel" aria-label="${esc(t8(cfg.sim.label))}">
-          <option value="">${esc(t8(cfg.sim.placeholder))}</option>
-          ${groups.map((g) => `<optgroup label="${esc(t8(cfg.familyWords[g.key]))}">
-            ${g.items.map((it) => `<option value="${esc(it.id)}"${state.wseed === it.id ? " selected" : ""}>${esc(itemName(it))}</option>`).join("")}
-          </optgroup>`).join("")}
-        </select>
-      </div>`;
-  }
-
-  function pickHTML(kind) {
-    const cfg = pickCfg(kind);
-    if (!cfg) return "";
-    const sel = pickSel(kind);
-    const answered = cfg.questions.some((q) => sel[q.id] && sel[q.id] !== "any");
-
-    let tools = "";
-    let body = "";
-    if (kind === "whisky") {
-      const mode = state.wmode;
-      const modes = `<div class="pick-modes" role="group" aria-label="${esc(t8(cfg.title))}">
-        <button class="wmode" type="button" data-wmode="cond" aria-pressed="${mode === "cond"}">${esc(t8(cfg.modes.cond))}</button>
-        <button class="wmode" type="button" data-wmode="sim" aria-pressed="${mode === "sim"}">${esc(t8(cfg.modes.sim))}</button>
-      </div>`;
-      if (mode === "sim") {
-        const seed = state.wseed && state.itemsById[state.wseed];
-        tools = modes + seedSelectHTML(cfg);
-        if (!seed || !WHISKY_VECTORS[seed.id]) {
-          body = `<p class="pick-hint">${esc(t8(cfg.sim.hint))}</p>`;
-        } else {
-          const top = similarWhisky(seed.id, PICK_LIMIT);
-          body = `<p class="pick-count">${esc(t8(cfg.sim.count)
-            .replace("{seed}", itemName(seed)).replace("{n}", top.length))}</p>
-            <p class="pick-note">${esc(t8(cfg.sim.note))}</p>
-            <div class="items pick-items">${top.map((it) => itemHTML(it, {
-              reason: reasonSimilar(it, cfg), noRec: false,
-            })).join("")}</div>`;
-        }
-        return `
-      <section class="pick" id="pick-${esc(kind)}">
-        <header class="pick-head">
-          <h2 class="pick-title"><span class="pick-emoji" aria-hidden="true">${esc(cfg.emoji)}</span>${esc(t8(cfg.title))}</h2>
-          <p class="pick-sub">${esc(t8(cfg.subtitle))}</p>
-        </header>
-        <div class="pick-tools">${tools}</div>
-        <div class="pick-out" aria-live="polite">${body}</div>
-      </section>`;
-      }
-      tools = modes + pickChipsHTML(kind, cfg, sel);
-    } else {
-      tools = pickChipsHTML(kind, cfg, sel);
-    }
-
-    if (!answered) {
-      body = `<p class="pick-hint">${esc(t8(cfg.hint))}</p>`;
-    } else {
-      const res = pickResults(kind, sel, cfg);
-      if (res.empty) {
-        body = `<p class="pick-empty">${esc(t8(cfg.empty))}</p>`;
-      } else {
-        body = `<p class="pick-count">${esc(t8(cfg.count).replace("{n}", res.items.length))}</p>
-        <div class="items pick-items">${res.items.map((it) => itemHTML(it, {
-          reason: kind === "cocktail" ? reasonCocktail(it, sel, cfg) : reasonWhisky(it, sel, cfg),
-          noRec: false,
-        })).join("")}</div>`;
-      }
-    }
-
-    const resetLabel = kind === "whisky" && state.wmode === "sim" ? null : cfg.reset;
-    return `
-      <section class="pick" id="pick-${esc(kind)}">
-        <header class="pick-head">
-          <h2 class="pick-title"><span class="pick-emoji" aria-hidden="true">${esc(cfg.emoji)}</span>${esc(t8(cfg.title))}</h2>
-          <p class="pick-sub">${esc(t8(cfg.subtitle))}</p>
-        </header>
-        <div class="pick-tools">
-          ${tools}
-          ${resetLabel ? `<button class="pick-reset" type="button" data-reset="${esc(kind)}" ${answered ? "" : "hidden"}>
-            ${esc(t8(cfg.reset))}
-          </button>` : ""}
-        </div>
-        <div class="pick-out" aria-live="polite">${body}</div>
       </section>`;
   }
 
@@ -1156,12 +669,6 @@
       return;
     }
 
-    if (PICK_TABS.has(state.tab)) {
-      const kind = state.tab === "cocktail_pick" ? "cocktail" : "whisky";
-      menuEl.innerHTML = pickHTML(kind);
-      return;
-    }
-
     if (state.tab === "best") {
       menuEl.innerHTML = bestHTML();
       return;
@@ -1182,32 +689,6 @@
     if (tab.info) html = pdfStrip() + html + infoHTML();
     if (!html) html = `<p class="results-head">—</p>`;
     menuEl.innerHTML = html;
-  }
-
-  function updatePick(kind, qid, val) {
-    const sel = pickSel(kind);
-    sel[qid] = sel[qid] === val ? null : val;   // tap the chosen chip again to clear it
-    const out = menuEl.querySelector(".pick-out");
-    const tmp = document.createElement("div");
-    tmp.innerHTML = pickHTML(kind);
-    const fresh = tmp.querySelector(".pick-out");
-    if (out && fresh) out.innerHTML = fresh.innerHTML;
-    menuEl.querySelectorAll(`.pchip[data-pick="${kind}"]`).forEach((b) => {
-      b.setAttribute("aria-pressed", String(sel[b.dataset.q] === b.dataset.v));
-    });
-    const reset = menuEl.querySelector(`.pick-reset[data-reset="${kind}"]`);
-    if (reset) reset.hidden = !kind || !Object.values(sel).some((v) => v && v !== "any");
-  }
-
-  function setWhiskyMode(mode) {
-    state.wmode = mode === "sim" ? "sim" : "cond";
-    render();
-  }
-
-  function resetPick(kind) {
-    state.picks[kind] = {};
-    if (kind === "whisky") state.wseed = null;
-    render();
   }
 
   /* ------------------------------------------------------------ lightbox */
@@ -1258,25 +739,8 @@
     menuEl.addEventListener("click", (e) => {
       const go = e.target.closest(".guide-link");
       if (go) { setTab(go.dataset.goto, { clearSearch: true }); return; }
-      const wm = e.target.closest(".wmode");
-      if (wm) { setWhiskyMode(wm.dataset.wmode); return; }
-      const chip = e.target.closest(".pchip");
-      if (chip) { updatePick(chip.dataset.pick, chip.dataset.q, chip.dataset.v); return; }
-      const reset = e.target.closest(".pick-reset");
-      if (reset) { resetPick(reset.dataset.reset); return; }
       const th = e.target.closest(".thumb");
       if (th) openLightbox(th.dataset.img, th.dataset.cap);
-    });
-    menuEl.addEventListener("change", (e) => {
-      if (e.target.id !== "seedsel") return;
-      state.wseed = e.target.value || null;
-      const sec = menuEl.querySelector("#pick-whisky");
-      if (!sec) return;
-      const tmp = document.createElement("div");
-      tmp.innerHTML = pickHTML("whisky");
-      const fresh = tmp.querySelector("#pick-whisky .pick-out");
-      const out = sec.querySelector(".pick-out");
-      if (fresh && out) out.innerHTML = fresh.innerHTML;
     });
     $("#lb").addEventListener("click", (e) => {
       if (e.target.id === "lb" || e.target.closest(".lb-close")) closeLightbox();
@@ -1293,7 +757,14 @@
     try {
       await load();
       const hash = (location.hash || "").replace("#", "");
-      if (hash && state.data.tabs.some((t) => t.id === hash)) state.tab = hash;
+      if (hash && state.data.tabs.some((t) => t.id === hash)) {
+        state.tab = hash;
+      } else if (hash && RETIRED_TABS[hash]) {
+        // a QR sheet or an old bookmark may still point at a retired tab (a pick):
+        // open the guide instead of an empty screen, and tidy the address bar
+        state.tab = RETIRED_TABS[hash];
+        if (history.replaceState) history.replaceState(null, "", "#" + state.tab);
+      }
       setLang(state.lang);
       updateTabFade();
       menuEl.setAttribute("aria-busy", "false");
