@@ -4263,7 +4263,6 @@
     "classic"
    ],
    "taste": [
-    "bitter",
     "citrus",
     "fizz"
    ],
@@ -4331,7 +4330,7 @@
     "bubbly"
    ],
    "taste": [
-    "bitter",
+    "citrus",
     "fizz"
    ],
    "ko": {
@@ -4617,7 +4616,6 @@
     "strong"
    ],
    "taste": [
-    "bitter",
     "citrus"
    ],
    "ko": {
