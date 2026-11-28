@@ -1,0 +1,4136 @@
+{
+ "meta": {
+  "venue": "woodenTAMPER",
+  "subtitle": "BAR & Coffee",
+  "hours": "19:30 – 03:00",
+  "address": "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul, Korea (1F, #101)",
+  "address_ko": "서울특별시 강서구 강서로29길 11, 1층 101호",
+  "phone": "+82 10-3365-9517",
+  "instagram": "@bar_wdtp",
+  "menu_date": "2026-11-02",
+  "currency": "KRW",
+  "updated": "2026-11-28",
+  "note": "Prices in Korean won (₩). Menu and prices follow the printed English menu of 2 November 2026."
+ },
+ "tabs": [
+  {
+   "id": "all",
+   "label": "All",
+   "sections": [
+    "signature",
+    "long",
+    "short",
+    "highball",
+    "mocktail",
+    "coffee",
+    "beer",
+    "wine",
+    "tasting_set",
+    "blended",
+    "single_malt",
+    "single_malt_other",
+    "bourbon",
+    "rye",
+    "limited",
+    "cognac",
+    "rum",
+    "tequila",
+    "vodka",
+    "traditional",
+    "food"
+   ],
+   "curated": false,
+   "info": true
+  },
+  {
+   "id": "best",
+   "label": "Best",
+   "sections": [],
+   "curated": true,
+   "info": false
+  },
+  {
+   "id": "signatures",
+   "label": "Signatures",
+   "sections": [
+    "signature"
+   ],
+   "curated": false,
+   "info": false
+  },
+  {
+   "id": "cocktails",
+   "label": "Cocktails",
+   "sections": [
+    "highball",
+    "mocktail",
+    "long",
+    "short",
+    "beer",
+    "wine"
+   ],
+   "curated": false,
+   "info": false
+  },
+  {
+   "id": "whisky",
+   "label": "Whisky",
+   "sections": [
+    "tasting_set",
+    "blended",
+    "single_malt",
+    "single_malt_other",
+    "bourbon",
+    "rye",
+    "limited",
+    "cognac",
+    "rum",
+    "tequila",
+    "vodka",
+    "traditional"
+   ],
+   "curated": false,
+   "info": false
+  },
+  {
+   "id": "tasting",
+   "label": "Tasting Sets",
+   "sections": [
+    "tasting_set"
+   ],
+   "curated": false,
+   "info": false
+  },
+  {
+   "id": "coffee",
+   "label": "Coffee & Zero",
+   "sections": [
+    "coffee",
+    "mocktail"
+   ],
+   "curated": false,
+   "info": false
+  },
+  {
+   "id": "food",
+   "label": "Food & Info",
+   "sections": [
+    "food"
+   ],
+   "curated": false,
+   "info": true
+  }
+ ],
+ "sections": [
+  {
+   "id": "signature",
+   "tab": "signatures",
+   "title": "Signature Cocktails",
+   "subtitle": "Developed at woodenTAMPER — you won't find these anywhere else",
+   "note": "◆ = about the strength of one shot of soju"
+  },
+  {
+   "id": "long",
+   "tab": "cocktails",
+   "title": "Long Drinks",
+   "subtitle": "A lighter, lower-strength cocktail",
+   "note": null
+  },
+  {
+   "id": "short",
+   "tab": "cocktails",
+   "title": "Short Drinks",
+   "subtitle": "A stronger cocktail, served short",
+   "note": "◆ = about the strength of one shot of soju"
+  },
+  {
+   "id": "highball",
+   "tab": "cocktails",
+   "title": "Highballs",
+   "subtitle": "Spirit plus mixer — around 4% ABV and easy to drink",
+   "note": "Soda > dry highball  /  Tonic > bright highball  /  Ginger ale > cocktail-like highball"
+  },
+  {
+   "id": "mocktail",
+   "tab": "cocktails",
+   "title": "Mocktails",
+   "subtitle": "Cocktails with no alcohol at all",
+   "note": null
+  },
+  {
+   "id": "coffee",
+   "tab": "coffee",
+   "title": "Coffee",
+   "subtitle": "Order a coffee to drink in and the second Americano or tea is on the house",
+   "note": "Takeaway orders don't earn stamps."
+  },
+  {
+   "id": "beer",
+   "tab": "cocktails",
+   "title": "Beer",
+   "subtitle": "A drink made by fermenting grain — barley, wheat and the like",
+   "note": null
+  },
+  {
+   "id": "wine",
+   "tab": "cocktails",
+   "title": "Wine",
+   "subtitle": "A drink made by fermenting grapes — by the bottle",
+   "note": null
+  },
+  {
+   "id": "tasting_set",
+   "tab": "tasting",
+   "title": "Whisky Tasting Sets",
+   "subtitle": "New to whisky? This is a good place to start.",
+   "note": "Tasting sets are served neat only. On the rocks is available for single drams only."
+  },
+  {
+   "id": "blended",
+   "tab": "whisky",
+   "title": "Blended Whisky (Scotch)",
+   "subtitle": "Whiskies from different distilleries, blended together",
+   "note": null
+  },
+  {
+   "id": "single_malt",
+   "tab": "whisky",
+   "title": "Single Malt Whisky (Scotch)",
+   "subtitle": "Made only from malted barley at a single distillery",
+   "note": "15 ml is a single dram. A 30 ml price is shown where you can order a double."
+  },
+  {
+   "id": "single_malt_other",
+   "tab": "whisky",
+   "title": "Single Malt from Other Countries",
+   "subtitle": "Taiwan, Japan, Australia, India",
+   "note": null
+  },
+  {
+   "id": "bourbon",
+   "tab": "whisky",
+   "title": "Bourbon Whisky (American)",
+   "subtitle": "Whisky made with at least 51% corn",
+   "note": null
+  },
+  {
+   "id": "rye",
+   "tab": "whisky",
+   "title": "Rye Whisky (American)",
+   "subtitle": "Whisky made with at least 51% rye",
+   "note": null
+  },
+  {
+   "id": "limited",
+   "tab": "whisky",
+   "title": "Limited Whisky",
+   "subtitle": "Gone when it's gone — each batch tastes a little different",
+   "note": null
+  },
+  {
+   "id": "cognac",
+   "tab": "whisky",
+   "title": "Cognac",
+   "subtitle": "Wine distilled in the Cognac region of France (grades run VS – VSOP – Napoléon – XO)",
+   "note": null
+  },
+  {
+   "id": "rum",
+   "tab": "whisky",
+   "title": "Rum",
+   "subtitle": "A spirit distilled from fermented sugarcane juice or molasses",
+   "note": null
+  },
+  {
+   "id": "tequila",
+   "tab": "whisky",
+   "title": "Tequila",
+   "subtitle": "A spirit from Mexico, named after the town of Tequila in Jalisco",
+   "note": null
+  },
+  {
+   "id": "vodka",
+   "tab": "whisky",
+   "title": "Vodka",
+   "subtitle": "Distilled and filtered until colourless, tasteless and odourless",
+   "note": null
+  },
+  {
+   "id": "traditional",
+   "tab": "whisky",
+   "title": "Traditional (Korea)",
+   "subtitle": "A spirit distilled in Korea",
+   "note": null
+  },
+  {
+   "id": "food",
+   "tab": "food",
+   "title": "Side Menu",
+   "subtitle": "You can order these after your drinks",
+   "note": null
+  }
+ ],
+ "best": {
+  "title": "woodenTAMPER Best Collection",
+  "subtitle": "New here? Start with these — our most-loved drinks.",
+  "groups": [
+   {
+    "title": "★ Top 5 Cocktails",
+    "items": [
+     {
+      "id": "sig-deulkkot",
+      "rank": "1"
+     },
+     {
+      "id": "short-old-fashioned",
+      "rank": "2"
+     },
+     {
+      "id": "short-negroni",
+      "rank": "3"
+     },
+     {
+      "id": "short-gimlet",
+      "rank": "4"
+     },
+     {
+      "id": "long-gin-tonic",
+      "rank": "5"
+     }
+    ]
+   },
+   {
+    "title": "★ Top 3 Whiskies",
+    "items": [
+     {
+      "id": "w-macallan-12-double-cask",
+      "blurb": "Speyside / European & American sherry oak"
+     },
+     {
+      "id": "w-glenfiddich-15",
+      "blurb": "Speyside / bourbon cask, Portuguese sherry, virgin oak, solera"
+     },
+     {
+      "id": "w-glenmorangie-15-lasanta",
+      "blurb": "Highland / bourbon cask, Oloroso sherry cask"
+     }
+    ]
+   },
+   {
+    "title": "★ Top 3 woodenTAMPER Signatures",
+    "items": [
+     {
+      "id": "sig-deulkkot"
+     },
+     {
+      "id": "sig-honghak"
+     },
+     {
+      "id": "sig-lijamong"
+     }
+    ]
+   }
+  ]
+ },
+ "info": [
+  {
+   "id": "hours",
+   "title": "Opening Hours",
+   "lines": [
+    "19:30 – 03:00, every night.",
+    "Days off are announced on NAVER Maps.",
+    "Before bar hours, we run daytime classes in hand drip, latte art, espresso, cocktails and whisky, among others. (Class inquiries: DM @bar_wdtp on Instagram)"
+   ]
+  },
+  {
+   "id": "story",
+   "title": "About the Room",
+   "lines": [
+    "woodenTAMPER is a place that gives you room to breathe at the end of a long day — a warm, unhurried distance where you can focus on your own time and conversation.",
+    "The room is filled with classic jazz from the 1950s and 60s. Let the night deepen with woodenTAMPER's playlist."
+   ]
+  },
+  {
+   "id": "food-policy",
+   "title": "Food",
+   "lines": [
+    "For food we have cheese oven spaghetti, french fries, nachos, popcorn and more.",
+    "★ You're welcome to bring your own food, or have something delivered ★",
+    "To keep things pleasant for the next table, please go easy on strongly scented food."
+   ]
+  },
+  {
+   "id": "stamps",
+   "title": "Collect Your Stamps",
+   "lines": [
+    "One stamp per drink, one per glass of alcohol.",
+    "Collect six stamps and get ★₩10,000 off★ the bill :)",
+    "Six stamps also earn you [ A Mountain of Popcorn ] on us."
+   ]
+  },
+  {
+   "id": "review",
+   "title": "Review Us, Get Popcorn",
+   "lines": [
+    "Leave a review with your receipt and we'll add a side — [ A Mountain of Popcorn ].",
+    "Pay first, leave your review with that receipt, and it's served right away."
+   ]
+  },
+  {
+   "id": "coffee",
+   "title": "Coffee, All Night",
+   "lines": [
+    "Coffee is available any time we're open :)",
+    "When you order coffee to drink in, you can have a second Americano or tea on the house.",
+    "Takeaway orders don't earn stamps. Decaf available."
+   ]
+  },
+  {
+   "id": "how-to-order-whisky",
+   "title": "How to Order Whisky",
+   "steps": [
+    {
+     "n": "1",
+     "title": "Neat, please",
+     "lines": [
+      "When you want the spirit exactly as it left the cask",
+      "The best way to taste the full aroma and flavour",
+      "Served in a whisky glass"
+     ]
+    },
+    {
+     "n": "2",
+     "title": "On the rocks, please",
+     "lines": [
+      "When you want something easy-going",
+      "The ice softens the aroma and flavour",
+      "Poured over a large cube of ice"
+     ]
+    },
+    {
+     "n": "3",
+     "title": "Highball, please",
+     "lines": [
+      "When you want something easy-going",
+      "Even softer than on the rocks — very easy to drink",
+      "Whisky over ice, topped with plain soda",
+      "You lose some aroma, flavour and texture compared with neat, but nothing beats it when you want something cold and long."
+     ]
+    }
+   ],
+   "note": "Whisky is a distilled spirit, matured for years in oak casks. That slow maturation is what gives each whisky its range of aroma and flavour. Whisky is best not rushed — sip slowly, and the aromas and flavours open up properly."
+  },
+  {
+   "id": "how-to-read",
+   "title": "How to Read This Menu",
+   "lines": [
+    "◆ = about the strength of one shot of soju.",
+    "★ Starred items are our recommendations.",
+    "Prices are in Korean won (₩). Whiskies are priced per 15 ml; a 30 ml price is shown where you can order a double.",
+    "Highballs: choose soda (dry), tonic (bright) or ginger ale (cocktail-like).",
+    "Tasting sets are served neat only. On the rocks is available for single drams only."
+   ]
+  },
+  {
+   "id": "find-us",
+   "title": "Find Us",
+   "lines": [
+    "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul, Korea (1F, #101)",
+    "서울특별시 강서구 강서로29길 11, 1층 101호",
+    "Instagram @bar_wdtp  ·  +82 10-3365-9517",
+    "woodenTAMPER — BAR & Coffee"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "sig-deulkkot",
+   "section": "signature",
+   "name": "Deul-kkot",
+   "korean_name": "들 꽃",
+   "abv": "26%",
+   "glass": "Short",
+   "strength": "◆◆◆◆",
+   "price": 17000,
+   "rec": true,
+   "flag": "Signature",
+   "blurb": "No.1 Seller at woodenTAMPER",
+   "trophy": true,
+   "description": "Bourbon, gin, honey-herb Drambuie, elderflower syrup and lemon — a cocktail with delicate wildflower notes :)",
+   "tags": [
+    "signature",
+    "bourbon",
+    "gin",
+    "floral",
+    "honey",
+    "herbal",
+    "elderflower",
+    "lemon",
+    "best seller",
+    "sweet",
+    "fragrant"
+   ]
+  },
+  {
+   "id": "sig-fruity-paradise",
+   "section": "signature",
+   "name": "Fruity Paradise",
+   "abv": "13%",
+   "glass": "Short",
+   "strength": "◆◆◇",
+   "price": 15000,
+   "rec": true,
+   "flag": "Signature",
+   "description": "Vodka, Kwai Feh lychee liqueur, Malibu coconut rum, orange and lime — drenched in fruit.",
+   "tags": [
+    "signature",
+    "vodka",
+    "lychee",
+    "coconut",
+    "rum",
+    "orange",
+    "lime",
+    "fruity",
+    "sweet",
+    "tropical"
+   ]
+  },
+  {
+   "id": "sig-blush",
+   "section": "signature",
+   "name": "Blush",
+   "abv": "16%",
+   "glass": "Short",
+   "strength": "◆◆◆",
+   "price": 15000,
+   "rec": true,
+   "flag": "Signature",
+   "description": "Tart, sweet and a little bit bitter — just enough to bring colour to your cheeks.",
+   "tags": [
+    "signature",
+    "tart",
+    "sweet",
+    "bitter",
+    "fruity"
+   ]
+  },
+  {
+   "id": "sig-young-rose",
+   "section": "signature",
+   "name": "Young Rose",
+   "abv": "6%",
+   "glass": "Short",
+   "strength": "◆◇",
+   "price": 16000,
+   "rec": true,
+   "flag": "Signature",
+   "description": "X-Rated, limoncello and Aperol: fragrant, sweet, and the colour of a young rose.",
+   "tags": [
+    "signature",
+    "liqueur",
+    "lemon",
+    "aperol",
+    "fragrant",
+    "sweet",
+    "low alcohol"
+   ]
+  },
+  {
+   "id": "sig-honghak",
+   "section": "signature",
+   "name": "Hong-hak",
+   "korean_name": "홍학",
+   "abv": "11%",
+   "glass": "Long",
+   "strength": "◆◆",
+   "price": 16000,
+   "rec": true,
+   "flag": "Signature",
+   "description": "Malibu, rum, lime juice and grenadine — a cocktail that tastes like a beach holiday",
+   "tags": [
+    "signature",
+    "malibu",
+    "coconut",
+    "rum",
+    "lime",
+    "grenadine",
+    "tropical",
+    "sweet",
+    "fruity"
+   ]
+  },
+  {
+   "id": "sig-amber",
+   "section": "signature",
+   "name": "Amber",
+   "abv": "6%",
+   "glass": "Long",
+   "strength": "◆◇",
+   "price": 15000,
+   "rec": true,
+   "flag": "Signature",
+   "description": "Peachtree, white wine and fruit-forward Lillet Blanc — light and easy.",
+   "tags": [
+    "signature",
+    "peach",
+    "wine",
+    "lillet",
+    "light",
+    "fruity",
+    "low alcohol"
+   ]
+  },
+  {
+   "id": "sig-korea-punch",
+   "section": "signature",
+   "name": "Korea Punch",
+   "abv": "4%",
+   "glass": "Long",
+   "strength": "◆◆",
+   "price": 17000,
+   "rec": true,
+   "flag": "Signature",
+   "description": "Coconut (CO), lychee (LI), almond (A): three aromas in one summer glass. Hence [Korea Punch]. Sweet and fragrant.",
+   "tags": [
+    "signature",
+    "coconut",
+    "lychee",
+    "almond",
+    "sweet",
+    "fragrant",
+    "summer"
+   ]
+  },
+  {
+   "id": "sig-lijamong",
+   "section": "signature",
+   "name": "Lija-mong",
+   "korean_name": "리자몽",
+   "abv": "5%",
+   "glass": "Long",
+   "strength": "◆◇",
+   "price": 17000,
+   "rec": true,
+   "flag": "Signature",
+   "blurb": "Tonight's pick is you!! Go, Lija-mong!",
+   "description": "Lychee (ri) meets grapefruit (jamong): tart, fragrant and refreshing in one glass. Hence the name, Lija-mong.",
+   "tags": [
+    "signature",
+    "lychee",
+    "grapefruit",
+    "tart",
+    "fragrant",
+    "refreshing",
+    "fruity"
+   ]
+  },
+  {
+   "id": "sig-botanic-citrus",
+   "section": "signature",
+   "name": "Botanic Citrus",
+   "abv": "9%",
+   "glass": "Long",
+   "strength": "◆◆◆",
+   "price": 17000,
+   "rec": true,
+   "flag": "Signature",
+   "blurb": "A cocktail you drink with your nose.",
+   "description": "Rosemary goes into the shaker; herb, flower and peach meet softly, and lemon closes the glass.",
+   "tags": [
+    "signature",
+    "rosemary",
+    "herbal",
+    "floral",
+    "peach",
+    "lemon",
+    "botanical",
+    "aromatic"
+   ]
+  },
+  {
+   "id": "sig-undead",
+   "section": "signature",
+   "name": "Undead",
+   "abv": "21%",
+   "glass": "Short",
+   "strength": "◆◆◆",
+   "price": 18000,
+   "rec": true,
+   "flag": "Signature",
+   "badge": "New for Q2 2026",
+   "description": "Dark rum and tequila give weight, apricot brandy and lime give edge, cinnamon gives depth: dark and intense.",
+   "tags": [
+    "signature",
+    "dark rum",
+    "tequila",
+    "apricot",
+    "cognac",
+    "lime",
+    "cinnamon",
+    "strong",
+    "spicy",
+    "new"
+   ]
+  },
+  {
+   "id": "sig-creamy-sunset",
+   "section": "signature",
+   "name": "Creamy Sunset",
+   "abv": "4%",
+   "glass": "Hot",
+   "strength": "◆◆",
+   "price": 15000,
+   "rec": true,
+   "flag": "Signature",
+   "blurb": "Warm comfort on a cold night",
+   "description": "Whisky and warm milk with spice — gentle sweetness spreading slowly. A cocktail for a quiet evening.",
+   "tags": [
+    "signature",
+    "whisky",
+    "milk",
+    "cream",
+    "spice",
+    "warm",
+    "hot",
+    "sweet"
+   ]
+  },
+  {
+   "id": "long-cassis-orange",
+   "section": "long",
+   "name": "Cassis Orange",
+   "abv": "2%",
+   "glass": "Long",
+   "strength": "◆",
+   "price": 13000,
+   "description": "Crème de cassis and orange juice — barely tastes like alcohol at all, closer to juice.",
+   "tags": [
+    "long",
+    "cassis",
+    "orange",
+    "sweet",
+    "light",
+    "low alcohol"
+   ]
+  },
+  {
+   "id": "long-malibu-orange-pine",
+   "section": "long",
+   "name": "Malibu Orange / Malibu Pineapple",
+   "abv": "2%",
+   "glass": "Long",
+   "strength": "◆",
+   "price": 13000,
+   "note": "Your choice of orange or pineapple juice.",
+   "description": "As simple as it gets: Malibu rum in orange or pineapple juice. For coconut lovers.",
+   "tags": [
+    "long",
+    "malibu",
+    "coconut",
+    "rum",
+    "orange",
+    "pineapple",
+    "sweet",
+    "low alcohol"
+   ]
+  },
+  {
+   "id": "long-aperol-cooler",
+   "section": "long",
+   "name": "Aperol Cooler",
+   "abv": "5%",
+   "glass": "Long",
+   "strength": "◆◇",
+   "price": 15000,
+   "description": "Aperol, Peachtree, cranberry and orange juice, topped with soda.",
+   "tags": [
+    "long",
+    "aperol",
+    "peach",
+    "cranberry",
+    "orange",
+    "soda",
+    "bitter",
+    "fruity"
+   ]
+  },
+  {
+   "id": "long-boston-cooler",
+   "section": "long",
+   "name": "Boston Cooler",
+   "abv": "11%",
+   "glass": "Long",
+   "strength": "◆◆◇",
+   "price": 15000,
+   "description": "Rum, lemon juice and ginger ale — bright and fizzy.",
+   "tags": [
+    "long",
+    "rum",
+    "lemon",
+    "ginger ale",
+    "fizzy",
+    "refreshing"
+   ]
+  },
+  {
+   "id": "long-irish-boilermaker",
+   "section": "long",
+   "name": "Irish Boilermaker",
+   "abv": "7%",
+   "glass": "Long",
+   "strength": "◆◆◆◆◆",
+   "price": 20000,
+   "blurb": "One glass can knock you over. Careful!",
+   "description": "Guinness stout plus a shot of Jameson — the Irish Boilermaker.",
+   "tags": [
+    "long",
+    "guinness",
+    "stout",
+    "jameson",
+    "whiskey",
+    "beer",
+    "strong"
+   ]
+  },
+  {
+   "id": "long-tropical-lychee",
+   "section": "long",
+   "name": "Tropical Lychee",
+   "abv": "5%",
+   "glass": "Long",
+   "strength": "◆◇",
+   "price": 15000,
+   "description": "Sweet Kwai Feh lychee liqueur, X-Rated and tonic — easy going down.",
+   "tags": [
+    "long",
+    "lychee",
+    "liqueur",
+    "tonic",
+    "sweet",
+    "tropical"
+   ]
+  },
+  {
+   "id": "long-cuba-libre",
+   "section": "long",
+   "name": "Cuba Libre",
+   "abv": "7%",
+   "glass": "Long",
+   "strength": "◆◇",
+   "price": 15000,
+   "description": "Rum, lime juice and cola.",
+   "tags": [
+    "long",
+    "rum",
+    "coke",
+    "cola",
+    "lime",
+    "classic"
+   ]
+  },
+  {
+   "id": "long-dark-n-stormy",
+   "section": "long",
+   "name": "Dark 'n' Stormy",
+   "abv": "7%",
+   "glass": "Long",
+   "strength": "◆◇",
+   "price": 15000,
+   "description": "Dark rum and ginger ale, with a lime garnish.",
+   "tags": [
+    "long",
+    "dark rum",
+    "ginger ale",
+    "lime",
+    "classic",
+    "spicy"
+   ]
+  },
+  {
+   "id": "long-tequila-sunrise",
+   "section": "long",
+   "name": "Tequila Sunrise",
+   "abv": "5%",
+   "glass": "Long",
+   "strength": "◆◇",
+   "price": 14000,
+   "description": "Tequila, orange juice and grenadine — the colour of a sunrise.",
+   "tags": [
+    "long",
+    "tequila",
+    "orange",
+    "grenadine",
+    "sweet",
+    "classic"
+   ]
+  },
+  {
+   "id": "long-sex-on-the-beach",
+   "section": "long",
+   "name": "Sex on the Beach",
+   "abv": "7%",
+   "glass": "Long",
+   "strength": "◆◆",
+   "price": 14000,
+   "description": "Vodka, peach liqueur, cranberry and orange juice.",
+   "tags": [
+    "long",
+    "vodka",
+    "peach",
+    "cranberry",
+    "orange",
+    "fruity",
+    "classic"
+   ]
+  },
+  {
+   "id": "long-peach-crush",
+   "section": "long",
+   "name": "Peach Crush",
+   "abv": "3%",
+   "glass": "Long",
+   "strength": "◆",
+   "price": 15000,
+   "description": "Sweet-sour Peachtree with lemon and cranberry juice.",
+   "tags": [
+    "long",
+    "peach",
+    "lemon",
+    "cranberry",
+    "sweet",
+    "sour",
+    "low alcohol"
+   ]
+  },
+  {
+   "id": "long-peach-coco",
+   "section": "long",
+   "name": "Peach Coco",
+   "abv": "6%",
+   "glass": "Long",
+   "strength": "◆◆",
+   "price": 14000,
+   "description": "Peachtree, Malibu, cranberry and orange juice with soda — fruity and light.",
+   "tags": [
+    "long",
+    "peach",
+    "coconut",
+    "malibu",
+    "cranberry",
+    "orange",
+    "fruity"
+   ]
+  },
+  {
+   "id": "long-long-island",
+   "section": "long",
+   "name": "Long Island Iced Tea",
+   "abv": "13%",
+   "glass": "Long",
+   "strength": "◆◆◆◆◇",
+   "price": 16000,
+   "blurb": "No.2 at woodenTAMPER",
+   "description": "Gin, rum, vodka, tequila, triple sec, lemon juice and cola — tastes and looks like lemon iced tea.",
+   "tags": [
+    "long",
+    "gin",
+    "rum",
+    "vodka",
+    "tequila",
+    "triple sec",
+    "cola",
+    "strong"
+   ]
+  },
+  {
+   "id": "long-mojito",
+   "section": "long",
+   "name": "Mojito",
+   "abv": "7%",
+   "glass": "Long",
+   "strength": "◆◆◇",
+   "price": 17000,
+   "note": "One a day.",
+   "description": "Fresh lime, mint, rum and soda — that Maldives cocktail everyone knows.",
+   "tags": [
+    "long",
+    "rum",
+    "lime",
+    "mint",
+    "soda",
+    "refreshing",
+    "classic"
+   ]
+  },
+  {
+   "id": "long-june-bug",
+   "section": "long",
+   "name": "June Bug",
+   "abv": "4%",
+   "glass": "Long",
+   "strength": "◆◇",
+   "price": 16000,
+   "blurb": "Sweet cocktail No.1",
+   "description": "Midori, banana syrup, Malibu, sweet & sour and pineapple juice.",
+   "tags": [
+    "long",
+    "midori",
+    "melon",
+    "banana",
+    "coconut",
+    "pineapple",
+    "sweet"
+   ]
+  },
+  {
+   "id": "long-gin-fizz",
+   "section": "long",
+   "name": "Gin Fizz",
+   "abv": "8%",
+   "glass": "Long",
+   "strength": "◆◆",
+   "price": 15000,
+   "description": "Herbal gin, lemon juice and soda.",
+   "tags": [
+    "long",
+    "gin",
+    "lemon",
+    "soda",
+    "herbal",
+    "classic"
+   ]
+  },
+  {
+   "id": "long-gin-rickey",
+   "section": "long",
+   "name": "Gin Rickey",
+   "abv": "8%",
+   "glass": "Long",
+   "strength": "◆◆",
+   "price": 16000,
+   "description": "Herbal gin, lime juice and soda.",
+   "tags": [
+    "long",
+    "gin",
+    "lime",
+    "soda",
+    "herbal",
+    "classic"
+   ]
+  },
+  {
+   "id": "long-gin-tonic",
+   "section": "long",
+   "name": "Gin & Tonic",
+   "abv": "7%",
+   "glass": "Long",
+   "strength": "◆◆",
+   "price": 14000,
+   "blurb": "Swap the gin, find your own G&T :)",
+   "description": "Fragrant gin and tonic water — crisp and aromatic.",
+   "note": "Gordon's (₩14,000) / Tanqueray No. Ten (₩16,000). My first glass at a bar is always a gin & tonic :)",
+   "tags": [
+    "long",
+    "gin",
+    "tonic",
+    "classic",
+    "refreshing",
+    "bubbly"
+   ]
+  },
+  {
+   "id": "long-moscow-mule",
+   "section": "long",
+   "name": "Moscow Mule",
+   "abv": "6%",
+   "glass": "Long",
+   "strength": "◆◆◇",
+   "price": 15000,
+   "description": "Vodka, lime juice and ginger ale. Swap the spirit for any of the mules below :)",
+   "note": "Moscow (vodka) ₩15,000 / Mexican (tequila) ₩20,000 / Cuban (rum) ₩15,000 / London (Gordon's gin) ₩15,000 / Kentucky (Wild Turkey) ₩20,000",
+   "tags": [
+    "long",
+    "vodka",
+    "lime",
+    "ginger ale",
+    "classic",
+    "spicy"
+   ]
+  },
+  {
+   "id": "long-jack-and-coke",
+   "section": "long",
+   "name": "Jack & Coke",
+   "glass": "Long",
+   "strength": null,
+   "price": 13000,
+   "description": "Jack Daniel's and cola.",
+   "tags": [
+    "long",
+    "whiskey",
+    "bourbon",
+    "cola",
+    "coke",
+    "classic"
+   ]
+  },
+  {
+   "id": "long-irish-car-bomb",
+   "section": "long",
+   "name": "Irish Car Bomb",
+   "glass": "Long",
+   "strength": null,
+   "price": 20000,
+   "description": "Guinness stout with a shot of Baileys and Jameson dropped in.",
+   "tags": [
+    "long",
+    "guinness",
+    "stout",
+    "baileys",
+    "jameson",
+    "beer",
+    "strong"
+   ]
+  },
+  {
+   "id": "short-gimlet",
+   "section": "short",
+   "name": "Gimlet",
+   "abv": "22%",
+   "glass": "Short",
+   "strength": "◆◆◆◇",
+   "price": 16000,
+   "description": "Gin shaken with lime juice — bright and tart :)",
+   "note": "Gordon's (₩16,000) / Tanqueray No. Ten (₩19,000)",
+   "tags": [
+    "short",
+    "gin",
+    "lime",
+    "tart",
+    "classic",
+    "strong"
+   ]
+  },
+  {
+   "id": "short-daiquiri",
+   "section": "short",
+   "name": "Daiquiri",
+   "abv": "20%",
+   "glass": "Short",
+   "strength": "◆◆◆◇",
+   "price": 16000,
+   "description": "Rum shaken with lime juice — bright and tart :)",
+   "tags": [
+    "short",
+    "rum",
+    "lime",
+    "tart",
+    "classic",
+    "strong"
+   ]
+  },
+  {
+   "id": "short-margarita",
+   "section": "short",
+   "name": "Margarita",
+   "abv": "22%",
+   "glass": "Short",
+   "strength": "◆◆◆◇",
+   "price": 17000,
+   "description": "Tequila, lime and triple sec shaken, salt on the rim.",
+   "tags": [
+    "short",
+    "tequila",
+    "lime",
+    "triple sec",
+    "salty",
+    "classic",
+    "strong"
+   ]
+  },
+  {
+   "id": "short-cosmopolitan",
+   "section": "short",
+   "name": "Cosmopolitan",
+   "abv": "17%",
+   "glass": "Short",
+   "strength": "◆◆◇",
+   "price": 14000,
+   "description": "Vodka, triple sec, lime and cranberry, shaken bright.",
+   "tags": [
+    "short",
+    "vodka",
+    "cranberry",
+    "lime",
+    "fruity",
+    "classic"
+   ]
+  },
+  {
+   "id": "short-sidecar",
+   "section": "short",
+   "name": "Sidecar",
+   "abv": "18%",
+   "glass": "Short",
+   "strength": "◆◆",
+   "price": 19000,
+   "description": "Cognac, triple sec, lemon juice and simple syrup — bright with orange.",
+   "tags": [
+    "short",
+    "cognac",
+    "triple sec",
+    "lemon",
+    "orange",
+    "classic"
+   ]
+  },
+  {
+   "id": "short-dry-martini",
+   "section": "short",
+   "name": "Dry Martini",
+   "abv": "28%",
+   "glass": "Short",
+   "strength": "◆◆◆◆",
+   "price": 17000,
+   "blurb": "The King",
+   "description": "Gin and dry vermouth, stirred. If you don't want a sweet cocktail, order this :)",
+   "tags": [
+    "short",
+    "gin",
+    "vermouth",
+    "dry",
+    "dry martini",
+    "classic",
+    "strong",
+    "stirred"
+   ]
+  },
+  {
+   "id": "short-vesper-martini",
+   "section": "short",
+   "name": "Vesper Martini",
+   "abv": "32%",
+   "glass": "Short",
+   "strength": "◆◆◆◆◆◆◆◇",
+   "price": 17000,
+   "blurb": "Best value in alcohol (one per person)",
+   "description": "Gin, vodka and Lillet Blanc, shaken.",
+   "note": "Made exactly to the recipe James Bond orders in Casino Royale.",
+   "tags": [
+    "short",
+    "gin",
+    "vodka",
+    "lillet",
+    "martini",
+    "strong",
+    "classic"
+   ]
+  },
+  {
+   "id": "short-espresso-martini",
+   "section": "short",
+   "name": "Espresso Martini",
+   "abv": "17%",
+   "glass": "Short",
+   "strength": "◆◆◆◇",
+   "price": 15000,
+   "blurb": "Caffeine and alcohol in one :)",
+   "description": "Vodka, Kahlúa and espresso, martini style. Wake me up!! Fuck me up!!",
+   "tags": [
+    "short",
+    "vodka",
+    "coffee",
+    "espresso",
+    "kahlua",
+    "coffee cocktail",
+    "classic"
+   ]
+  },
+  {
+   "id": "short-valencia",
+   "section": "short",
+   "name": "Valencia",
+   "abv": "12%",
+   "glass": "Short",
+   "strength": "◆◆◇",
+   "price": 14000,
+   "description": "Apricot brandy and orange juice — softly aromatic, all orange.",
+   "tags": [
+    "short",
+    "apricot",
+    "orange",
+    "fruity",
+    "aromatic"
+   ]
+  },
+  {
+   "id": "short-faust",
+   "section": "short",
+   "name": "Faust",
+   "abv": "40%",
+   "glass": "Short",
+   "strength": "◆◆◆◆◆◇",
+   "price": 20000,
+   "flag": "Warning",
+   "blurb": "WARNING — for the confident only!",
+   "description": "75.5% rum, cassis and more white rum: extreme strength, strangely charming.",
+   "tags": [
+    "short",
+    "rum",
+    "cassis",
+    "very strong",
+    "warning",
+    "77"
+   ]
+  },
+  {
+   "id": "short-catharsis",
+   "section": "short",
+   "name": "Catharsis",
+   "abv": "42%",
+   "glass": "Short",
+   "strength": "◆◆◆◆◆◇",
+   "price": 20000,
+   "flag": "Warning",
+   "blurb": "WARNING — for the confident only!",
+   "description": "75.5% rum, amaretto and lime: fierce, sweet and sour. A bewitching glass.",
+   "tags": [
+    "short",
+    "rum",
+    "amaretto",
+    "lime",
+    "very strong",
+    "warning"
+   ]
+  },
+  {
+   "id": "short-ps-i-love-you",
+   "section": "short",
+   "name": "PS. I LOVE YOU ♥",
+   "abv": "16%",
+   "glass": "Short",
+   "strength": "◆◆◇",
+   "price": 17000,
+   "description": "Baileys, dark rum, amaretto, Kahlúa and cream — unabashedly sweet.",
+   "tags": [
+    "short",
+    "baileys",
+    "cream",
+    "coffee",
+    "sweet",
+    "dessert"
+   ]
+  },
+  {
+   "id": "short-okbodan",
+   "section": "short",
+   "name": "Ok-bo-dan",
+   "korean_name": "옥보단",
+   "abv": "5%",
+   "glass": "Short",
+   "strength": "◆",
+   "price": 18000,
+   "description": "Peach, coconut and tart juice — a mouthful of sweet tropical.",
+   "tags": [
+    "short",
+    "peach",
+    "coconut",
+    "tropical",
+    "sweet"
+   ]
+  },
+  {
+   "id": "short-orgasm",
+   "section": "short",
+   "name": "Orgasm",
+   "abv": "15%",
+   "glass": "Short",
+   "strength": "◆◆◆",
+   "price": 18000,
+   "description": "Baileys, apricot amaretto and coffee Kahlúa, shaken sweet.",
+   "tags": [
+    "short",
+    "baileys",
+    "amaretto",
+    "coffee",
+    "sweet",
+    "cream"
+   ]
+  },
+  {
+   "id": "short-baileys-milk",
+   "section": "short",
+   "name": "Baileys Milk",
+   "abv": "5%",
+   "glass": "Short",
+   "strength": "◆",
+   "price": 14000,
+   "blurb": "If you like Kahlúa Milk, try this",
+   "description": "Baileys and milk — sweet and simple. If you like Kahlúa Milk, you'll like this.",
+   "tags": [
+    "short",
+    "baileys",
+    "milk",
+    "sweet",
+    "cream",
+    "low alcohol"
+   ]
+  },
+  {
+   "id": "short-kahlua-milk",
+   "section": "short",
+   "name": "Kahlúa Milk",
+   "abv": "5%",
+   "glass": "Short",
+   "strength": "◆",
+   "price": 14000,
+   "description": "Coffee liqueur and milk. Next, how about a Baileys Milk?",
+   "tags": [
+    "short",
+    "kahlua",
+    "coffee",
+    "milk",
+    "sweet",
+    "low alcohol"
+   ]
+  },
+  {
+   "id": "short-negroni",
+   "section": "short",
+   "name": "Negroni",
+   "abv": "21%",
+   "glass": "Short",
+   "strength": "◆◆◆◇",
+   "price": 16000,
+   "blurb": "Bitter, grown-up, and classic to the core",
+   "description": "Campari, gin, sweet vermouth and orange peel. Tired of sweet cocktails? This bitter one is the answer!!",
+   "tags": [
+    "short",
+    "campari",
+    "gin",
+    "vermouth",
+    "bitter",
+    "classic",
+    "strong"
+   ]
+  },
+  {
+   "id": "short-boulevardier",
+   "section": "short",
+   "name": "Boulevardier",
+   "abv": "20%",
+   "glass": "Short",
+   "strength": "◆◆◆◇",
+   "price": 18000,
+   "blurb": "If you like Negroni, try this",
+   "description": "Campari, bourbon, sweet vermouth and lemon peel — a Negroni with bourbon instead of gin.",
+   "tags": [
+    "short",
+    "campari",
+    "bourbon",
+    "vermouth",
+    "bitter",
+    "classic"
+   ]
+  },
+  {
+   "id": "short-black-russian",
+   "section": "short",
+   "name": "Black Russian",
+   "abv": "22%",
+   "glass": "Short",
+   "strength": "◆◆◆",
+   "price": 13000,
+   "description": "Kahlúa and vodka. Simple, direct, delicious.",
+   "tags": [
+    "short",
+    "kahlua",
+    "vodka",
+    "coffee",
+    "classic",
+    "strong"
+   ]
+  },
+  {
+   "id": "short-brave-bull",
+   "section": "short",
+   "name": "Brave Bull",
+   "abv": "22%",
+   "glass": "Short",
+   "strength": "◆◆◆",
+   "price": 13000,
+   "blurb": "If you like a Black Russian, try this",
+   "description": "A Black Russian with tequila instead of vodka — Brave Bull. For tequila lovers.",
+   "tags": [
+    "short",
+    "kahlua",
+    "tequila",
+    "coffee",
+    "strong"
+   ]
+  },
+  {
+   "id": "short-godfather",
+   "section": "short",
+   "name": "Godfather",
+   "abv": "25%",
+   "glass": "Short",
+   "strength": "◆◆◆◇",
+   "price": 17000,
+   "blurb": "No.3 at woodenTAMPER",
+   "description": "Whisky and amaretto.",
+   "tags": [
+    "short",
+    "whisky",
+    "amaretto",
+    "classic",
+    "strong",
+    "sweet"
+   ]
+  },
+  {
+   "id": "short-godmother",
+   "section": "short",
+   "name": "Godmother",
+   "abv": "25%",
+   "glass": "Short",
+   "strength": "◆◆◆◇",
+   "price": 15000,
+   "blurb": "If you like Godfather, try this",
+   "description": "A Godfather with vodka instead of whisky.",
+   "tags": [
+    "short",
+    "vodka",
+    "amaretto",
+    "sweet",
+    "strong"
+   ]
+  },
+  {
+   "id": "short-french-connection",
+   "section": "short",
+   "name": "French Connection",
+   "abv": "22%",
+   "glass": "Short",
+   "strength": "◆◆◇",
+   "price": 18000,
+   "blurb": "If you like Godfather, try this",
+   "description": "Cognac and amaretto.",
+   "tags": [
+    "short",
+    "cognac",
+    "amaretto",
+    "sweet",
+    "classic"
+   ]
+  },
+  {
+   "id": "short-old-fashioned",
+   "section": "short",
+   "name": "Old Fashioned",
+   "abv": "40%",
+   "glass": "Short",
+   "strength": "◆◆◆",
+   "price": 19000,
+   "blurb": "The classic, by definition",
+   "description": "Wild Turkey and Angostura bitters — the Old Fashioned, exactly as it should be.",
+   "tags": [
+    "short",
+    "bourbon",
+    "whisky",
+    "bitters",
+    "classic",
+    "strong",
+    "stirred"
+   ]
+  },
+  {
+   "id": "short-manhattan",
+   "section": "short",
+   "name": "Manhattan",
+   "abv": "30%",
+   "glass": "Short",
+   "strength": "◆◆◆◇",
+   "price": 20000,
+   "blurb": "The Queen",
+   "description": "Rye, sweet vermouth and Angostura bitters, finished with a maraschino cherry!",
+   "tags": [
+    "short",
+    "rye",
+    "vermouth",
+    "bitters",
+    "classic",
+    "strong",
+    "stirred"
+   ]
+  },
+  {
+   "id": "short-rob-roy",
+   "section": "short",
+   "name": "Rob Roy",
+   "abv": "26%",
+   "glass": "Short",
+   "strength": "◆◆◆◇",
+   "price": 19000,
+   "blurb": "A Manhattan variation",
+   "description": "Scotch, sweet vermouth and Angostura bitters, finished with a maraschino cherry!",
+   "tags": [
+    "short",
+    "scotch",
+    "vermouth",
+    "bitters",
+    "classic",
+    "strong"
+   ]
+  },
+  {
+   "id": "short-rusty-nail",
+   "section": "short",
+   "name": "Rusty Nail",
+   "abv": "27%",
+   "glass": "Short",
+   "strength": "◆◆◆◇",
+   "price": 18000,
+   "blurb": "Charming enough to have regulars of its own",
+   "description": "Old Parr 12 with Drambuie, the honey-herb liqueur.",
+   "tags": [
+    "short",
+    "scotch",
+    "drambuie",
+    "honey",
+    "herbal",
+    "strong",
+    "classic"
+   ]
+  },
+  {
+   "id": "short-whisky-sour",
+   "section": "short",
+   "name": "Whisky Sour",
+   "abv": "30%",
+   "glass": "Short",
+   "strength": "◆◆◆◆",
+   "price": 20000,
+   "blurb": "A bright whisky cocktail? Yes, please.",
+   "description": "Wild Turkey 8 shaken with lemon juice and syrup.",
+   "tags": [
+    "short",
+    "bourbon",
+    "whisky",
+    "lemon",
+    "sour",
+    "strong",
+    "shaken"
+   ]
+  },
+  {
+   "id": "hb-cassis",
+   "section": "highball",
+   "name": "Cassis Highball",
+   "abv": "≈2%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": false,
+   "description": "Highball with crème de cassis",
+   "tags": [
+    "highball",
+    "soda",
+    "cassis",
+    "sweet"
+   ]
+  },
+  {
+   "id": "hb-malibu",
+   "section": "highball",
+   "name": "Malibu Highball",
+   "abv": "≈2%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": false,
+   "description": "Highball with coconut liqueur",
+   "tags": [
+    "highball",
+    "soda",
+    "malibu",
+    "coconut",
+    "sweet"
+   ]
+  },
+  {
+   "id": "hb-peachtree",
+   "section": "highball",
+   "name": "Peachtree Highball",
+   "abv": "≈2%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": false,
+   "description": "Highball with peach liqueur",
+   "tags": [
+    "highball",
+    "soda",
+    "peach",
+    "sweet"
+   ]
+  },
+  {
+   "id": "hb-midori",
+   "section": "highball",
+   "name": "Midori Highball",
+   "abv": "≈2%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": false,
+   "description": "Highball with melon liqueur",
+   "tags": [
+    "highball",
+    "soda",
+    "midori",
+    "melon",
+    "sweet"
+   ]
+  },
+  {
+   "id": "hb-aperol",
+   "section": "highball",
+   "name": "Aperol Highball",
+   "abv": "≈2%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": false,
+   "description": "Highball with Aperol, orange and herbs",
+   "tags": [
+    "highball",
+    "soda",
+    "aperol",
+    "orange",
+    "herbal",
+    "bitter"
+   ]
+  },
+  {
+   "id": "hb-x-rated",
+   "section": "highball",
+   "name": "X-Rated Highball",
+   "abv": "≈2%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": false,
+   "description": "Highball with tropical-fruit X-Rated",
+   "tags": [
+    "highball",
+    "soda",
+    "x-rated",
+    "tropical",
+    "fruity"
+   ]
+  },
+  {
+   "id": "hb-white-port",
+   "section": "highball",
+   "name": "White Port Highball",
+   "abv": "≈3%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": false,
+   "description": "Highball made with Graham's white port",
+   "tags": [
+    "highball",
+    "soda",
+    "port",
+    "wine",
+    "sweet"
+   ]
+  },
+  {
+   "id": "hb-bacardi",
+   "section": "highball",
+   "name": "Bacardí Rum Highball",
+   "abv": "≈4%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": false,
+   "description": "Highball with rum",
+   "tags": [
+    "highball",
+    "soda",
+    "rum",
+    "bacardi"
+   ]
+  },
+  {
+   "id": "hb-vodka",
+   "section": "highball",
+   "name": "Vodka Highball",
+   "abv": "≈4%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": false,
+   "description": "Highball with vodka",
+   "tags": [
+    "highball",
+    "soda",
+    "vodka"
+   ]
+  },
+  {
+   "id": "hb-tequila",
+   "section": "highball",
+   "name": "Tequila Highball",
+   "abv": "≈4%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": false,
+   "description": "Highball with tequila",
+   "tags": [
+    "highball",
+    "soda",
+    "tequila"
+   ]
+  },
+  {
+   "id": "hb-jameson",
+   "section": "highball",
+   "name": "Jameson Highball",
+   "abv": "≈4%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": false,
+   "description": "Highball with Jameson",
+   "tags": [
+    "highball",
+    "soda",
+    "whiskey",
+    "irish"
+   ]
+  },
+  {
+   "id": "hb-jw-black",
+   "section": "highball",
+   "name": "Johnnie Walker Black Highball",
+   "abv": "≈4%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": false,
+   "description": "Highball with Johnnie Walker Black",
+   "tags": [
+    "highball",
+    "soda",
+    "scotch",
+    "whisky",
+    "smoky"
+   ]
+  },
+  {
+   "id": "hb-monkey-shoulder",
+   "section": "highball",
+   "name": "Monkey Shoulder Highball",
+   "abv": "≈4%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": false,
+   "description": "Highball with Monkey Shoulder blended malt",
+   "tags": [
+    "highball",
+    "soda",
+    "scotch",
+    "whisky",
+    "malt"
+   ]
+  },
+  {
+   "id": "hb-old-parr",
+   "section": "highball",
+   "name": "Old Parr Highball",
+   "abv": "≈4%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": false,
+   "description": "Highball with Old Parr blended whisky",
+   "tags": [
+    "highball",
+    "soda",
+    "scotch",
+    "whisky"
+   ]
+  },
+  {
+   "id": "hb-hwayo",
+   "section": "highball",
+   "name": "Hwayo 53 Highball",
+   "abv": "≈8%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": true,
+   "description": "Highball with Hwayo 53, a Korean traditional spirit",
+   "tags": [
+    "highball",
+    "soda",
+    "soju",
+    "korean",
+    "traditional",
+    "rice"
+   ]
+  },
+  {
+   "id": "hb-absinthe",
+   "section": "highball",
+   "name": "Absinthe Highball",
+   "abv": "≈5%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": false,
+   "description": "Absinthe — the drink of Van Gogh — as a highball",
+   "tags": [
+    "highball",
+    "soda",
+    "absinthe",
+    "anise",
+    "strong"
+   ]
+  },
+  {
+   "id": "hb-st-germain",
+   "section": "highball",
+   "name": "St-Germain Highball",
+   "abv": "≈2%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": false,
+   "description": "Elderflower, tropical fruit, peach and citrus",
+   "tags": [
+    "highball",
+    "soda",
+    "elderflower",
+    "tropical",
+    "peach",
+    "citrus",
+    "floral"
+   ]
+  },
+  {
+   "id": "hb-benedictine",
+   "section": "highball",
+   "name": "Bénédictine Highball",
+   "abv": "≈5%",
+   "glass": "Long",
+   "price": 12000,
+   "rec": false,
+   "description": "Honey-sweet herbal Bénédictine highball",
+   "tags": [
+    "highball",
+    "soda",
+    "herbal",
+    "honey",
+    "sweet"
+   ]
+  },
+  {
+   "id": "mk-red-chill",
+   "section": "mocktail",
+   "name": "Red Chill",
+   "abv": "0%",
+   "glass": "Long",
+   "price": 13000,
+   "description": "Hibiscus, orange, tropical fruit and herbs — 4th place, World Signature Battle.",
+   "flag": "Non-alcoholic",
+   "tags": [
+    "mocktail",
+    "non-alcoholic",
+    "zero",
+    "no alcohol",
+    "hibiscus",
+    "orange",
+    "tropical",
+    "herbal",
+    "floral"
+   ]
+  },
+  {
+   "id": "mk-yellow-wheel-fizz",
+   "section": "mocktail",
+   "name": "Yellow Wheel Fizz",
+   "abv": "0%",
+   "glass": "Long",
+   "price": 13000,
+   "description": "Fresh lemon, dry orange bitters and fine-bubbled soda — clean and cooling.",
+   "flag": "Non-alcoholic",
+   "tags": [
+    "mocktail",
+    "non-alcoholic",
+    "zero",
+    "no alcohol",
+    "lemon",
+    "orange",
+    "bitters",
+    "soda",
+    "refreshing"
+   ]
+  },
+  {
+   "id": "mk-shirley-temple",
+   "section": "mocktail",
+   "name": "Shirley Temple",
+   "abv": "0%",
+   "glass": "Long",
+   "price": 13000,
+   "description": "Ginger ale and Grenadine, finished with a lemon garnish.",
+   "flag": "Non-alcoholic",
+   "tags": [
+    "mocktail",
+    "non-alcoholic",
+    "zero",
+    "no alcohol",
+    "ginger ale",
+    "grenadine",
+    "sweet",
+    "classic"
+   ]
+  },
+  {
+   "id": "mk-virgin-mule",
+   "section": "mocktail",
+   "name": "Virgin Mule",
+   "abv": "0%",
+   "glass": "Long",
+   "price": 13000,
+   "description": "A Moscow Mule without the vodka: lime juice and ginger ale only.",
+   "flag": "Non-alcoholic",
+   "tags": [
+    "mocktail",
+    "non-alcoholic",
+    "zero",
+    "no alcohol",
+    "lime",
+    "ginger ale",
+    "spicy",
+    "classic"
+   ]
+  },
+  {
+   "id": "mk-green-tea-breeze",
+   "section": "mocktail",
+   "name": "Green Tea Breeze",
+   "abv": "0%",
+   "glass": "Long",
+   "price": 13000,
+   "description": "The quiet depth of green tea, softened by almond and lifted by passion fruit — cool and calm.",
+   "flag": "Non-alcoholic",
+   "tags": [
+    "mocktail",
+    "non-alcoholic",
+    "zero",
+    "no alcohol",
+    "green tea",
+    "almond",
+    "passion fruit",
+    "calm"
+   ]
+  },
+  {
+   "id": "mk-orange-breeze",
+   "section": "mocktail",
+   "name": "Orange Breeze",
+   "abv": "0%",
+   "glass": "Long",
+   "price": 13000,
+   "description": "Sweet orange, a lift of lime and lemon, and the soft nuttiness of amaretto.",
+   "flag": "Non-alcoholic",
+   "tags": [
+    "mocktail",
+    "non-alcoholic",
+    "zero",
+    "no alcohol",
+    "orange",
+    "lime",
+    "almond",
+    "fruity"
+   ]
+  },
+  {
+   "id": "mk-elderflower-fizz",
+   "section": "mocktail",
+   "name": "Elderflower Fizz",
+   "abv": "0%",
+   "glass": "Long",
+   "price": 13000,
+   "description": "Flowers in bloom, bright lemon, and a bitter tonic finish you'll remember.",
+   "flag": "Non-alcoholic",
+   "tags": [
+    "mocktail",
+    "non-alcoholic",
+    "zero",
+    "no alcohol",
+    "elderflower",
+    "lemon",
+    "tonic",
+    "floral",
+    "bittersweet"
+   ]
+  },
+  {
+   "id": "mk-pine-coco",
+   "section": "mocktail",
+   "name": "Pine Coco",
+   "abv": "0%",
+   "glass": "Long",
+   "price": 13000,
+   "description": "Pineapple, coconut and almond, kept clean by cranberry and lime.",
+   "flag": "Non-alcoholic",
+   "tags": [
+    "mocktail",
+    "non-alcoholic",
+    "zero",
+    "no alcohol",
+    "pineapple",
+    "coconut",
+    "almond",
+    "cranberry",
+    "tropical"
+   ]
+  },
+  {
+   "id": "mk-smoky-pecan-collins",
+   "section": "mocktail",
+   "name": "Smoky Pecan Collins",
+   "abv": "0%",
+   "glass": "Long",
+   "price": 13000,
+   "description": "A dry, nutty afternoon Collins with pecan and a whisper of smoke.",
+   "flag": "Non-alcoholic",
+   "tags": [
+    "mocktail",
+    "non-alcoholic",
+    "zero",
+    "no alcohol",
+    "pecan",
+    "nutty",
+    "smoky",
+    "dry"
+   ]
+  },
+  {
+   "id": "mk-honey-spice-breeze",
+   "section": "mocktail",
+   "name": "Honey Spice Breeze",
+   "abv": "0%",
+   "glass": "Long",
+   "price": 13000,
+   "description": "Vanilla, pumpkin spice and honey — one warm gust in a glass.",
+   "flag": "Non-alcoholic",
+   "tags": [
+    "mocktail",
+    "non-alcoholic",
+    "zero",
+    "no alcohol",
+    "honey",
+    "vanilla",
+    "spice",
+    "pumpkin spice",
+    "sweet"
+   ]
+  },
+  {
+   "id": "mk-jasmine-cloud",
+   "section": "mocktail",
+   "name": "Jasmine Cloud",
+   "abv": "0%",
+   "glass": "Long",
+   "price": 13000,
+   "description": "Faint jasmine under a cloud of soft cream.",
+   "flag": "Non-alcoholic",
+   "tags": [
+    "mocktail",
+    "non-alcoholic",
+    "zero",
+    "no alcohol",
+    "jasmine",
+    "floral",
+    "cream",
+    "soft"
+   ]
+  },
+  {
+   "id": "mk-cinnamon-sunset",
+   "section": "mocktail",
+   "name": "Cinnamon Sunset",
+   "abv": "0%",
+   "glass": "Long",
+   "price": 13000,
+   "description": "Cinnamon sauce, spice and espresso in oat milk — a long, warm finish.",
+   "flag": "Non-alcoholic",
+   "tags": [
+    "mocktail",
+    "non-alcoholic",
+    "zero",
+    "no alcohol",
+    "cinnamon",
+    "coffee",
+    "espresso",
+    "oat milk",
+    "spice"
+   ]
+  },
+  {
+   "id": "cf-americano",
+   "section": "coffee",
+   "name": "Americano",
+   "price": 13000,
+   "price_takeaway": 3500,
+   "description": "Hot or iced, this one never disappoints ♥",
+   "tags": [
+    "coffee",
+    "americano",
+    "hot",
+    "iced",
+    "classic"
+   ]
+  },
+  {
+   "id": "cf-cafe-latte",
+   "section": "coffee",
+   "name": "Café Latte",
+   "price": 13000,
+   "price_takeaway": 5000,
+   "description": "woodenTAMPER is a latte art house — we'll draw you something cute.",
+   "tags": [
+    "coffee",
+    "latte",
+    "milk",
+    "latte art"
+   ]
+  },
+  {
+   "id": "cf-vanilla-latte",
+   "section": "coffee",
+   "name": "Vanilla Latte",
+   "price": 13000,
+   "price_takeaway": 6000,
+   "description": "Sweet latte made with nutty, fragrant DaVinci vanilla syrup ♡",
+   "tags": [
+    "coffee",
+    "latte",
+    "vanilla",
+    "sweet",
+    "milk"
+   ]
+  },
+  {
+   "id": "cf-cream-coffee-black",
+   "section": "coffee",
+   "name": "Cream Coffee — Black (Einspänner)",
+   "price": 13000,
+   "price_takeaway": 7500,
+   "description": "Americano under a cap of sweet cream.",
+   "tags": [
+    "coffee",
+    "cream",
+    "einspanner",
+    "sweet"
+   ]
+  },
+  {
+   "id": "cf-cream-coffee-latte",
+   "section": "coffee",
+   "name": "Cream Coffee — Latte",
+   "price": 13000,
+   "price_takeaway": 8500,
+   "description": "Café latte under a cap of sweet cream.",
+   "tags": [
+    "coffee",
+    "cream",
+    "latte",
+    "sweet"
+   ]
+  },
+  {
+   "id": "cf-hand-drip",
+   "section": "coffee",
+   "name": "Hand Drip",
+   "price": 13000,
+   "price_takeaway": 7000,
+   "description": "Depending on the day, one or several coffees are on offer; tell us what you like.",
+   "tags": [
+    "coffee",
+    "hand drip",
+    "filter",
+    "single origin",
+    "pour over"
+   ]
+  },
+  {
+   "id": "cf-tea",
+   "section": "coffee",
+   "name": "Tea",
+   "price": 13000,
+   "price_takeaway": 4000,
+   "description": "We have a range of teas — just ask if you have a favourite :)",
+   "tags": [
+    "coffee",
+    "tea",
+    "herbal",
+    "earl grey",
+    "oolong",
+    "jasmine",
+    "lavender",
+    "yuzu",
+    "peach"
+   ],
+   "note": "Scarlet (fruit herb) · Organic lavender mint herb · Peach oolong · Organic Earl Grey lavender · Moonlight jasmine green · Organic yuzu peach green"
+  },
+  {
+   "id": "cf-irish-coffee",
+   "section": "coffee",
+   "name": "Irish Coffee",
+   "price": 13000,
+   "price_takeaway": null,
+   "description": "Cream coffee black with Irish whiskey — for when you want both.",
+   "tags": [
+    "coffee",
+    "irish coffee",
+    "whiskey",
+    "cream",
+    "alcohol",
+    "hot"
+   ],
+   "note_detail": "Dine-in only.",
+   "rec": true
+  },
+  {
+   "id": "cf-affogato",
+   "section": "coffee",
+   "name": "Affogato",
+   "price": 13000,
+   "price_takeaway": null,
+   "description": "Espresso poured over ice cream, eaten with a spoon.",
+   "tags": [
+    "coffee",
+    "affogato",
+    "ice cream",
+    "espresso",
+    "dessert"
+   ],
+   "note_detail": "Dine-in only."
+  },
+  {
+   "id": "cf-whisky-affogato",
+   "section": "coffee",
+   "name": "Whisky Affogato",
+   "price": 13000,
+   "price_takeaway": null,
+   "description": "Served with Wild Turkey 8 (other whiskies cost extra).",
+   "tags": [
+    "coffee",
+    "affogato",
+    "whisky",
+    "ice cream",
+    "dessert",
+    "alcohol"
+   ],
+   "note_detail": "Dine-in only."
+  },
+  {
+   "id": "beer-guinness",
+   "section": "beer",
+   "name": "Guinness Draught",
+   "abv": "4.2%",
+   "style": "Stout",
+   "price": 10000,
+   "price_label": "440 ml",
+   "origin": "Ireland",
+   "image": "assets/img/beer-guinness.jpg",
+   "description": "Aroma — roasted malt, roasted coffee, dark chocolate. Palate — roasted coffee, cacao. Finish — long, smooth.",
+   "note": "The world's best-selling stout.",
+   "tags": [
+    "beer",
+    "stout",
+    "dark",
+    "coffee",
+    "roasted",
+    "ireland"
+   ]
+  },
+  {
+   "id": "beer-sapporo",
+   "section": "beer",
+   "name": "Sapporo",
+   "abv": "5%",
+   "style": "Lager",
+   "price": 10000,
+   "price_label": "can 500 ml",
+   "origin": "Japan",
+   "image": "assets/img/beer-sapporo.jpg",
+   "description": "Aroma — grain. Palate — light and crisp, grain sweetness, a touch of hop. Finish — clean.",
+   "tags": [
+    "beer",
+    "lager",
+    "crisp",
+    "japan"
+   ]
+  },
+  {
+   "id": "wine-19crimes",
+   "section": "wine",
+   "name": "19 Crimes Uprising Red",
+   "origin": "Australia (South Eastern Australia)",
+   "grapes": "Shiraz, Merlot, Cabernet Sauvignon",
+   "abv": "15%",
+   "style": "Red wine",
+   "price": 65000,
+   "price_label": "bottle 750 ml",
+   "blurb": "our house pick ;)",
+   "description": "Aroma — rum, raspberry, blackberry, mocha, caramel, liquorice. Palate — generous, toffee, cinnamon, sweet spice. Finish — vanilla, chocolate, tobacco.",
+   "note": "Aged 30 days in rum barrels, then in French and American oak. Sweet spice from the rum barrels carries through; soft and rounded overall.",
+   "rating": "Body ★★★★  Tannin ★★★  Sweetness ★★  Acidity ★★★",
+   "image": "assets/img/wine-19crimes.jpg",
+   "tags": [
+    "wine",
+    "red",
+    "shiraz merlot cabernet sauvignon",
+    "australia (south eastern australia)"
+   ]
+  },
+  {
+   "id": "wine-submission",
+   "section": "wine",
+   "name": "Submission Cabernet Sauvignon",
+   "origin": "USA (Napa Valley)",
+   "grapes": "Cabernet Sauvignon, Merlot, Malbec",
+   "abv": "14.5%",
+   "style": "Red wine",
+   "price": 62000,
+   "price_label": "bottle 750 ml",
+   "blurb": "Everyone likes this one",
+   "description": "Aroma — dark red fruit, vanilla, oak, graphite, black cherry, blackcurrant, cedar. Palate — cherry, vanilla, chocolate, spice.",
+   "note": "Full and creamy, generous fruit, and a smooth finish.",
+   "rating": "Body ★★★★★  Tannin ★★★  Sweetness ★★  Acidity ★★★",
+   "image": "assets/img/wine-submission.jpg",
+   "tags": [
+    "wine",
+    "red",
+    "cabernet sauvignon merlot malbec",
+    "usa (napa valley)"
+   ]
+  },
+  {
+   "id": "wine-elephant",
+   "section": "wine",
+   "name": "Elephant in the Room Pinot Noir",
+   "origin": "Australia (South Australia)",
+   "grapes": "Pinot Noir",
+   "abv": "14%",
+   "style": "Red wine",
+   "price": 65000,
+   "price_label": "bottle 750 ml",
+   "blurb": "\" my wife's favourite ;) \"",
+   "description": "Aroma — cherry, vanilla, chocolate. Palate — strawberry, fruit jam, plum. Finish — oak, blackberry.",
+   "note": null,
+   "rating": "Body ★★★  Tannin ★★  Sweetness ★★  Acidity ★★★★  [ Vivino 3.6 ]",
+   "image": "assets/img/wine-elephant.jpg",
+   "tags": [
+    "wine",
+    "red",
+    "pinot noir",
+    "australia (south australia)"
+   ]
+  },
+  {
+   "id": "wine-twohands",
+   "section": "wine",
+   "name": "Two Hands Blue Sky",
+   "origin": "McLaren Vale, Australia",
+   "grapes": "Shiraz 100%",
+   "abv": "14.5%",
+   "style": "Red wine",
+   "price": 85000,
+   "price_label": "bottle 750 ml",
+   "blurb": null,
+   "description": "Aroma — blackberry, plum, vanilla, oak. Palate — plum, blackberry, pepper, spice. Finish — oak, faint herb, smoke.",
+   "note": null,
+   "rating": "Body ★★★★  Tannin ★★★  Sweetness ★  Acidity ★★★  [ Vivino 3.6 ]",
+   "image": "assets/img/wine-twohands.jpg",
+   "tags": [
+    "wine",
+    "red",
+    "shiraz 100%",
+    "mclaren vale, australia"
+   ]
+  },
+  {
+   "id": "wine-wakefield",
+   "section": "wine",
+   "name": "Wakefield Reserve Parcel Shiraz",
+   "origin": "Australia (Limestone Coast & Clare Valley)",
+   "grapes": "Shiraz",
+   "abv": "14.5%",
+   "style": "Red wine",
+   "price": 58000,
+   "price_label": "bottle 750 ml",
+   "blurb": null,
+   "description": "Aroma — black plum, redcurrant, cherry, faint oak spice. Palate — raspberry, blackberry, ripe jam, liquorice, generous fruit. Finish — violet and fresh acidity, soft and long.",
+   "note": null,
+   "rating": "Body ★★★★  Tannin ★★★  Sweetness ★  Acidity ★★★★",
+   "image": "assets/img/wine-wakefield.jpg",
+   "tags": [
+    "wine",
+    "red",
+    "shiraz",
+    "australia (limestone coast & clare valley)"
+   ]
+  },
+  {
+   "id": "wine-alamos",
+   "section": "wine",
+   "name": "Alamos Malbec 2024",
+   "origin": "Argentina (Mendoza)",
+   "grapes": "Malbec",
+   "abv": "13%",
+   "style": "Red wine",
+   "price": 65000,
+   "price_label": "bottle",
+   "blurb": null,
+   "description": "Aroma — blackberry, dark cherry, white pepper, chocolate, blackcurrant, sweet tea leaf, shaved chocolate. Palate — floral, liquorice, plum, blackberry, soft, balanced tannin.",
+   "note": "Medium body, soft tannin, plenty of fruit, medium finish.",
+   "rating": "Body ★★★  Tannin ★★★  Sweetness ★  Acidity ★★  [ Vivino 3.8 ]",
+   "image": "assets/img/wine-alamos.jpg",
+   "tags": [
+    "wine",
+    "red",
+    "malbec",
+    "argentina (mendoza)"
+   ]
+  },
+  {
+   "id": "wine-dondavid",
+   "section": "wine",
+   "name": "Don David Reserve Malbec",
+   "origin": "Argentina (El Esteco)",
+   "grapes": "Malbec",
+   "abv": "12%",
+   "style": "Red wine",
+   "price": 56000,
+   "price_label": "bottle",
+   "blurb": null,
+   "description": "Aroma — plum jam, raisin, chocolate, faint oak. Palate — ripe dark fruit, gentle sweetness, round tannin. Finish — oak and chocolate linger softly, long.",
+   "note": null,
+   "rating": "Body ★★★★  Tannin ★★★  Sweetness ★★  Acidity ★★★",
+   "image": "assets/img/wine-dondavid.jpg",
+   "tags": [
+    "wine",
+    "red",
+    "malbec",
+    "argentina (el esteco)"
+   ]
+  },
+  {
+   "id": "wine-conosur",
+   "section": "wine",
+   "name": "Cono Sur Gran Reserva Syrah",
+   "origin": "Chile (San Antonio Valley)",
+   "grapes": "Syrah 100%",
+   "abv": "14.5%",
+   "style": "Red wine",
+   "price": 65000,
+   "price_label": "bottle",
+   "blurb": null,
+   "description": "Aroma — blackberry, plum, pepper, violet. Palate — dark fruit, cherry, dark chocolate, oak, spice. Finish — smoke, dark chocolate, weighty and smooth.",
+   "note": null,
+   "rating": "Body ★★★★  Tannin ★★★★  Sweetness ★  Acidity ★★★  [ Vivino 3.8 ]",
+   "image": "assets/img/wine-conosur.jpg",
+   "tags": [
+    "wine",
+    "red",
+    "syrah 100%",
+    "chile (san antonio valley)"
+   ]
+  },
+  {
+   "id": "wine-saintcosme",
+   "section": "wine",
+   "name": "Saint Cosme Côtes-du-Rhône",
+   "origin": "France (Côtes-du-Rhône)",
+   "grapes": "Syrah",
+   "abv": "14.5%",
+   "style": "Red wine",
+   "price": 61000,
+   "price_label": "bottle",
+   "blurb": null,
+   "description": "Aroma — strawberry compote, lilac, black pepper, faint herb. Palate — dark fruit, liquorice, spice, soft tannin. Finish — dry, with herb and pepper lingering.",
+   "note": null,
+   "rating": "Body ★★★  Tannin ★★★  Sweetness ★  Acidity ★★★",
+   "image": "assets/img/wine-saintcosme.jpg",
+   "tags": [
+    "wine",
+    "red",
+    "syrah",
+    "france (côtes-du-rhône)"
+   ]
+  },
+  {
+   "id": "wine-kungfugirl",
+   "section": "wine",
+   "name": "Kung Fu Girl Riesling",
+   "origin": "USA (Columbia Valley, Washington)",
+   "grapes": "Riesling",
+   "abv": "12%",
+   "style": "White wine",
+   "price": 55000,
+   "price_label": "bottle",
+   "blurb": null,
+   "description": "Aroma — dried apricot, honey, lime, orange peel, peach. Palate — bright acidity balanced by gentle sweetness. Finish — long, with plenty of minerality.",
+   "note": null,
+   "rating": "Body ★★  Tannin ★  Sweetness ★★  Acidity ★★★★",
+   "image": "assets/img/wine-kungfugirl.jpg",
+   "tags": [
+    "wine",
+    "white",
+    "riesling",
+    "usa (columbia valley, washington)"
+   ]
+  },
+  {
+   "id": "wine-stonebay",
+   "section": "wine",
+   "name": "Stone Bay Sauvignon Blanc",
+   "origin": "New Zealand (Marlborough)",
+   "grapes": "Sauvignon Blanc",
+   "abv": "12.5%",
+   "style": "White wine",
+   "price": 61000,
+   "price_label": "bottle",
+   "blurb": null,
+   "description": "Aroma — herb, hay, lemon, citrus. Palate — fresh, green grape, green apple, grass. Finish — soft, refreshing, clean.",
+   "note": null,
+   "rating": "Body ★★★  Tannin ★  Sweetness ★  Acidity ★★★★",
+   "image": "assets/img/wine-stonebay.jpg",
+   "tags": [
+    "wine",
+    "white",
+    "sauvignon blanc",
+    "new zealand (marlborough)"
+   ]
+  },
+  {
+   "id": "set-starter",
+   "section": "tasting_set",
+   "name": "Starter Set",
+   "price": 26000,
+   "price_label": "3 drams",
+   "description": "Three soft, well-balanced whiskies — 15 ml each",
+   "pours": [
+    "Glenmorangie 12 The Original",
+    "Glenfiddich 15",
+    "Macallan 12 Double Cask"
+   ],
+   "tags": [
+    "tasting",
+    "starter",
+    "smooth",
+    "sweet",
+    "beginner"
+   ]
+  },
+  {
+   "id": "set-peat",
+   "section": "tasting_set",
+   "name": "Peat Set",
+   "price": 28000,
+   "price_label": "3 drams",
+   "description": "Smoky whiskies, stepped from gentle to bold — 15 ml each",
+   "pours": [
+    "Ardbeg 10",
+    "Laphroaig Quarter Cask",
+    "Kilchoman Sanaig"
+   ],
+   "tags": [
+    "tasting",
+    "peat",
+    "smoky",
+    "islay"
+   ]
+  },
+  {
+   "id": "set-sherry",
+   "section": "tasting_set",
+   "name": "Sherry Set",
+   "price": 29000,
+   "price_label": "3 drams",
+   "description": "Sweet, deep sherry-cask character — 15 ml each",
+   "pours": [
+    "Macallan 12 Double Cask",
+    "GlenAllachie 12",
+    "Dalmore 12"
+   ],
+   "tags": [
+    "tasting",
+    "sherry",
+    "sweet",
+    "rich"
+   ]
+  },
+  {
+   "id": "set-peat-sherry",
+   "section": "tasting_set",
+   "name": "Peat & Sherry Set",
+   "price": 28000,
+   "price_label": "3 drams",
+   "description": "Peat and sherry together — 15 ml each",
+   "pours": [
+    "Highland Park 12",
+    "Benromach 10",
+    "Kilchoman Sanaig"
+   ],
+   "tags": [
+    "tasting",
+    "peat",
+    "sherry",
+    "smoky",
+    "sweet"
+   ]
+  },
+  {
+   "id": "set-japanese",
+   "section": "tasting_set",
+   "name": "Japanese Whisky Set",
+   "price": 35000,
+   "price_label": "2 drams",
+   "description": "Hibiki, soft and rich; Hakushu, forest-bitter — 15 ml each",
+   "pours": [
+    "Hibiki Blender's Choice",
+    "Hakushu Japanese Forest Bittersweet"
+   ],
+   "tags": [
+    "tasting",
+    "japanese",
+    "hibiki",
+    "hakushu"
+   ]
+  },
+  {
+   "id": "w-royal-salute-21",
+   "section": "blended",
+   "name": "Royal Salute 21",
+   "abv": "40%",
+   "style": "Blended whisky",
+   "price": 40000,
+   "rec": true,
+   "origin": "(Strathisla and others)",
+   "description": "Nose & palate: flowers, vanilla, pear, cherry, melon, smoke, hazelnut, oak.",
+   "tags": [
+    "whisky",
+    "blended",
+    "scotch",
+    "sherry",
+    "smoky",
+    "floral",
+    "nutty",
+    "luxury"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-old-parr-12",
+   "section": "blended",
+   "name": "Old Parr 12",
+   "abv": "40%",
+   "style": "Blended whisky",
+   "price": 13000,
+   "origin": "(Cragganmore and others)",
+   "description": "Nose & palate: oak, sherry, cinnamon, herb, toffee, nuts, caramel, smoke, fruit, spice.",
+   "tags": [
+    "whisky",
+    "blended",
+    "scotch",
+    "sherry",
+    "toffee",
+    "smoky",
+    "spice"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-jw-blue",
+   "section": "blended",
+   "name": "Johnnie Walker Blue Label",
+   "abv": "40%",
+   "style": "Blended whisky",
+   "price": 50000,
+   "rec": true,
+   "blurb": "A masterpiece of premium whisky",
+   "description": "Nose & palate: raisin, smoke, dark chocolate, hazelnut, honey, rose, sherry, orange, black pepper.",
+   "tags": [
+    "whisky",
+    "blended",
+    "scotch",
+    "smoky",
+    "sherry",
+    "honey",
+    "luxury",
+    "smoke"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-jw-black-12",
+   "section": "blended",
+   "name": "Johnnie Walker Black Label 12",
+   "abv": "40%",
+   "style": "Blended whisky",
+   "price": 13000,
+   "origin": "(Talisker, Caol Ila, Glendullan and others)",
+   "description": "Nose & palate: smoke, white pepper, citrus, toffee, malt, vanilla, fruit.",
+   "tags": [
+    "whisky",
+    "blended",
+    "scotch",
+    "smoky",
+    "pepper",
+    "toffee"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-jw-green-15",
+   "section": "blended",
+   "name": "Johnnie Walker Green Label 15",
+   "abv": "43%",
+   "style": "Blended malt whisky",
+   "price": 16000,
+   "description": "Nose & palate: grass, wood, smoke, pepper, vanilla, fruit, espresso, cereal, chocolate, spice.",
+   "tags": [
+    "whisky",
+    "blended malt",
+    "scotch",
+    "smoky",
+    "grassy",
+    "espresso"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-monkey-shoulder",
+   "section": "blended",
+   "name": "Monkey Shoulder",
+   "abv": "40%",
+   "style": "Blended malt whisky",
+   "price": 13000,
+   "origin": "Speyside (Balvenie, Glenfiddich, Kininvie)",
+   "description": "Nose & palate: cocoa, malt, vanilla, star anise, clove, butterscotch, honey, apple.",
+   "tags": [
+    "whisky",
+    "blended malt",
+    "scotch",
+    "speyside",
+    "vanilla",
+    "honey",
+    "smooth"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-macnairs-lum-reek-10",
+   "section": "blended",
+   "name": "MacNair's Lum Reek 10 Peated CS",
+   "abv": "55.4%",
+   "style": "Blended malt whisky",
+   "price": 19000,
+   "note": "Billy Walker's masterpiece: top single malts from Islay, Highland and Speyside, finished in sherry, wine barrique and virgin oak.",
+   "description": "Nose & palate: honey, vanilla, smoke, cinnamon, ginger, dark chocolate, citrus, spice.",
+   "tags": [
+    "whisky",
+    "blended malt",
+    "scotch",
+    "peat",
+    "smoky",
+    "sherry",
+    "cask strength"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-glenfiddich-15",
+   "section": "single_malt",
+   "name": "Glenfiddich 15",
+   "abv": "40%",
+   "style": "Single malt whisky",
+   "price": 19000,
+   "price_30": null,
+   "origin": "Speyside / bourbon cask, Portuguese sherry, virgin oak, solera",
+   "description": "Nose & palate: sherry, citrus, raisin, fruit cake, spice, sweet.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-glenfiddich-18",
+   "section": "single_malt",
+   "name": "Glenfiddich 18",
+   "abv": "40%",
+   "style": "Single malt whisky",
+   "price": 32000,
+   "price_30": null,
+   "origin": "Speyside / Oloroso sherry cask, bourbon cask",
+   "description": "Nose & palate: dried apricot, cinnamon, toffee, ginger, grapefruit peel, fruit, rich.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-macallan-12-double-cask",
+   "section": "single_malt",
+   "name": "Macallan 12 Double Cask",
+   "abv": "40%",
+   "style": "Single malt whisky",
+   "price": 17000,
+   "price_30": null,
+   "origin": "Speyside / European & American sherry oak",
+   "description": "Nose & palate: vanilla, butter, apple, orange, toffee, raisin, citrus, caramel; sweet, warm oak finish.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch",
+    "macallan"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-balvenie-12-doublewood",
+   "section": "single_malt",
+   "name": "Balvenie 12 DoubleWood",
+   "abv": "40%",
+   "style": "Single malt whisky",
+   "price": 17000,
+   "price_30": null,
+   "origin": "Speyside / Oloroso sherry cask",
+   "description": "Nose & palate: spice, nuts, honey, bourbon, vanilla, nutmeg, cinnamon, sweet, good body.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-glenallachie-12",
+   "section": "single_malt",
+   "name": "GlenAllachie 12",
+   "abv": "46%",
+   "style": "Single malt whisky",
+   "price": 18000,
+   "price_30": null,
+   "origin": "Speyside / Pedro Ximénez & Oloroso sherry casks",
+   "description": "Nose & palate: fried banana, fresh-cut oak, almond, stem ginger, butter vanilla, fruit.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-glenallachie-15",
+   "section": "single_malt",
+   "name": "GlenAllachie 15",
+   "abv": "46%",
+   "style": "Single malt whisky",
+   "price": 28000,
+   "price_30": null,
+   "origin": "Speyside / Pedro Ximénez & Oloroso sherry casks",
+   "description": "Nose & palate: walnut, raisin, ginger, coffee, Turkish delight.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-glen-grant-15",
+   "section": "single_malt",
+   "name": "Glen Grant 15 Batch Strength 1st Edition",
+   "abv": "50%",
+   "style": "Single malt whisky",
+   "price": 20000,
+   "price_30": null,
+   "origin": "Speyside",
+   "description": "Nose & palate: fruit, vanilla, oak, lemon meringue, biscuit, brown sugar, banana chip, dried apricot, citrus, ginger, peach, apple, spice.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-benriach-12",
+   "section": "single_malt",
+   "name": "Benriach 12",
+   "abv": "46%",
+   "style": "Single malt whisky",
+   "price": 17000,
+   "price_30": null,
+   "origin": "Speyside / sherry, bourbon and port casks",
+   "description": "Nose & palate: rich maple honey, cocoa, maraschino cherry, roasted orange, hazelnut, spiced mocha.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-aberlour-12",
+   "section": "single_malt",
+   "name": "Aberlour 12",
+   "abv": "40%",
+   "style": "Single malt whisky",
+   "price": 15000,
+   "price_30": null,
+   "origin": "Speyside / sherry cask",
+   "description": "Nose & palate: honey, pear, vanilla toffee, citrus, bright orange, red apple, liquorice, cinnamon, almond, soft.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-aberlour-abunadh",
+   "section": "single_malt",
+   "name": "Aberlour A'bunadh Cask Strength",
+   "abv": "61.2%",
+   "style": "Single malt whisky",
+   "price": 25000,
+   "price_30": null,
+   "origin": "Speyside / Oloroso sherry cask",
+   "description": "Nose & palate: stewed orange, butter, caramel, spice, dried fruit, sherry, marmalade, gingerbread, pepper, raisin, cocoa powder, long finish.",
+   "rec": true,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch",
+    "cask strength"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-benromach-10",
+   "section": "single_malt",
+   "name": "Benromach 10",
+   "abv": "43%",
+   "style": "Single malt whisky",
+   "price": 16000,
+   "price_30": null,
+   "origin": "Speyside / first-fill bourbon & sherry casks / peat & sherry",
+   "description": "Nose & palate: sweet, butter, green apple, toffee, smoke, spice, cardamom, fruit-and-spice finish.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-benromach-2014-cs",
+   "section": "single_malt",
+   "name": "Benromach 2014 CS Batch 03",
+   "abv": "60.6%",
+   "style": "Single malt whisky",
+   "price": 26000,
+   "price_30": null,
+   "origin": "Speyside / peat & sherry",
+   "description": "Nose & palate: rich sherry, cinnamon, orange, stewed fruit, long finish, sweetness, smoke.",
+   "rec": true,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch",
+    "cask strength"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-dalmore-12",
+   "section": "single_malt",
+   "name": "Dalmore 12",
+   "abv": "40%",
+   "style": "Single malt whisky",
+   "price": 17000,
+   "price_30": null,
+   "origin": "Highland / 9 years bourbon, 3 years sherry",
+   "description": "Nose & palate: spice, tropical fruit, chocolate, vanilla, sherry, roasted coffee, smoke.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-dalmore-15",
+   "section": "single_malt",
+   "name": "Dalmore 15",
+   "abv": "40%",
+   "style": "Single malt whisky",
+   "price": 33000,
+   "price_30": null,
+   "origin": "Highland / Matusalem, Apostoles and Amoroso sherry casks",
+   "description": "Nose & palate: winter spice, orange zest, chocolate, sherry, curaçao, star anise, smoky espresso.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-glenmorangie-12-original",
+   "section": "single_malt",
+   "name": "Glenmorangie 12 The Original",
+   "abv": "40%",
+   "style": "Single malt whisky",
+   "price": 16000,
+   "price_30": null,
+   "origin": "Highland / bourbon cask",
+   "description": "Nose & palate: citrus, orange, ripe peach, vanilla, flowers, honey, fruit, almond, maple syrup, long finish.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-glenmorangie-15-lasanta",
+   "section": "single_malt",
+   "name": "Glenmorangie 15 Lasanta",
+   "abv": "43%",
+   "style": "Single malt whisky",
+   "price": 19000,
+   "price_30": null,
+   "origin": "Highland / bourbon cask, Oloroso sherry cask",
+   "description": "Nose & palate: nuts, fruit, perfume, cinnamon, clove, dark chocolate, orange marmalade; long finish.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-glenmorangie-14-quinta-ruban",
+   "section": "single_malt",
+   "name": "Glenmorangie 14 Quinta Ruban",
+   "abv": "46%",
+   "style": "Single malt whisky",
+   "price": 19000,
+   "price_30": null,
+   "origin": "Highland / ruby port cask finish",
+   "description": "Nose & palate: fruit, roasted almond, raisin, stewed berries.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-glenmorangie-16-nectar",
+   "section": "single_malt",
+   "name": "Glenmorangie 16 Nectar",
+   "abv": "46%",
+   "style": "Single malt whisky",
+   "price": 21000,
+   "price_30": null,
+   "origin": "Highland / Sauternes, Rivesaltes, Muscat and Tokaji casks",
+   "description": "Nose & palate: brioche, roasted apricot, vanilla pudding, almond, herb, raisin, roasted chestnut, nutmeg, baked bread, honeycomb, lemon peel, oak.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-glendronach-12",
+   "section": "single_malt",
+   "name": "GlenDronach 12",
+   "abv": "43%",
+   "style": "Single malt whisky",
+   "price": 17000,
+   "price_30": null,
+   "origin": "Highland / Oloroso & Pedro Ximénez casks",
+   "description": "Nose & palate: raisin, cinnamon, caramel sugar, fruit, buttery, smoky toffee.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-royal-brackla-12",
+   "section": "single_malt",
+   "name": "Royal Brackla 12",
+   "abv": "46%",
+   "style": "Single malt whisky",
+   "price": 15000,
+   "price_30": null,
+   "origin": "Highland / Oloroso sherry cask finish",
+   "description": "Nose & palate: cherry, raisin, dark chocolate, peach, caramel, cinnamon.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-glenfarclas-105",
+   "section": "single_malt",
+   "name": "Glenfarclas 105 Cask Strength",
+   "abv": "60%",
+   "style": "Single malt whisky",
+   "price": 17000,
+   "price_30": null,
+   "origin": "Highland / sherry cask",
+   "description": "Nose & palate: oak, apple, toffee, fruit, sherry, spice.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch",
+    "cask strength"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-glenfarclas-12",
+   "section": "single_malt",
+   "name": "Glenfarclas 12",
+   "abv": "43%",
+   "style": "Single malt whisky",
+   "price": 16000,
+   "price_30": null,
+   "origin": "Highland / 100% Oloroso sherry cask",
+   "description": "Nose & palate: cinnamon, plum, fig, orange, vanilla, raisin, apple, honey, cherry, chocolate, caramel, spice.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-glenfarclas-heritage",
+   "section": "single_malt",
+   "name": "Glenfarclas Heritage",
+   "abv": "40%",
+   "style": "Single malt whisky",
+   "price": 13000,
+   "price_30": null,
+   "origin": "Highland / bourbon and sherry casks",
+   "description": "Nose & palate: nuts, flowers, sherry, orange, spice, vanilla, peach, apple, sweet, clean.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-glenfarclas-12-cs-b5",
+   "section": "single_malt",
+   "name": "Glenfarclas 12 Cask Strength Batch 5",
+   "abv": "59.6%",
+   "style": "Single malt whisky",
+   "price": 17000,
+   "price_30": 34000,
+   "origin": "Highland / Japan exclusive — only 3,600 bottles",
+   "description": "Nose & palate: ripe fruit, chocolate, raisin, tangerine, coffee, sherry oak, cinnamon, apple, pepper.",
+   "rec": true,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch",
+    "cask strength"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-aberfeldy-16",
+   "section": "single_malt",
+   "name": "Aberfeldy 16",
+   "abv": "40%",
+   "style": "Single malt whisky",
+   "price": 18000,
+   "price_30": null,
+   "origin": "Highland / bourbon cask, Oloroso sherry cask",
+   "description": "Nose & palate: sherry, spice, clove, orange, citrus, honey, raisin, dark chocolate, oak, vanilla, tropical fruit.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-highland-park-12",
+   "section": "single_malt",
+   "name": "Highland Park 12",
+   "abv": "40%",
+   "style": "Single malt whisky",
+   "price": 16000,
+   "price_30": null,
+   "origin": "Orkney Islands / peat & sherry",
+   "description": "Nose & palate: smoky, honey, fruit, malt, long finish, well balanced.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch",
+    "peat"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-oban-14",
+   "section": "single_malt",
+   "name": "Oban 14",
+   "abv": "43%",
+   "style": "Single malt whisky",
+   "price": 18000,
+   "price_30": null,
+   "origin": "Highland / bourbon cask",
+   "description": "Nose & palate: marmalade, pear, nuts, fig, honey, salt, smoke, complex.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-arran-sherry-cask",
+   "section": "single_malt",
+   "name": "Arran Sherry Cask Strength",
+   "abv": "55.8%",
+   "style": "Single malt whisky",
+   "price": 17000,
+   "price_30": null,
+   "origin": "Isle of Arran, Lochranza",
+   "description": "Nose & palate: toffee, chocolate, raisin, tangerine, cherry, fig, dark chocolate, hazelnut (natural colour, non-chill filtered).",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch",
+    "cask strength"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-arran-port-cask",
+   "section": "single_malt",
+   "name": "Arran Port Cask Finish",
+   "abv": "50%",
+   "style": "Single malt whisky",
+   "price": 22000,
+   "price_30": null,
+   "origin": "Isle of Arran, Lochranza",
+   "description": "Nose & palate: cinnamon, baked apple, caramel, dried fruit, vanilla, honey, citrus, nuts, chocolate, cherry, spice, orange, a bitter edge.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-kilchoman-sanaig",
+   "section": "single_malt",
+   "name": "Kilchoman Sanaig",
+   "abv": "46%",
+   "style": "Single malt whisky",
+   "price": 19000,
+   "price_30": null,
+   "origin": "Islay / peat & sherry",
+   "description": "Nose & palate: dark chocolate, raisin, red berries, peat, pepper, toffee (natural colour, non-chill filtered).",
+   "rec": true,
+   "blurb": "★ My NO.1",
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch",
+    "peat"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-ardbeg-10",
+   "section": "single_malt",
+   "name": "Ardbeg 10",
+   "abv": "46%",
+   "style": "Single malt whisky",
+   "price": 17000,
+   "price_30": null,
+   "origin": "Islay / bourbon cask / peated",
+   "description": "Nose & palate: vanilla, citrus, lemon, lime, smoke, sea-salt caramel, balanced (non-chill filtered).",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch",
+    "peat"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-ardbeg-corryvreckan",
+   "section": "single_malt",
+   "name": "Ardbeg Corryvreckan",
+   "abv": "57.1%",
+   "style": "Single malt whisky",
+   "price": 30000,
+   "price_30": null,
+   "origin": "Islay / bourbon cask / peated",
+   "description": "Nose & palate: heavy peat, dark chocolate, roasted meat, spice, vanilla, sea salt, oily, pepper, chilli, caramel, charred oak.",
+   "rec": true,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch",
+    "peat"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-laphroaig-quarter-cask",
+   "section": "single_malt",
+   "name": "Laphroaig Quarter Cask",
+   "abv": "48%",
+   "style": "Single malt whisky",
+   "price": 16000,
+   "price_30": null,
+   "origin": "Islay / peated / last 7 months in quarter casks",
+   "description": "Nose & palate: oily, buttery, toffee, nuts, rum, sweet, cereal, cola syrup, a medium finish, fruit, custard, cigar smoke.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch",
+    "peat"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-lagavulin-16",
+   "section": "single_malt",
+   "name": "Lagavulin 16",
+   "abv": "43%",
+   "style": "Single malt whisky",
+   "price": 25000,
+   "price_30": null,
+   "origin": "Islay / peated",
+   "description": "Nose & palate: smoke, black tea, sherry, vanilla, bacon, seaweed, dried-fruit sweetness, spice.",
+   "rec": false,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch",
+    "peat"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-octomore-15-1",
+   "section": "single_malt",
+   "name": "Octomore 15.1",
+   "abv": "59.1%",
+   "style": "Single malt whisky",
+   "price": 30000,
+   "price_30": 60000,
+   "origin": "Islay / Bruichladdich — the most heavily peated whisky in the world",
+   "description": "Nose & palate: caramel, citrus, peat, anise, vanilla, custard, tropical fruit, mango, banana, apricot jam, toffee, malt, scorched oak, smoke, sea air.",
+   "rec": true,
+   "blurb": null,
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch",
+    "peat"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-kavalan-oloroso",
+   "section": "single_malt_other",
+   "name": "Kavalan Solist Oloroso Sherry Cask Strength",
+   "abv": "56.3%",
+   "style": "Single malt whisky",
+   "price": 22000,
+   "price_30": 44000,
+   "origin": "Taiwan",
+   "rec": true,
+   "description": "Nose & palate: kiwi, mango, melon, sweetness, tropical fruit, citrus, tangerine, pepper, complex, soft, rich, delicate.",
+   "tags": [
+    "whisky",
+    "single malt",
+    "taiwan"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-kavalan-port",
+   "section": "single_malt_other",
+   "name": "Kavalan Solist Port Cask Strength",
+   "abv": "57.1%",
+   "style": "Single malt whisky",
+   "price": 22000,
+   "price_30": 44000,
+   "origin": "Taiwan",
+   "rec": true,
+   "description": "Nose & palate: fruit, nuts, citrus, chocolate, lemon, passion fruit.",
+   "tags": [
+    "whisky",
+    "single malt",
+    "taiwan"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-starward-fortis",
+   "section": "single_malt_other",
+   "name": "Starward Fortis",
+   "abv": "50%",
+   "style": "Single malt whisky",
+   "price": 20000,
+   "price_30": null,
+   "origin": "Australia / American oak, Australian red-wine casks",
+   "rec": false,
+   "description": "Nose & palate: raisin, vanilla, tropical fruit, fig, banana, caramel, milk chocolate (non-chill filtered).",
+   "tags": [
+    "whisky",
+    "single malt",
+    "australia"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-morris-muscat",
+   "section": "single_malt_other",
+   "name": "Morris Muscat Barrel",
+   "abv": "46%",
+   "style": "Single malt whisky",
+   "price": 22000,
+   "price_30": null,
+   "origin": "Australia / matured in Muscat barrels",
+   "rec": false,
+   "description": "Nose & palate: ripe blackberry, dried fig, sweet perfume, raisin, the weight of dark chocolate, oak and fruit on the finish.",
+   "tags": [
+    "whisky",
+    "single malt",
+    "australia"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-amrut-cs",
+   "section": "single_malt_other",
+   "name": "Amrut Indian Cask Strength",
+   "abv": "61.8%",
+   "style": "Single malt whisky",
+   "price": 21000,
+   "price_30": null,
+   "origin": "India / unpeated",
+   "rec": false,
+   "description": "Nose & palate: biscuit, coffee, sugar, sweet, bitter, barley, citrus, butter, oily, brown sugar, cocoa (6-row barley from northern India, 2-row from Scotland).",
+   "tags": [
+    "whisky",
+    "single malt",
+    "india"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-hibiki-blenders-choice",
+   "section": "single_malt_other",
+   "name": "Hibiki Blender's Choice",
+   "abv": "43%",
+   "style": "Single malt whisky",
+   "price": 35000,
+   "price_30": null,
+   "origin": "Japan / blended whisky",
+   "rec": true,
+   "description": "Nose & palate: vanilla, pineapple, peach, wood, toffee, green apple, cranberry, nutmeg, oak, caramel, red-wine finish.",
+   "tags": [
+    "whisky",
+    "single malt",
+    "japan"
+   ],
+   "note": "Soft, subtle fruit with a touch of wine-cask sweetness — Hibiki's upper-tier blend.",
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-hakushu-forest",
+   "section": "single_malt_other",
+   "name": "Hakushu Japanese Forest Bittersweet Edition",
+   "abv": "43%",
+   "style": "Single malt whisky",
+   "price": 35000,
+   "price_30": null,
+   "origin": "Japan / single malt whisky",
+   "rec": false,
+   "description": "Nose & palate: honey, orange peel, cool forest air, orange marmalade, faint cacao, espresso, light smoke.",
+   "tags": [
+    "whisky",
+    "single malt",
+    "japan"
+   ],
+   "note": "Forest air, a faint smokiness, and a bitter-sweetness that lingers.",
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-woodford-reserve",
+   "section": "bourbon",
+   "name": "Woodford Reserve",
+   "abv": "43.2%",
+   "style": "Bourbon whisky",
+   "price": 15000,
+   "price_30": null,
+   "description": "Nose & palate: cream, honey, spice, leather, cocoa, light smoke, butterscotch, toasted oak, rye, ginger, almond oil, rum.",
+   "tags": [
+    "whisky",
+    "bourbon",
+    "american",
+    "sweet",
+    "vanilla",
+    "oak"
+   ],
+   "rec": false,
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-russells-reserve",
+   "section": "bourbon",
+   "name": "Russell's Reserve Single Barrel",
+   "abv": "55%",
+   "style": "Bourbon whisky",
+   "price": 17000,
+   "price_30": null,
+   "description": "Nose & palate: toffee, vanilla, oak, spice, liquorice, malty, brown sugar, cinnamon, nuts.",
+   "tags": [
+    "whisky",
+    "bourbon",
+    "american",
+    "sweet",
+    "vanilla",
+    "oak"
+   ],
+   "rec": false,
+   "blurb": "My favourite bourbon :)",
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-wild-turkey-8",
+   "section": "bourbon",
+   "name": "Wild Turkey 8",
+   "abv": "50.5%",
+   "style": "Bourbon whisky",
+   "price": 14000,
+   "price_30": null,
+   "description": "Nose & palate: brown sugar, vanilla, spice, oak.",
+   "tags": [
+    "whisky",
+    "bourbon",
+    "american",
+    "sweet",
+    "vanilla",
+    "oak"
+   ],
+   "rec": false,
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-wild-turkey-rare-breed",
+   "section": "bourbon",
+   "name": "Wild Turkey Rare Breed",
+   "abv": "58.4%",
+   "style": "Bourbon whisky",
+   "price": 16000,
+   "price_30": null,
+   "description": "Nose & palate: clove, oak, butter / caramel, chocolate, herb, brown sugar, white pepper on the finish.",
+   "tags": [
+    "whisky",
+    "bourbon",
+    "american",
+    "sweet",
+    "vanilla",
+    "oak"
+   ],
+   "rec": false,
+   "origin": "barrel proof / a blend of 6, 8 and 12 year old",
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-jack-daniels-old7",
+   "section": "bourbon",
+   "name": "Jack Daniel's Old No.7",
+   "abv": "40%",
+   "style": "Bourbon whisky",
+   "price": 14000,
+   "price_30": null,
+   "description": "Nose & palate: banana milkshake, vanilla, nuts, caramel, toasted oak.",
+   "tags": [
+    "whisky",
+    "bourbon",
+    "american",
+    "sweet",
+    "vanilla",
+    "oak"
+   ],
+   "rec": false,
+   "origin": "Tennessee whiskey, maple-charcoal filtered",
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-jack-daniels-single-barrel",
+   "section": "bourbon",
+   "name": "Jack Daniel's Single Barrel Barrel Strength",
+   "abv": "62.5%",
+   "style": "Bourbon whisky",
+   "price": 30000,
+   "price_30": null,
+   "description": "Nose & palate: oak spice, honey, smoke, walnut, dried fruit, cinnamon, pepper, caramel.",
+   "tags": [
+    "whisky",
+    "bourbon",
+    "american",
+    "sweet",
+    "vanilla",
+    "oak"
+   ],
+   "rec": false,
+   "origin": "undiluted from the barrel",
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-four-roses-single-barrel",
+   "section": "bourbon",
+   "name": "Four Roses Single Barrel",
+   "abv": "50%",
+   "style": "Bourbon whisky",
+   "price": 16000,
+   "price_30": null,
+   "description": "Nose & palate: maple syrup, pear, cocoa, spice, ripe plum, vanilla, cherry — soft and long.",
+   "tags": [
+    "whisky",
+    "bourbon",
+    "american",
+    "sweet",
+    "vanilla",
+    "oak"
+   ],
+   "rec": false,
+   "origin": "chosen by the master distiller",
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-barrell-seagrass",
+   "section": "rye",
+   "name": "Barrell Seagrass",
+   "abv": "≈60%",
+   "style": "Rye whisky",
+   "price": 21000,
+   "price_30": 42000,
+   "description": "Nose & palate: fruit, melon, plum, apricot, elderflower, pear, lychee, grapefruit, cinnamon.",
+   "rec": true,
+   "tags": [
+    "whisky",
+    "rye",
+    "american",
+    "spicy",
+    "pepper"
+   ],
+   "note": "Finished in Martinique rum, Madeira and apricot brandy barrels",
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-bulleit-rye",
+   "section": "rye",
+   "name": "Bulleit Rye",
+   "abv": "45%",
+   "style": "Rye whisky",
+   "price": 15000,
+   "price_30": null,
+   "description": "Nose & palate: raisin, dried apricot, leather, tobacco, vanilla, peach, cherry, orange, honey, maple syrup, cinnamon, spice, smoke, freshness.",
+   "rec": false,
+   "tags": [
+    "whisky",
+    "rye",
+    "american",
+    "spicy",
+    "pepper"
+   ],
+   "note": "95% rye, 5% malted barley / 6 years in American oak",
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-whistlepig-10",
+   "section": "rye",
+   "name": "WhistlePig 10",
+   "abv": "50%",
+   "style": "Rye whisky",
+   "price": 19000,
+   "price_30": null,
+   "description": "Nose & palate: peppermint, thyme, vanilla, cream butterscotch, raspberry jam, orange peel, nutmeg, cinnamon, dark chocolate, caramel shortbread.",
+   "rec": false,
+   "tags": [
+    "whisky",
+    "rye",
+    "american",
+    "spicy",
+    "pepper"
+   ],
+   "note": "95% or 100% rye — one of the highest-rated rye whiskies ever (96 points)",
+   "blurb": "Want to know what rye tastes like? Pick this!!",
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-russells-rye",
+   "section": "rye",
+   "name": "Russell's Reserve Single Barrel Rye",
+   "abv": "52%",
+   "style": "Rye whisky",
+   "price": 17000,
+   "price_30": null,
+   "description": "Nose & palate: lemon, vanilla, oak, orange peel, pepper, cigar, tobacco, pear, spice.",
+   "rec": false,
+   "tags": [
+    "whisky",
+    "rye",
+    "american",
+    "spicy",
+    "pepper"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "w-aberlour-abunadh-b77",
+   "section": "limited",
+   "name": "Aberlour A'bunadh Cask Strength Batch 77",
+   "abv": "60.8%",
+   "style": "Single malt whisky",
+   "price": 25000,
+   "rec": true,
+   "origin": "Speyside / Oloroso sherry cask",
+   "description": "Nose & palate: stewed orange, butter, caramel, spice, dried fruit, sherry, fruit cake, marmalade, gingerbread, pepper, raisin, cocoa powder.",
+   "tags": [
+    "whisky",
+    "single malt",
+    "scotch",
+    "sherry",
+    "cask strength",
+    "limited"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "sp-martell-vsop",
+   "section": "cognac",
+   "name": "Martell V.S.O.P",
+   "abv": "40%",
+   "style": "Cognac",
+   "price": 16000,
+   "description": "Nose & palate: fruit, raisin, vanilla.",
+   "tags": [
+    "cognac",
+    "french",
+    "brandy",
+    "fruit"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "sp-hennessy-xo",
+   "section": "cognac",
+   "name": "Hennessy X.O",
+   "abv": "40%",
+   "style": "Cognac",
+   "price": 40000,
+   "rec": true,
+   "origin": "the original X.O, first made in 1870",
+   "description": "Nose & palate: dried fruit, raisin, dried plum, oak, vanilla, cinnamon, clove, leather, dark chocolate, long finish.",
+   "tags": [
+    "cognac",
+    "french",
+    "brandy",
+    "luxury",
+    "chocolate"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "sp-hennessy-vsop",
+   "section": "cognac",
+   "name": "Hennessy V.S.O.P",
+   "abv": "40%",
+   "style": "Cognac",
+   "price": 16000,
+   "description": "Nose & palate: honey, vanilla, fruit, honeycomb, orange, melon.",
+   "tags": [
+    "cognac",
+    "french",
+    "brandy",
+    "honey"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "sp-solera-5",
+   "section": "rum",
+   "name": "Solera 5 Gold of Mauritius Dark Rum",
+   "abv": "40%",
+   "style": "Dark rum",
+   "price": 17000,
+   "origin": "Mauritius — a 5-year solera rum",
+   "description": "Nose & palate: roasted nuts, chocolate, vanilla, oak, malt, sweet; soft and long.",
+   "note": "Note: aged in three oaks — port-wine, American oak and bourbon casks.",
+   "tags": [
+    "rum",
+    "dark rum",
+    "mauritius",
+    "chocolate",
+    "vanilla"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "sp-bacardi-carta-blanca",
+   "section": "rum",
+   "name": "Bacardí Carta Blanca",
+   "abv": "40%",
+   "style": "White rum",
+   "price": 12000,
+   "description": "A clean, dry white rum.",
+   "tags": [
+    "rum",
+    "white rum",
+    "light"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "sp-goslings",
+   "section": "rum",
+   "name": "Goslings Black Seal Rum",
+   "abv": "40%",
+   "style": "Dark rum",
+   "price": 12000,
+   "description": "Nose & palate: butterscotch, vanilla, herb, caramel, cinnamon / complex, spice, sweet, molasses, fruit compote, orange / soft, vanilla, clove.",
+   "tags": [
+    "rum",
+    "dark rum",
+    "molasses",
+    "spice"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "sp-jose-cuervo",
+   "section": "tequila",
+   "name": "Jose Cuervo Silver",
+   "abv": "38%",
+   "style": "Tequila",
+   "price": 12000,
+   "description": "A silver (unaged) tequila from blue agave.",
+   "tags": [
+    "tequila",
+    "agave",
+    "silver"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "sp-smirnoff",
+   "section": "vodka",
+   "name": "Smirnoff Red",
+   "abv": "40%",
+   "style": "Vodka",
+   "price": 12000,
+   "description": "Clean, colourless and neutral — the classic vodka.",
+   "tags": [
+    "vodka",
+    "clean"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "sp-hwayo",
+   "section": "traditional",
+   "name": "Hwayo",
+   "abv": "53%",
+   "style": "Korean traditional spirit",
+   "price": 12000,
+   "description": "A Korean spirit distilled from rice — the traditional side of the bar.",
+   "tags": [
+    "soju",
+    "korean",
+    "rice",
+    "traditional"
+   ],
+   "price_label": "15 ml"
+  },
+  {
+   "id": "food-popcorn",
+   "section": "food",
+   "name": "A Mountain of Popcorn",
+   "price": 6000,
+   "image": "assets/img/popcorn.jpg",
+   "description": "Just-fried popcorn — need we say more? :)",
+   "note": "One handful and the bowl is gone 😆",
+   "tags": [
+    "food",
+    "popcorn",
+    "snack",
+    "vegetarian"
+   ]
+  },
+  {
+   "id": "food-nachos",
+   "section": "food",
+   "name": "Just Nachos",
+   "price": 6000,
+   "image": "assets/img/nachos.jpg",
+   "description": "Crisp nachos, for dipping in cheese sauce :)",
+   "note": "Extra toppings: cheese ₩1,500 / bacon crumble ₩1,500",
+   "tags": [
+    "food",
+    "nachos",
+    "cheese",
+    "snack"
+   ]
+  },
+  {
+   "id": "food-fries",
+   "section": "food",
+   "name": "Just Fries",
+   "price": 6500,
+   "image": "assets/img/fries.jpg",
+   "description": "Simple is best: ketchup and fries 😄",
+   "note": "Extra toppings: cheese ₩1,500 / bacon crumble ₩1,500",
+   "tags": [
+    "food",
+    "fries",
+    "potato",
+    "snack"
+   ]
+  },
+  {
+   "id": "food-loaded-fries",
+   "section": "food",
+   "name": "Fully Loaded Fries",
+   "price": 9500,
+   "image": "assets/img/loaded-fries.jpg",
+   "description": "Fries + cheese + bacon crumble.",
+   "note": "Nutty cheese and salty bacon — it even smells good.",
+   "tags": [
+    "food",
+    "fries",
+    "cheese",
+    "bacon",
+    "snack"
+   ]
+  },
+  {
+   "id": "food-cheese-spaghetti",
+   "section": "food",
+   "name": "Cheese Oven Spaghetti",
+   "price": 9500,
+   "image": "assets/img/cheese-spaghetti.jpg",
+   "description": "The pizza place's cheese spaghetti is our only rival!! 🌶️",
+   "tags": [
+    "food",
+    "spaghetti",
+    "pasta",
+    "cheese",
+    "hot"
+   ]
+  },
+  {
+   "id": "food-vanilla-ice-cream",
+   "section": "food",
+   "name": "Vanilla Ice Cream",
+   "price": 5000,
+   "description": "A little drink makes you want something sweet 🍦",
+   "tags": [
+    "food",
+    "dessert",
+    "ice cream",
+    "sweet"
+   ]
+  }
+ ]
+}
