@@ -16,8 +16,8 @@ styles.css                     all styling (dark by default, light theme toggle 
 app.js                         tabs, search, language picker, guide, best collection, picture viewer
 data/menu.json                 every menu item, section, info card, tabs and UI wording  ← edit this
 assets/img/                    food and bottle photos used by the menu
-assets/woodenTAMPER_Menu_KO.pdf  the printed 27-page Korean menu (linked from Guide and the footer)
-assets/woodenTAMPER_Menu_EN.pdf  the printed 27-page English menu (linked from Guide and the footer)
+assets/woodenTAMPER_Menu_KO.pdf  the printed 26-page Korean menu (linked from Guide and the footer)
+assets/woodenTAMPER_Menu_EN.pdf  the printed 26-page English menu (linked from Guide and the footer)
 assets/fonts/                  Cormorant Garamond (SIL Open Font License)
 ```
 
