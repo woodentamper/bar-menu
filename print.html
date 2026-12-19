@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>woodenTAMPER 전체 메뉴판 — A4 인쇄용</title>
+<style>
+
+@font-face{font-family:"Cormorant Garamond";src:url("assets/fonts/cormorant-garamond.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:block;}
+@font-face{font-family:"Gowun Batang";src:url("assets/fonts/GowunBatang-Regular.ttf") format("truetype");font-weight:400;font-display:block;}
+@font-face{font-family:"Pretendard";src:url("assets/fonts/Pretendard-Light.woff2") format("woff2");font-weight:300;font-display:block;}
+@font-face{font-family:"Pretendard";src:url("assets/fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-display:block;}
+@font-face{font-family:"Pretendard";src:url("assets/fonts/Pretendard-Medium.woff2") format("woff2");font-weight:500;font-display:block;}
+@font-face{font-family:"Pretendard";src:url("assets/fonts/Pretendard-SemiBold.woff2") format("woff2");font-weight:600;font-display:block;}
+@font-face{font-family:"Pretendard";src:url("assets/fonts/Pretendard-Bold.woff2") format("woff2");font-weight:700;font-display:block;}
+
+:root{
+  --esp:#241C16; --esp2:#3A2D23; --muted:#5C4F42; --desc:#473B31;
+  --ivory:#FAF7F2; --gold:#8E6226; --gold2:#B08D57;
+  --line-gold:rgba(142,98,38,.45); --line:rgba(36,28,22,.16); --line-soft:rgba(36,28,22,.08);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{background:#cdc7be;color:var(--esp);
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:8.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+@page{size:A4;margin:0;}
+
+.screenbar{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:#1c1510;color:#FAF7F2;padding:10px 22px;font-size:13px;letter-spacing:.02em;}
+.screenbar-btns{display:flex;align-items:center;gap:10px;flex:none;}
+.screenbar button{font:inherit;background:#B08D57;color:#1c1510;border:0;border-radius:6px;
+  padding:7px 16px;font-weight:600;cursor:pointer;}
+.screenbar .pdf-link{font:inherit;color:#FAF7F2;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;}
+@media print{.screenbar{display:none;}}
+
+.deck{display:flex;flex-direction:column;align-items:center;gap:10mm;padding:10mm 0 14mm;}
+.source{display:none;}
+.page{position:relative;width:210mm;height:297mm;background:var(--ivory);overflow:hidden;
+  break-after:page;page-break-after:always;box-shadow:0 2mm 6mm rgba(0,0,0,.18);}
+.page:last-child{break-after:auto;page-break-after:auto;}
+@media print{body{background:var(--ivory);} .deck{display:block;padding:0;gap:0;} .page{box-shadow:none;}}
+
+/* ---------------------------------------------------------------- running frame */
+.page-inner{position:absolute;inset:0;padding:10.5mm 14mm 8.5mm;display:flex;flex-direction:column;}
+.run-head{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:6mm;
+  height:6.8mm;padding-bottom:1.4mm;border-bottom:0.25mm solid var(--line-gold);margin-bottom:4.6mm;}
+.rh-brand{display:flex;align-items:baseline;gap:2.2mm;white-space:nowrap;}
+.rh-mark{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:12.5pt;letter-spacing:.03em;line-height:1;}
+.rh-sub{font-size:6.2pt;letter-spacing:.22em;color:var(--gold);font-weight:500;}
+.rh-sec{font-size:7.6pt;color:var(--gold);letter-spacing:.04em;font-weight:500;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:128mm;}
+.cols{flex:1 1 auto;min-height:0;display:flex;gap:9mm;}
+.col{flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column;gap:1.8mm;}
+/* 2026-12-19: 대분류마다 새 쪽 → 항목 1개짜리 꼬리 쪽이 생기지 않도록 항목 간격을 2.1/2.2 → 1.8/1.8 mm 로 조금 좁혔다 (구분선 위아래 대칭). */
+.col > *{flex:none;}
+/* 2026-12-19: 소분류가 새 단 강제 전환 없이 이어지는 자리(스피릿 & 전통주)는 항목 사이보다 위쪽 여백을 더 준다 */
+.col > .item + .sec-head{margin-top:2.4mm;}
+.run-foot{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:4mm;
+  border-top:0.25mm solid var(--line-gold);margin-top:4.2mm;padding-top:1.4mm;height:5.8mm;
+  font-size:6.9pt;color:var(--muted);letter-spacing:.02em;white-space:nowrap;}
+/* 2026-12-19 3차 수정 (IMG_1848·1849): 발치 기준 문구·주소를 지우고 오른쪽 페이지 번호만 남긴다. */
+.rf-page{font-weight:500;color:var(--esp2);font-size:7.5pt;}
+
+/* ---------------------------------------------------------------- section heads */
+.sec-head{padding-top:2.3mm;border-top:0.55mm solid var(--esp);margin-top:1.4mm;}
+.col > .sec-head:first-child{margin-top:0;}
+.sec-eyebrow{display:flex;justify-content:space-between;align-items:baseline;}
+.sec-en{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:10.5pt;color:var(--gold);line-height:1.1;}
+.sec-no{font-family:"Cormorant Garamond",serif;font-size:10.5pt;color:var(--gold2);letter-spacing:.1em;font-variant-numeric:lining-nums;}
+.sec-ko{font-family:"Gowun Batang",serif;font-weight:400;font-size:16pt;line-height:1.3;margin:0.6mm 0 0;letter-spacing:.005em;}
+.sec-sub{margin:0.9mm 0 0;font-size:8.8pt;color:var(--desc);line-height:1.5;word-break:keep-all;}
+.sec-note{margin:1.1mm 0 0;font-size:8.5pt;color:var(--muted);line-height:1.45;padding-left:2.2mm;
+  border-left:0.45mm solid var(--gold2);word-break:keep-all;}
+
+.grp-head{padding-top:3.2mm;border-top:0.55mm solid var(--esp);}
+.grp-en{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:13pt;color:var(--gold);line-height:1.1;}
+.grp-ko{font-family:"Gowun Batang",serif;font-weight:400;font-size:30pt;line-height:1.12;margin:1mm 0 0;}
+.grp-rule{width:18mm;height:0.35mm;background:var(--gold2);margin:2.4mm 0 0;}
+.grp-meta{margin:1.6mm 0 0;font-size:8.5pt;color:var(--muted);letter-spacing:.04em;}
+
+.subgrp{padding-top:1.6mm;border-top:0.3mm solid var(--line-gold);margin-top:1mm;}
+.sg-top{display:flex;align-items:baseline;gap:2mm;flex-wrap:wrap;}
+.sg-name{font-family:"Gowun Batang",serif;font-size:11.5pt;color:var(--esp);}
+.sg-meta{font-size:8.5pt;color:var(--gold);font-weight:500;}
+.sg-note{margin:0.5mm 0 0;font-size:8.5pt;color:var(--desc);line-height:1.5;word-break:keep-all;}
+
+/* ---------------------------------------------------------------- items */
+.item{padding-bottom:1.8mm;border-bottom:0.2mm solid var(--line-soft);}
+.it-top{display:flex;align-items:baseline;gap:1.5mm;}
+.it-name{margin:0;flex:0 1 auto;min-width:0;font-weight:600;font-size:9.8pt;line-height:1.34;
+  letter-spacing:-.004em;overflow-wrap:anywhere;}
+.it-leader{flex:1 1 4mm;min-width:3mm;border-bottom:0.25mm dotted rgba(142,98,38,.7);transform:translateY(-1mm);}
+.it-price{flex:none;margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;text-align:right;line-height:1.22;}
+.p-main{font-weight:600;font-size:9.8pt;white-space:nowrap;}
+.won{font-size:7.3pt;font-weight:500;margin-left:.3mm;}
+.p-sub{font-size:6.9pt;color:var(--muted);white-space:nowrap;font-weight:400;margin-top:.15mm;}
+.p-alt{color:var(--gold);font-weight:500;}
+.rec{color:var(--gold);font-weight:400;margin-left:.5mm;font-size:9pt;}
+.it-meta{display:flex;flex-wrap:wrap;column-gap:1.5mm;row-gap:.3mm;align-items:baseline;
+  margin-top:.85mm;font-size:8.5pt;line-height:1.35;color:var(--muted);}
+.it-meta > .m + .m{padding-left:1.5mm;border-left:0.2mm solid rgba(36,28,22,.25);}
+.m.abv{color:var(--gold);font-weight:600;white-space:nowrap;}
+.m.str{letter-spacing:.05em;color:var(--esp2);white-space:nowrap;}
+.m.glass{white-space:nowrap;}
+.m.blurb{color:var(--gold);font-weight:500;}
+.m.badge{color:var(--esp);background:rgba(142,98,38,.13);padding:0 1mm;border-radius:.6mm;font-weight:500;}
+.m.warn{color:#8a2d1f;font-weight:600;}
+.it-desc{margin:.8mm 0 0;font-size:8.5pt;line-height:1.52;color:var(--desc);word-break:keep-all;overflow-wrap:anywhere;}
+.it-note{margin:.65mm 0 0;font-size:8.5pt;line-height:1.48;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+.it-pours{margin:.55mm 0 0;padding:0;list-style:none;font-size:8.5pt;line-height:1.5;color:var(--desc);}
+.it-pours li{position:relative;padding-left:3.4mm;word-break:keep-all;}
+.it-pours li::before{content:"—";position:absolute;left:0;color:var(--gold2);}
+
+/* ---------------------------------------------------------------- best page (single column) */
+.best-page .col{gap:2.2mm;}
+.best-head{padding-top:3mm;border-top:0.55mm solid var(--esp);}
+.best-en{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:12.5pt;color:var(--gold);line-height:1.1;}
+.best-ko{font-family:"Gowun Batang",serif;font-weight:400;font-size:23pt;line-height:1.25;margin:1mm 0 0;}
+.best-sub{margin:1.3mm 0 0;font-size:9.3pt;color:var(--desc);}
+.best-group{margin-top:2.2mm;padding-top:1.6mm;border-top:0.35mm solid var(--esp);}
+.best-group h3{margin:0;font-family:"Gowun Batang",serif;font-weight:400;font-size:13pt;line-height:1.3;}
+.best-item{display:flex;gap:3mm;padding-bottom:1.9mm;border-bottom:0.2mm solid var(--line-soft);}
+.bi-rank{flex:none;width:7mm;font-family:"Cormorant Garamond",serif;font-size:17pt;line-height:1.05;font-variant-numeric:lining-nums;
+  color:var(--gold);text-align:center;padding-top:.2mm;}
+.bi-body{flex:1 1 auto;min-width:0;}
+.bi-top{display:flex;align-items:baseline;gap:2mm;}
+.bi-name{font-weight:600;font-size:10.4pt;line-height:1.34;}
+.bi-meta{display:flex;flex-wrap:wrap;column-gap:1.5mm;row-gap:.2mm;align-items:baseline;
+  font-size:8.5pt;color:var(--muted);line-height:1.35;}
+.bi-meta > .m + .m{padding-left:1.5mm;border-left:0.2mm solid rgba(36,28,22,.25);}
+.bi-meta .abv{color:var(--gold);font-weight:600;}
+.bi-meta .blurb{color:var(--gold);font-weight:500;}
+.bi-price{margin-left:auto;flex:none;font-weight:600;font-size:10pt;white-space:nowrap;}
+
+/* ---------------------------------------------------------------- wide single-column pages (tasting set / coffee) */
+.wide-page .col{gap:2.8mm;}
+.wide-page .item{padding-bottom:2.8mm;}
+.wide-page .it-name{font-size:11.4pt;}
+.wide-page .p-main{font-size:11.4pt;}
+.wide-page .it-meta{font-size:9.2pt;}
+.wide-page .it-desc{font-size:9.6pt;line-height:1.6;}
+.wide-page .it-note{font-size:9.2pt;line-height:1.52;}
+.wide-page .it-pours{font-size:9.6pt;line-height:1.62;}
+.wide-page .sec-ko{font-size:19pt;}
+.wide-page .sec-sub{font-size:9.4pt;}
+.wide-page .sec-note{font-size:9pt;}
+
+/* ---------------------------------------------------------------- photo card page (side menu) */
+/* 2026-12-19 수정: 사진을 절대 자르지 않는다. 3단 x 2행 갤러리 그리드 + 고정 캔버스 안 object-fit:contain + 톤 배경 매팅.
+   머리글은 쪽 전체 폭(page-top), 카드는 왼쪽 위부터 행 우선(팝콘 / 나초 / 감자튀김 → 풀토핑 / 스파게티 / 아이스크림). */
+.food-page .page-top{flex:none;}
+.food-page .page-top .sec-head{margin-bottom:4.2mm;}
+.food-page .cols{gap:4.8mm;}
+.food-page .col{gap:5.4mm;}
+.food-page .item.food-card{padding-bottom:0;border:0.25mm solid var(--line-gold);border-radius:1.8mm;
+  background:#FFFDF8;overflow:hidden;height:89mm;display:flex;flex-direction:column;}
+.food-page .fc-media{margin:2.4mm 2.4mm 0;height:52.4mm;display:flex;align-items:center;justify-content:center;
+  background:#F3EDE2;border-radius:1.1mm;overflow:hidden;flex:none;}
+.food-page .fc-media .menu-photo{width:100%;height:100%;object-fit:contain;object-position:center;}
+.food-page .fc-body{padding:2.5mm 3mm 3mm;flex:1 1 auto;}
+.food-page .it-name{font-size:10.6pt;}
+.food-page .p-main{font-size:10.6pt;}
+.food-page .it-desc{font-size:9pt;line-height:1.52;margin-top:.9mm;}
+.food-page .it-note{font-size:8.8pt;line-height:1.46;}
+.food-page .sec-ko{font-size:19pt;}
+.food-page .sec-sub{font-size:9.4pt;}
+
+/* ---------------------------------------------------------------- event page (single column feature) */
+.event-page .col{gap:2.9mm;}
+.event-page .item{padding-bottom:2.9mm;}
+.event-page .it-name{font-size:10.6pt;}
+.event-page .p-main{font-size:10.6pt;}
+.event-page .it-meta{font-size:8.9pt;}
+.event-page .it-desc{font-size:9pt;line-height:1.55;}
+.event-page .sec-ko{font-size:18pt;}
+.event-page .sg-name{font-size:12.5pt;}
+/* EVENT 표기: 배지 + 머리글 */
+.ev-head .ev-badge{display:inline-flex;align-items:center;gap:2mm;}
+.ev-head .ev-en{background:var(--gold);color:#FBF7EF;font-family:"Cormorant Garamond",serif;font-weight:600;
+  font-size:11pt;letter-spacing:.24em;padding:.4mm 2.4mm .2mm 2.8mm;border-radius:.7mm;line-height:1.3;}
+.ev-head .ev-ko{font-weight:600;font-size:9.4pt;color:var(--gold);letter-spacing:.14em;}
+.ev-head .ev-en-name{margin-top:1.4mm;}
+/* 실물 사진 (공통) — 2026-12-19 수정: 자르지 않는다(사진 상자를 가득 채우는 fit 없음, 모두 contain).
+   왼쪽 사진 열 너비 46mm 로 통일, 고정 캔버스(46mm x 36mm) 안에 원본 비율 그대로 contain, 톤 배경(#F3EDE2) 매팅.
+   KI NO TEA 묶음 대표 사진만 묶음 머리(4종 메뉴) 옆이라 캔버스를 46mm x 52mm 로 키워 세로 병을 살린다. */
+.menu-photo{display:block;width:100%;height:auto;}
+.ev-photo{display:flex;gap:5mm;align-items:flex-start;}
+.ev-photo .ip-media{flex:none;width:46mm;height:36mm;border-radius:1.2mm;overflow:hidden;background:#FAF8F3;
+  border:0.2mm solid var(--line);display:flex;align-items:center;justify-content:center;}
+.ev-photo .ip-media .menu-photo{width:100%;height:100%;object-fit:contain;object-position:center;}
+.ev-photo .ip-body{flex:1 1 auto;min-width:0;}
+/* KI NO TEA 묶음: 대표 병 사진 + 묶음 머리 + 그 묶음의 메뉴들 */
+.ev-group{display:grid;grid-template-columns:46mm 1fr;column-gap:5mm;align-items:start;}
+.ev-group .eg-media{grid-column:1;grid-row:1;width:46mm;height:52mm;border-radius:1.2mm;overflow:hidden;background:#FAF8F3;
+  border:0.2mm solid var(--line);display:flex;align-items:center;justify-content:center;}
+.ev-group .eg-media .menu-photo{width:100%;height:100%;object-fit:contain;object-position:center;}
+.ev-group .eg-body{grid-column:2;grid-row:1;min-width:0;}
+.ev-group .eg-items{margin-top:1.6mm;border-top:0.3mm solid var(--line-gold);padding-top:1.2mm;}
+.ev-group .eg-items .item{padding-bottom:2.2mm;}
+.ev-group .eg-items .item:last-child{border-bottom:0;padding-bottom:0;}
+.ev-group .eg-items .it-name{font-size:10.2pt;}
+.ev-group .eg-items .p-main{font-size:10.2pt;}
+
+/* ---------------------------------------------------------------- cover */
+.cover{background:var(--esp);color:var(--ivory);display:flex;flex-direction:column;}
+.cover-hero{position:relative;flex:none;height:182mm;padding:17mm 18mm 8mm;display:flex;flex-direction:column;
+  align-items:center;text-align:center;
+  background:radial-gradient(120mm 92mm at 50% 30%,rgba(176,141,87,.18),rgba(176,141,87,0) 70%),
+             linear-gradient(180deg,#1d1611 0%,#241C16 55%,#2A2019 100%);}
+.hero-frame{position:absolute;inset:7.5mm;border:0.3mm solid rgba(200,155,84,.5);pointer-events:none;}
+.cover-top{font-size:7.4pt;letter-spacing:.44em;color:var(--gold2);font-weight:500;padding-left:.44em;}
+.wordmark{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:57pt;letter-spacing:.012em;
+  line-height:1;margin:5mm 0 0;color:#FBF7EF;}
+.cover-cotitle{display:flex;align-items:center;justify-content:center;gap:4.5mm;margin-top:6.5mm;}
+.cover-cotitle .rule{width:15mm;height:0.25mm;background:var(--gold2);}
+.cover-cotitle .t{font-family:"Gowun Batang",serif;font-size:17pt;letter-spacing:.42em;padding-left:.42em;color:var(--ivory);}
+.cover-fullmenu{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:12pt;color:var(--gold2);
+  margin-top:2.4mm;letter-spacing:.08em;}
+.cover-hours{margin-top:6.4mm;}
+.ch-lab{font-size:7.8pt;letter-spacing:.32em;color:var(--gold2);padding-left:.32em;}
+.ch-time{font-family:"Cormorant Garamond",serif;font-size:27pt;letter-spacing:.03em;color:#FBF7EF;line-height:1.15;margin-top:.4mm;}
+.cover-contact{margin-top:4.4mm;font-size:8.4pt;color:rgba(250,247,242,.84);line-height:1.55;}
+.cover-contact .row2{display:flex;justify-content:center;align-items:center;gap:3.4mm;margin-top:.2mm;letter-spacing:.03em;}
+.cover-contact .vbar{display:inline-block;width:.25mm;height:2.8mm;background:rgba(200,155,84,.55);}
+/* 2026-12-19 3차 수정 (IMG_1845): QR 박스를 히어로 맨 아래(margin-top:auto)에서 끌어올려
+   주소/인스타 줄 아래 영역의 정중앙보다 약간 위에 둔다. zone 이 남은 높이를 다 차지하고 그 안에서 가운데 정렬,
+   padding-bottom 이 그 가운데를 위로 살짝 올린다. */
+.cover-qr-zone{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;
+  padding-bottom:10mm;}
+.cover-qr{display:flex;align-items:center;gap:5mm;text-align:left;
+  background:rgba(250,247,242,.055);border:0.25mm solid rgba(200,155,84,.42);padding:3mm 5.5mm;border-radius:1.2mm;}
+.qr-box{width:26mm;height:26mm;background:#fff;padding:1.4mm;flex:none;border-radius:.8mm;}
+.qr-img{width:100%;height:100%;display:block;}
+.qr-txt b{display:block;font-size:10.2pt;letter-spacing:.04em;color:var(--ivory);font-weight:600;}
+.qr-txt span{display:block;font-size:8.4pt;color:var(--gold2);margin-top:.8mm;letter-spacing:.02em;}
+.qr-txt em{display:block;font-style:normal;font-size:8pt;color:rgba(250,247,242,.7);margin-top:.8mm;}
+
+.cover-toc{flex:1 1 auto;min-height:0;background:var(--ivory);color:var(--esp);
+  padding:8mm 16mm 6.5mm;display:flex;flex-direction:column;}
+.toc-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:0.3mm solid var(--esp);
+  padding-bottom:1.5mm;margin-bottom:2.4mm;}
+.toc-head .t{font-family:"Gowun Batang",serif;font-size:13pt;}
+.toc-head .e{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:10.5pt;letter-spacing:.05em;}
+.toc-cols{display:flex;gap:11mm;flex:1 1 auto;min-height:0;}
+.toc-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;}
+.toc-item{display:flex;align-items:baseline;gap:1.4mm;line-height:1.4;break-inside:avoid;}
+.toc-item.lvl1{font-weight:500;font-size:8.8pt;color:var(--esp);margin-top:1.15mm;}
+.toc-item.lvl1:first-child{margin-top:0;}
+.toc-item.lvl2{font-size:8.2pt;color:var(--desc);padding-left:4.4mm;}
+.toc-item.lvl2 .t-name::before{content:"–";color:var(--gold2);margin-right:1.3mm;margin-left:-3.2mm;}
+.toc-leader{flex:1 1 3mm;border-bottom:0.22mm dotted rgba(142,98,38,.62);transform:translateY(-.9mm);}
+.toc-page{flex:none;font-weight:500;font-size:8.4pt;color:var(--esp);}
+.toc-ev{display:inline-block;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:7pt;letter-spacing:.14em;
+  color:#FBF7EF;background:var(--gold);padding:.1mm 1.1mm 0;border-radius:.5mm;margin-right:1.2mm;line-height:1.45;}
+.toc-item.lvl2 .toc-page{font-weight:400;color:var(--desc);font-size:8pt;}
+.cover-legend{margin-top:auto;border-top:0.25mm solid var(--line);padding-top:1.5mm;display:flex;
+  justify-content:flex-start;gap:4mm;font-size:7.7pt;color:var(--muted);white-space:nowrap;}
+.cover-legend b{color:var(--gold);font-weight:600;}
+
+</style>
+</head>
+<body>
+<div class="screenbar">
+  <span>woodenTAMPER 전체 메뉴판 — A4 인쇄용 (화면 미리보기)</span>
+  <span class="screenbar-btns">
+    <a class="pdf-link" href="assets/woodenTAMPER_Full_Menu_A4_Auto.pdf" target="_blank" rel="noopener">PDF 내려받기</a>
+    <button type="button" onclick="window.print()">전체 메뉴판 인쇄 / PDF 저장</button>
+  </span>
+</div>
+<div class="deck" id="deck">
+<section class="page cover" id="cover">
+  <div class="cover-hero">
+    <div class="hero-frame"></div>
+    <div class="cover-top">BAR &amp; COFFEE</div>
+    <h1 class="wordmark">woodenTAMPER</h1>
+    <div class="cover-cotitle"><span class="rule"></span><span class="t">전체 메뉴판</span><span class="rule"></span></div>
+    <div class="cover-fullmenu">Full Menu</div>
+    <div class="cover-hours">
+      <div class="ch-lab">영업시간</div>
+      <div class="ch-time">매일 19:30 – 03:00</div>
+    </div>
+    <div class="cover-contact">
+      <div class="row1">서울특별시 강서구 강서로29길 11, 1층 101호</div>
+      <div class="row2"><span>+82 10-3365-9517</span><span class="vbar"></span><span>@bar_wdtp</span></div>
+    </div>
+    <div class="cover-qr-zone">
+      <div class="cover-qr">
+        <div class="qr-box"><img class="qr-img" alt="woodenTAMPER 웹 메뉴판 QR" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNzAiIGhlaWdodD0iMzcwIiBjbGFzcz0ic2Vnbm8iPjxwYXRoIHRyYW5zZm9ybT0ic2NhbGUoMTApIiBjbGFzcz0icXJsaW5lIiBzdHJva2U9IiMyNDFjMTYiIGQ9Ik00IDQuNWg3bTIgMGgybTEgMGgxbTMgMGg1bTEgMGg3bS0yOSAxaDFtNSAwaDFtMyAwaDFtMyAwaDNtMSAwaDFtMSAwaDFtMSAwaDFtNSAwaDFtLTI5IDFoMW0xIDBoM20xIDBoMW0xIDBoMm0yIDBoMW0xIDBoM20yIDBoMm0xIDBoMW0xIDBoM20xIDBoMW0tMjkgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTIgMGg0bTIgMGgxbTQgMGgxbTEgMGgzbTEgMGgxbS0yOSAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDRtMiAwaDFtMiAwaDJtMSAwaDFtMSAwaDNtMSAwaDFtLTI5IDFoMW01IDBoMW0xIDBoM20xIDBoNW01IDBoMW01IDBoMW0tMjkgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0yMSAxaDFtMSAwaDNtMiAwaDJtMSAwaDNtLTIxIDFoMW0xIDBoNW0yIDBoMm0yIDBoMm0yIDBoMW0xIDBoMW0yIDBoNW0tMjUgMWgxbTQgMGg1bTIgMGgxbTIgMGgzbTEgMGg0bTMgMGgxbS0yOCAxaDFtMSAwaDFtMSAwaDJtMiAwaDFtNCAwaDJtMiAwaDFtNSAwaDFtLTI1IDFoMW0yIDBoMW02IDBoMW0xIDBoMW0xIDBoMW0zIDBoMm0zIDBoM20xIDBoMW0tMjggMWgxbTMgMGgzbTIgMGgxbTMgMGgxbTEgMGgzbTIgMGgxbTQgMGgybS0yNyAxaDJtMyAwaDFtMiAwaDJtMiAwaDJtMiAwaDFtMiAwaDZtMyAwaDFtLTI4IDFoMW0yIDBoM20yIDBoOG0zIDBoMW0xIDBoMm0xIDBoMm0tMjYgMWgxbTEgMGgxbTMgMGgybTIgMGgxbTIgMGgybTQgMGg0bTMgMGgxbS0yNyAxaDJtMyAwaDRtNSAwaDFtMSAwaDFtNyAwaDJtLTI3IDFoNG0zIDBoMm0xIDBoMW0xIDBoMW0zIDBoMW0xIDBoM20xIDBoM20xIDBoMW0xIDBoMW0tMjkgMWgxbTEgMGgxbTMgMGg2bTMgMGgxbTEgMGgybTQgMGgxbTIgMGgxbS0yNyAxaDFtMSAwaDFtMSAwaDFtMyAwaDJtMSAwaDJtNSAwaDFtMiAwaDFtMSAwaDFtMyAwaDFtLTI4IDFoMW0xIDBoMW0yIDBoNW0xIDBoMW0zIDBoMW0xIDBoMm0xIDBoNW0xIDBoM20tMjEgMWgxbTIgMGgxbTEgMGgxbTIgMGg1bTMgMGg1bS0yOSAxaDdtMiAwaDFtMiAwaDZtMSAwaDJtMSAwaDFtMSAwaDNtLTI3IDFoMW01IDBoMW0xIDBoM20yIDBoMW0yIDBoMW0xIDBoM20zIDBoMW0yIDBoMW0tMjggMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTEgMGgxbTMgMGgxbTIgMGgxbTIgMGg1bTEgMGgzbS0yOSAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMyAwaDFtNCAwaDNtNSAwaDRtLTI5IDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoMTBtLTI4IDFoMW01IDBoMW0zIDBoMm0xIDBoMm0xIDBoMW0zIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0tMjggMWg3bTEgMGgybTIgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbTMgMGg0Ii8+PC9zdmc+"></div>
+        <div class="qr-txt">
+          <b>9개국어 웹 메뉴판</b>
+          <span>woodentamper.github.io/bar-menu</span>
+          <em>휴대폰 카메라로 QR을 찍으면 최신 메뉴가 열립니다</em>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-toc">
+    <div class="toc-head"><span class="t">목차</span><span class="e">Contents</span></div>
+    <div class="toc-cols">
+      <div class="toc-col"><div class="toc-item lvl1" data-toc-key="best"><span class="t-name">우든탬퍼 베스트 콜렉션</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl1" data-toc-key="signature"><span class="t-name">시그니처 칵테일</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl1" data-toc-key="highball"><span class="t-name">하이볼</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl1" data-toc-key="mocktail"><span class="t-name">논알콜 칵테일</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl1" data-toc-key="long"><span class="t-name">롱 드링크</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl1" data-toc-key="short"><span class="t-name">숏 드링크</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl1" data-toc-key="beer"><span class="t-name">맥주</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl1" data-toc-key="wine"><span class="t-name">와인</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl1" data-toc-key="group:whisky"><span class="t-name">위스키</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl2" data-toc-key="blended"><span class="t-name">블렌디드 위스키</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl2" data-toc-key="single_malt"><span class="t-name">싱글 몰트 위스키 (스카치)</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl2" data-toc-key="single_malt_other"><span class="t-name">그 외 다른 지역 싱글 몰트</span><span class="toc-leader"></span><span class="toc-page">–</span></div></div>
+      <div class="toc-col"><div class="toc-item lvl2" data-toc-key="bourbon"><span class="t-name">버번 위스키 (미국)</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl2" data-toc-key="rye"><span class="t-name">라이 위스키 (미국)</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl2" data-toc-key="limited"><span class="t-name">한정판 위스키</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl1" data-toc-key="group:spirits"><span class="t-name">스피릿 &amp; 전통주</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl2" data-toc-key="cognac"><span class="t-name">꼬냑</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl2" data-toc-key="rum"><span class="t-name">럼</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl2" data-toc-key="tequila"><span class="t-name">데킬라</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl2" data-toc-key="vodka"><span class="t-name">보드카</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl2" data-toc-key="traditional"><span class="t-name">전통주</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl1" data-toc-key="tasting_set"><span class="t-name">위스키 테이스팅 세트</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl1" data-toc-key="coffee"><span class="t-name">커피</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl1" data-toc-key="food"><span class="t-name">사이드 메뉴</span><span class="toc-leader"></span><span class="toc-page">–</span></div><div class="toc-item lvl1" data-toc-key="event"><span class="t-name"><span class="toc-ev">EVENT</span>일본 스피릿 셀렉션</span><span class="toc-leader"></span><span class="toc-page">–</span></div></div>
+    </div>
+    <div class="cover-legend">
+      <span><b>★</b> 추천 메뉴 &nbsp;&nbsp;&nbsp; <b>◆</b> 소주 1잔과 같은 강도</span>
+    </div>
+  </div>
+</section>
+</div>
+<div class="source" id="source-best"><div class="blk best-head" data-sec="best"><div class="best-en">woodenTAMPER Best Collection</div><h1 class="best-ko">우든탬퍼 베스트 콜렉션</h1><p class="best-sub">처음이라면, 여기에서 골라보세요. 가장 인기 있는 메뉴들입니다.</p></div>
+<div class="blk best-group" data-sec="best" data-keep="1"><h3>★ 칵테일 베스트 5</h3></div>
+<div class="blk best-item" data-best-id="sig-deulkkot" data-sec="best"><div class="bi-rank">1</div><div class="bi-body"><div class="bi-top"><span class="bi-name">들 꽃<span class="rec" aria-label="추천">★</span></span><span class="bi-meta"><span class="m abv">26도</span><span class="m str">◆◆◆◆</span><span class="m glass">숏</span><span class="m blurb">우든탬퍼 판매 1위</span></span><span class="bi-price"><span class="num">17,000</span><span class="won">원</span></span></div><p class="it-desc">버번, 진, 꿀과 여러 허브로 만들어진 드람뷔, 엘더플라워 시럽, 레몬즙이 들어가는 들 꽃 향이 솔솔 나는 칵테일 :)</p></div></div>
+<div class="blk best-item" data-best-id="short-old-fashioned" data-sec="best"><div class="bi-rank">2</div><div class="bi-body"><div class="bi-top"><span class="bi-name">올드패션드</span><span class="bi-meta"><span class="m abv">40도</span><span class="m str">◆◆◆</span><span class="m glass">숏</span><span class="m blurb">정의상 클래식</span></span><span class="bi-price"><span class="num">19,000</span><span class="won">원</span></span></div><p class="it-desc">와일드터키와 앙고스투라 비터로 만드는  이름 그대로 올드 패션드 칵테일</p></div></div>
+<div class="blk best-item" data-best-id="short-negroni" data-sec="best"><div class="bi-rank">3</div><div class="bi-body"><div class="bi-top"><span class="bi-name">네그로니</span><span class="bi-meta"><span class="m abv">21도</span><span class="m str">◆◆◆◇</span><span class="m glass">숏</span><span class="m blurb">쌉쌀하고 어른스럽고, 뼛속까지 클래식</span></span><span class="bi-price"><span class="num">16,000</span><span class="won">원</span></span></div><p class="it-desc">캄파리, 진, 스위트 버무스, 그리고 오렌지 필이 들어가는 칵테일, 칵테일 단 맛이 질렸다면 쌉쌀한 네그로니가 정답!!</p></div></div>
+<div class="blk best-item" data-best-id="short-gimlet" data-sec="best"><div class="bi-rank">4</div><div class="bi-body"><div class="bi-top"><span class="bi-name">김렛</span><span class="bi-meta"><span class="m abv">22도</span><span class="m str">◆◆◆◇</span><span class="m glass">숏</span></span><span class="bi-price"><span class="num">16,000</span><span class="won">원</span></span></div><p class="it-desc">진과 라임주스를 쉐이킹한 칵테일 // 신맛이 특징 :)</p><p class="it-desc">고든스( 16,000원 )/ 탱커레이 넘버10( 19,000원 )</p></div></div>
+<div class="blk best-item" data-best-id="long-gin-tonic" data-sec="best"><div class="bi-rank">5</div><div class="bi-body"><div class="bi-top"><span class="bi-name">진 토닉</span><span class="bi-meta"><span class="m abv">7도</span><span class="m str">◆◆</span><span class="m glass">롱</span><span class="m blurb">진을 바꿔서 나만의 G&amp;T를 :)</span></span><span class="bi-price"><span class="num">14,000</span><span class="won">원</span></span></div><p class="it-desc">허브향이 좋은 진과 토닉워터를 섞어서 만든 칵테일 // 상큼, 향긋</p><p class="it-desc">고든스 ( 14,000원)/ 탱커레이 넘버 10( 16,000원)</p><p class="it-desc">저는 빠에 가면 첫 잔은 진토닉으로 시작합니다 :)</p></div></div>
+<div class="blk best-group" data-sec="best" data-keep="1"><h3>★ 위스키 베스트 3</h3></div>
+<div class="blk best-item" data-best-id="w-macallan-12-double-cask" data-sec="best"><div class="bi-rank">1</div><div class="bi-body"><div class="bi-top"><span class="bi-name">맥켈란 12 더블 캐스크</span><span class="bi-meta"><span class="m abv">40도</span><span class="m origin">스페이사이드 / 유러피언 &amp; 아메리칸 셰리 오크</span></span><span class="bi-price"><span class="num">17,000</span><span class="won">원</span></span></div><p class="it-desc">향 또는 맛: 바닐라, 버터, 사과, 오렌지, 토피, 건포도, 시트러스, 감귤, 캐러멜, 달콤하고 따뜻한 피니시 오크의 여운</p></div></div>
+<div class="blk best-item" data-best-id="w-glenfiddich-15" data-sec="best"><div class="bi-rank">2</div><div class="bi-body"><div class="bi-top"><span class="bi-name">글렌피딕 15</span><span class="bi-meta"><span class="m abv">40도</span><span class="m origin">스페이사이드 / 버번 캐스크, 포르투갈 셰리, 버진 오크, 솔레라</span></span><span class="bi-price"><span class="num">19,000</span><span class="won">원</span></span></div><p class="it-desc">향 또는 맛: 셰리, 감귤류, 건포도, 과일케이크, 향신료, 스위트</p></div></div>
+<div class="blk best-item" data-best-id="w-glenmorangie-15-lasanta" data-sec="best"><div class="bi-rank">3</div><div class="bi-body"><div class="bi-top"><span class="bi-name">글렌모렌지 15 더 라산타</span><span class="bi-meta"><span class="m abv">43도</span><span class="m origin">하이랜드 / 버번 캐스크, 올로로소 셰리 캐스크</span></span><span class="bi-price"><span class="num">19,000</span><span class="won">원</span></span></div><p class="it-desc">향 또는 맛: 견과류, 과일, 향긋함, 시나몬, 클로브, 다크 초콜릿, 오렌지 마멜레이드 긴여운</p></div></div>
+<div class="blk best-group" data-sec="best" data-keep="1"><h3>★ 우든탬퍼 시그니처 베스트 3</h3></div>
+<div class="blk best-item" data-best-id="sig-deulkkot" data-sec="best"><div class="bi-rank">1</div><div class="bi-body"><div class="bi-top"><span class="bi-name">들 꽃<span class="rec" aria-label="추천">★</span></span><span class="bi-meta"><span class="m abv">26도</span><span class="m str">◆◆◆◆</span><span class="m glass">숏</span><span class="m blurb">우든탬퍼 판매 1위</span></span><span class="bi-price"><span class="num">17,000</span><span class="won">원</span></span></div><p class="it-desc">버번, 진, 꿀과 여러 허브로 만들어진 드람뷔, 엘더플라워 시럽, 레몬즙이 들어가는 들 꽃 향이 솔솔 나는 칵테일 :)</p></div></div>
+<div class="blk best-item" data-best-id="sig-honghak" data-sec="best"><div class="bi-rank">2</div><div class="bi-body"><div class="bi-top"><span class="bi-name">홍학<span class="rec" aria-label="추천">★</span></span><span class="bi-meta"><span class="m abv">11도</span><span class="m str">◆◆</span><span class="m glass">롱</span></span><span class="bi-price"><span class="num">16,000</span><span class="won">원</span></span></div><p class="it-desc">말리부와 럼, 라임주스, 그레나딘 시럽으로 만든 휴양지 해변이 생각나는 칵테일</p></div></div>
+<div class="blk best-item" data-best-id="sig-lijamong" data-sec="best"><div class="bi-rank">3</div><div class="bi-body"><div class="bi-top"><span class="bi-name">리자몽<span class="rec" aria-label="추천">★</span></span><span class="bi-meta"><span class="m abv">5도</span><span class="m str">◆◇</span><span class="m glass">롱</span><span class="m blurb">오늘의 픽은 당신!! 가자, 리자몽!</span></span><span class="bi-price"><span class="num">17,000</span><span class="won">원</span></span></div><p class="it-desc">리치(리)와 자몽(자몽)이 만나 상큼하고 향긋한 청량함을 한 잔에 담았습니다. 그래서 이름도, 리자몽.</p></div></div></div>
+<div class="source" id="source-main"><div class="blk sec-head" data-sec="signature" data-keep="2" data-newpage="before"><div class="sec-eyebrow"><span class="sec-en">Signature Cocktails</span><span class="sec-no">01</span></div><h2 class="sec-ko">시그니처 칵테일</h2><p class="sec-sub">우든탬퍼가 개발한, 오직 여기에서만 마실 수 있는 칵테일</p><p class="sec-note">◆ = 소주 1잔과 같은 강도</p></div>
+<div class="blk item" data-item-id="sig-deulkkot" data-sec="signature"><div class="it-top"><h3 class="it-name">들 꽃<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">26도</span><span class="m str">◆◆◆◆</span><span class="m glass">숏</span><span class="m blurb">우든탬퍼 판매 1위</span></div><p class="it-desc">버번, 진, 꿀과 여러 허브로 만들어진 드람뷔, 엘더플라워 시럽, 레몬즙이 들어가는 들 꽃 향이 솔솔 나는 칵테일 :)</p></div>
+<div class="blk item" data-item-id="sig-fruity-paradise" data-sec="signature"><div class="it-top"><h3 class="it-name">프루티 파라다이스<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">13도</span><span class="m str">◆◆◇</span><span class="m glass">숏</span></div><p class="it-desc">보드카, 리치맛 리큐르 콰이페, 코코넛향 럼 말리부, 오렌지주스, 라임주스가 들어가는 과일 향이 흠뻑 나는 칵테일</p></div>
+<div class="blk item" data-item-id="sig-blush" data-sec="signature"><div class="it-top"><h3 class="it-name">블러시<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">16도</span><span class="m str">◆◆◆</span><span class="m glass">숏</span></div><p class="it-desc">살짝 얼굴이 붉어질 만큼의, 상큼하고 사랑스러운 새콤달콤한 쌉쌀함.</p></div>
+<div class="blk item" data-item-id="sig-young-rose" data-sec="signature"><div class="it-top"><h3 class="it-name">영 로즈<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">6도</span><span class="m str">◆◇</span><span class="m glass">숏</span></div><p class="it-desc">엑스레이티드, 리몬첼로, 아페롤 세가지 리큐르가 들어가는 향긋하고 달콤한, 어린 장미 빛깔 칵테일 입니다.</p></div>
+<div class="blk item" data-item-id="sig-honghak" data-sec="signature"><div class="it-top"><h3 class="it-name">홍학<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">11도</span><span class="m str">◆◆</span><span class="m glass">롱</span></div><p class="it-desc">말리부와 럼, 라임주스, 그레나딘 시럽으로 만든 휴양지 해변이 생각나는 칵테일</p></div>
+<div class="blk item" data-item-id="sig-amber" data-sec="signature"><div class="it-top"><h3 class="it-name">엠버<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">6도</span><span class="m str">◆◇</span><span class="m glass">롱</span></div><p class="it-desc">복숭아맛 리큐르 피치트리와 화이트 와인 베이스로 과일향이 더해진 릴렛블랑이 들어간 가벼운 칵테일</p></div>
+<div class="blk item" data-item-id="sig-korea-punch" data-sec="signature"><div class="it-top"><h3 class="it-name">코리아 펀치<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">4도</span><span class="m str">◆◆</span><span class="m glass">롱</span></div><p class="it-desc">코코넛(CO), 리치(LI), 아몬드(A). 세 가지 향이 어우러진 여름의 한 잔. 그래서 [코리아 펀치]. 달콤하고 향긋한 조합</p></div>
+<div class="blk item" data-item-id="sig-lijamong" data-sec="signature"><div class="it-top"><h3 class="it-name">리자몽<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">5도</span><span class="m str">◆◇</span><span class="m glass">롱</span><span class="m blurb">오늘의 픽은 당신!! 가자, 리자몽!</span></div><p class="it-desc">리치(리)와 자몽(자몽)이 만나 상큼하고 향긋한 청량함을 한 잔에 담았습니다. 그래서 이름도, 리자몽.</p></div>
+<div class="blk item" data-item-id="sig-botanic-citrus" data-sec="signature"><div class="it-top"><h3 class="it-name">보타닉 시트러스<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">9도</span><span class="m str">◆◆◆</span><span class="m glass">롱</span><span class="m blurb">코로 마시는 칵테일.</span></div><p class="it-desc">로즈마리를 함께 쉐이킹했습니다. 허브 향, 꽃 향, 복숭아 향이 부드럽게 섞이고 레몬의 산뜻함으로 마무리되는 잔.</p></div>
+<div class="blk item" data-item-id="sig-undead" data-sec="signature"><div class="it-top"><h3 class="it-name">언데드<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">18,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">21도</span><span class="m str">◆◆◆</span><span class="m glass">숏</span><span class="m badge">2026 Q2 신메뉴</span></div><p class="it-desc">다크럼과 데킬라의 묵직함, 살구브랜디와 라임즙의 산미, 시나몬향이 살짝 들어가는 어둡고 강렬한 한 잔.</p></div>
+<div class="blk item" data-item-id="sig-creamy-sunset" data-sec="signature"><div class="it-top"><h3 class="it-name">크리미 선셋<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">4도</span><span class="m str">◆◆</span><span class="m glass">핫</span><span class="m blurb">추운 밤의 따뜻한 위로</span></div><p class="it-desc">위스키, 우유 따뜻한 향신료 조합, 은은한 단맛과 향신료의 온기가 천천히 퍼지는, 조용한 저녁의 칵테일입니다</p></div>
+<div class="blk sec-head" data-sec="highball" data-keep="2" data-newpage="before"><div class="sec-eyebrow"><span class="sec-en">Highballs</span><span class="sec-no">02</span></div><h2 class="sec-ko">하이볼</h2><p class="sec-sub">기주 + 탄산수 — 약 4% 정도의 도수로 마시기 편한 술</p><p class="sec-note">탄산수 &gt; 드라이 하이볼 / 토닉 &gt; 밝은 하이볼 / 진저에일 &gt; 칵테일 같은 하이볼. 다른 술로 원하신다면, 그 술로도 하이볼로 만들어 드립니다.</p></div>
+<div class="blk item" data-item-id="hb-cassis" data-sec="highball"><div class="it-top"><h3 class="it-name">카시스 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 2도</span><span class="m glass">롱</span></div><p class="it-desc">블랙커런트 리큐르 &#x27;크렘 드 카시스&#x27;를 사용한 하이볼 ( 약 2도 )</p></div>
+<div class="blk item" data-item-id="hb-malibu" data-sec="highball"><div class="it-top"><h3 class="it-name">말리부 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 2도</span><span class="m glass">롱</span></div><p class="it-desc">코코넛 향  리큐르를 사용한 하이볼 ( 약 2도 )</p></div>
+<div class="blk item" data-item-id="hb-peachtree" data-sec="highball"><div class="it-top"><h3 class="it-name">피치트리 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 2도</span><span class="m glass">롱</span></div><p class="it-desc">복숭아 향 리큐르를 사용한 하이볼 ( 약 2도 )</p></div>
+<div class="blk item" data-item-id="hb-midori" data-sec="highball"><div class="it-top"><h3 class="it-name">미도리 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 2도</span><span class="m glass">롱</span></div><p class="it-desc">멜론향 리큐르를 사용한 하이볼 ( 약 2도 )</p></div>
+<div class="blk item" data-item-id="hb-aperol" data-sec="highball"><div class="it-top"><h3 class="it-name">아페롤 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 2도</span><span class="m glass">롱</span></div><p class="it-desc">오렌지와 허브향이 어우러진 아페롤을 사용한 하이볼 ( 약 2도 )</p></div>
+<div class="blk item" data-item-id="hb-x-rated" data-sec="highball"><div class="it-top"><h3 class="it-name">엑스레이티드 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 2도</span><span class="m glass">롱</span></div><p class="it-desc">열대과일 향 엑스레이티드를 사용한 하이볼 ( 약 2도 )</p></div>
+<div class="blk item" data-item-id="hb-white-port" data-sec="highball"><div class="it-top"><h3 class="it-name">화이트 포트 와인 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 3도</span><span class="m glass">롱</span></div><p class="it-desc">그라함 화이트 포트와인으로 만든 하이볼 ( 약 3도 )</p></div>
+<div class="blk item" data-item-id="hb-bacardi" data-sec="highball"><div class="it-top"><h3 class="it-name">바카디 럼 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 4도</span><span class="m glass">롱</span></div><p class="it-desc">럼을 사용한 하이볼 ( 약 4도 )</p></div>
+<div class="blk item" data-item-id="hb-vodka" data-sec="highball"><div class="it-top"><h3 class="it-name">보드카 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 4도</span><span class="m glass">롱</span></div><p class="it-desc">보드카를 사용한 하이볼 ( 약 4도 )</p></div>
+<div class="blk item" data-item-id="hb-tequila" data-sec="highball"><div class="it-top"><h3 class="it-name">데킬라 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 4도</span><span class="m glass">롱</span></div><p class="it-desc">데킬라를 사용한 하이볼  ( 약 4도 )</p></div>
+<div class="blk item" data-item-id="hb-jameson" data-sec="highball"><div class="it-top"><h3 class="it-name">제임슨 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 4도</span><span class="m glass">롱</span></div><p class="it-desc">아일랜드 위스키의 대명사 제임슨을 사용한 하이볼 ( 약 4도 )</p></div>
+<div class="blk item" data-item-id="hb-jw-black" data-sec="highball"><div class="it-top"><h3 class="it-name">조니워커 블랙 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 4도</span><span class="m glass">롱</span></div><p class="it-desc">블렌디드 위스키 조니워커 블랙을 사용한 하이볼 ( 약 4도 )</p></div>
+<div class="blk item" data-item-id="hb-monkey-shoulder" data-sec="highball"><div class="it-top"><h3 class="it-name">몽키숄더 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 4도</span><span class="m glass">롱</span></div><p class="it-desc">몰트 블렌디드 위스키 몽키숄더를 사용한 하이볼 ( 약 4도 )</p></div>
+<div class="blk item" data-item-id="hb-old-parr" data-sec="highball"><div class="it-top"><h3 class="it-name">올드 파 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 4도</span><span class="m glass">롱</span></div><p class="it-desc">블렌디드 위스키 올드파를 사용한 하이볼 ( 약 4도 )</p></div>
+<div class="blk item" data-item-id="hb-hwayo" data-sec="highball"><div class="it-top"><h3 class="it-name">화요 53도 하이볼<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 8도</span><span class="m glass">롱</span></div><p class="it-desc">전통주, 화요 53도로 만드는 하이볼 입니다. ( 약 8도 )</p></div>
+<div class="blk item" data-item-id="hb-absinthe" data-sec="highball"><div class="it-top"><h3 class="it-name">압생트 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 5도</span><span class="m glass">롱</span></div><p class="it-desc">압생트 하면 고흐, 그 술로 만든 하이볼 ( 약 5도 )</p></div>
+<div class="blk item" data-item-id="hb-st-germain" data-sec="highball"><div class="it-top"><h3 class="it-name">생제르맹 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 2도</span><span class="m glass">롱</span></div><p class="it-desc">엘더플라워 향과 열대과일, 복숭아, 감귤향이 좋은 하이볼 ( 약 2도 )</p></div>
+<div class="blk item" data-item-id="hb-benedictine" data-sec="highball"><div class="it-top"><h3 class="it-name">베네딕틴 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">약 5도</span><span class="m glass">롱</span></div><p class="it-desc">허니처럼 달콤한 허브 베네딕틴 하이볼 ( 약 5도 )</p></div>
+<div class="blk sec-head" data-sec="mocktail" data-keep="2" data-newpage="before"><div class="sec-eyebrow"><span class="sec-en">Mocktails</span><span class="sec-no">03</span></div><h2 class="sec-ko">논알콜 칵테일</h2><p class="sec-sub">알코올이 전혀 들어가지 않은 칵테일</p></div>
+<div class="blk item" data-item-id="mk-red-chill" data-sec="mocktail"><div class="it-top"><h3 class="it-name">레드 칠</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">논알콜</span><span class="m glass">롱</span></div><p class="it-desc">히비스커스와 오렌지, 트로피칼 그리고 여러 허브향이 들어가는 논알콜 음료/  월드 시그니처 배틀 4위 수상작</p></div>
+<div class="blk item" data-item-id="mk-yellow-wheel-fizz" data-sec="mocktail"><div class="it-top"><h3 class="it-name">옐로우 휠 피즈</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">논알콜</span><span class="m glass">롱</span></div><p class="it-desc">신선한 레몬과드라이비터오렌지 향, 자잘한 탄산감이 좋은 소다수로 만든 깔끔하고 청량한 음료</p></div>
+<div class="blk item" data-item-id="mk-shirley-temple" data-sec="mocktail"><div class="it-top"><h3 class="it-name">셜리 템플</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">논알콜</span><span class="m glass">롱</span></div><p class="it-desc">진저에일과 그레나딘시럽 그리고 레몬 가니쉬가 올라간 음료</p></div>
+<div class="blk item" data-item-id="mk-virgin-mule" data-sec="mocktail"><div class="it-top"><h3 class="it-name">버진 뮬</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">논알콜</span><span class="m glass">롱</span></div><p class="it-desc">모스코뮬에서 보드카를 빼고 라임주스와 진저에일로만 만든 음료</p></div>
+<div class="blk item" data-item-id="mk-green-tea-breeze" data-sec="mocktail"><div class="it-top"><h3 class="it-name">그린티 브리즈</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">논알콜</span><span class="m glass">롱</span></div><p class="it-desc">그린티의 은은한 깊이 위로 아몬드의 부드러움과 패션후르츠의 향이 맴돕니다. 상쾌하고 고요한 산뜻함.</p></div>
+<div class="blk item" data-item-id="mk-orange-breeze" data-sec="mocktail"><div class="it-top"><h3 class="it-name">오렌지 브리즈</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">논알콜</span><span class="m glass">롱</span></div><p class="it-desc">오렌지의 달콤함 위로 라임과 레몬의 산미, 아마레또의 고소함이 부드럽게 감싸 안습니다.</p></div>
+<div class="blk item" data-item-id="mk-elderflower-fizz" data-sec="mocktail"><div class="it-top"><h3 class="it-name">엘더플라워 피즈</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">논알콜</span><span class="m glass">롱</span></div><p class="it-desc">꽃이 피는 듯한 향과, 상큼한 레몬의 청량함. 쌉쌀한 토닉의 피니시까지 기억되는 한 잔</p></div>
+<div class="blk item" data-item-id="mk-pine-coco" data-sec="mocktail"><div class="it-top"><h3 class="it-name">파인코코</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">논알콜</span><span class="m glass">롱</span></div><p class="it-desc">파인애플과 코코넛, 아몬드가 어우러진 부드러움. 크랜베리와 라임의 산미로 깔끔하게 마무리</p></div>
+<div class="blk item" data-item-id="mk-smoky-pecan-collins" data-sec="mocktail"><div class="it-top"><h3 class="it-name">스모키 피칸 콜린스</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">논알콜</span><span class="m glass">롱</span></div><p class="it-desc">피칸과 스모키 향이 은은하게 남는, 담백하고 고소한 오후의 콜린스</p></div>
+<div class="blk item" data-item-id="mk-honey-spice-breeze" data-sec="mocktail"><div class="it-top"><h3 class="it-name">허니스파이스 브리즈</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">논알콜</span><span class="m glass">롱</span></div><p class="it-desc">바닐라와 펌킨 스파이스, 허니가 어우러진 포근한 바람 한 잔</p></div>
+<div class="blk item" data-item-id="mk-jasmine-cloud" data-sec="mocktail"><div class="it-top"><h3 class="it-name">자스민 클라우드</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">논알콜</span><span class="m glass">롱</span></div><p class="it-desc">은은한 자스민 향 위로 구름처럼 부드러운 크림이 내려 앉은 화사한 음료</p></div>
+<div class="blk item" data-item-id="mk-cinnamon-sunset" data-sec="mocktail"><div class="it-top"><h3 class="it-name">시나몬 선셋</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">논알콜</span><span class="m glass">롱</span></div><p class="it-desc">시나몬 소스와 스파이스 향 그리고 에스프레소가 만난, 여운이 깊은 오트 밀크 음료</p></div>
+<div class="blk sec-head" data-sec="long" data-keep="2" data-newpage="before"><div class="sec-eyebrow"><span class="sec-en">Long Drinks</span><span class="sec-no">04</span></div><h2 class="sec-ko">롱 드링크</h2><p class="sec-sub">상대적으로 알코올 도수가 낮은 칵테일입니다</p></div>
+<div class="blk item" data-item-id="long-cassis-orange" data-sec="long"><div class="it-top"><h3 class="it-name">카시스 오렌지</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">2도</span><span class="m str">◆</span><span class="m glass">롱</span></div><p class="it-desc">블랙커런트 리큐르 &#x27;크렘 드 카시스&#x27;와 오렌지주스로 만드는 칵테일. 술 맛이 전혀 안 나는 거의 주스 수준의 칵테일.</p></div>
+<div class="blk item" data-item-id="long-malibu-orange-pine" data-sec="long"><div class="it-top"><h3 class="it-name">말리부 오렌지/ 말리부 파인애플</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">2도</span><span class="m str">◆</span><span class="m glass">롱</span></div><p class="it-desc">정말 간단한 칵테일, 오렌지 주스 또는 파인애플 주스에 말리부 럼을 추가한 칵테일 코코넛향을 좋아한다면 추천</p></div>
+<div class="blk item" data-item-id="long-aperol-cooler" data-sec="long"><div class="it-top"><h3 class="it-name">아페롤 쿨러</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">5도</span><span class="m str">◆◇</span><span class="m glass">롱</span></div><p class="it-desc">오렌지빛 리큐르 아페롤과 복숭아맛 리큐르, 피치트리 그리고 크랜베리주스, 오렌지주스, 탄산수가 들어간 칵테일</p></div>
+<div class="blk item" data-item-id="long-boston-cooler" data-sec="long"><div class="it-top"><h3 class="it-name">보스턴 쿨러</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">11도</span><span class="m str">◆◆◇</span><span class="m glass">롱</span></div><p class="it-desc">럼과 레몬주스, 진저에일로 만드는 상큼하고 청량한 칵테일</p></div>
+<div class="blk item" data-item-id="long-irish-boilermaker" data-sec="long"><div class="it-top"><h3 class="it-name">아이리쉬 보일러메이커</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">20,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">7도</span><span class="m str">◆◆◆◆◆</span><span class="m glass">롱</span><span class="m blurb">한 잔에 넘어갈 수 있어요. 조심!</span></div><p class="it-desc">아이리쉬 흑맥주 기네스 + 아이리쉬 위스키 제임슨 1샷 ☞ 아이리쉬 보일러메이커</p></div>
+<div class="blk item" data-item-id="long-tropical-lychee" data-sec="long"><div class="it-top"><h3 class="it-name">트로피칼 리치</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">5도</span><span class="m str">◆◇</span><span class="m glass">롱</span></div><p class="it-desc">달콤한 리치 리큐르 콰이페와 엑스레이티드, 토닉워터로 마는, 마시기 편한 칵테일</p></div>
+<div class="blk item" data-item-id="long-cuba-libre" data-sec="long"><div class="it-top"><h3 class="it-name">쿠바 리브레</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">7도</span><span class="m str">◆◇</span><span class="m glass">롱</span></div><p class="it-desc">럼과 라임주스 그리고 콜라로 만든 칵테일</p></div>
+<div class="blk item" data-item-id="long-dark-n-stormy" data-sec="long"><div class="it-top"><h3 class="it-name">다크 앤 스토미</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">7도</span><span class="m str">◆◇</span><span class="m glass">롱</span></div><p class="it-desc">다크럼과 진저에일의 조합에 라임가니쉬가 올라갑니다.</p></div>
+<div class="blk item" data-item-id="long-tequila-sunrise" data-sec="long"><div class="it-top"><h3 class="it-name">데킬라 썬라이즈</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">14,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">5도</span><span class="m str">◆◇</span><span class="m glass">롱</span></div><p class="it-desc">데킬라와 오렌지주스, 그레나딘 시럽으로 만든, 해돋이색을 닮은 칵테일</p></div>
+<div class="blk item" data-item-id="long-sex-on-the-beach" data-sec="long"><div class="it-top"><h3 class="it-name">섹스 온 더 비치</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">14,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">7도</span><span class="m str">◆◆</span><span class="m glass">롱</span></div><p class="it-desc">보드카에 피치리큐르, 크랜베리주스, 오렌지주스로 만든 칵테일</p></div>
+<div class="blk item" data-item-id="long-peach-crush" data-sec="long"><div class="it-top"><h3 class="it-name">피치 크러쉬</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">3도</span><span class="m str">◆</span><span class="m glass">롱</span></div><p class="it-desc">복숭아맛 리큐르 피치트리로 만드는 달콤새콤한 칵테일 레몬주스, 크랜베리주스가 들어갑니다.</p></div>
+<div class="blk item" data-item-id="long-peach-coco" data-sec="long"><div class="it-top"><h3 class="it-name">피치 코코</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">14,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">6도</span><span class="m str">◆◆</span><span class="m glass">롱</span></div><p class="it-desc">복숭아맛 리큐르, 피치트리와 코코넛 향 말리부럼 그리고 크랜베리주스, 오렌지주스, 탄산수가 들어간 과일향 칵테일</p></div>
+<div class="blk item" data-item-id="long-long-island" data-sec="long"><div class="it-top"><h3 class="it-name">롱아일랜드 아이스티</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">13도</span><span class="m str">◆◆◆◆◇</span><span class="m glass">롱</span><span class="m blurb">우든탬퍼 판매 2위</span></div><p class="it-desc">진, 럼, 보드카, 데킬라, 트리플섹, 레몬주스, 콜라로 만드는 레몬아이스티맛과 색이 나는 칵테일</p></div>
+<div class="blk item" data-item-id="long-mojito" data-sec="long"><div class="it-top"><h3 class="it-name">모히또</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">7도</span><span class="m str">◆◆◇</span><span class="m glass">롱</span></div><p class="it-desc">신선한 라임과 민트, 그리고 럼과 탄산수가 들어간 이제는 누구나 아는 그 몰디브, 그 칵테일 모히또 입니다.</p><p class="it-note">하루 한 잔.</p></div>
+<div class="blk item" data-item-id="long-june-bug" data-sec="long"><div class="it-top"><h3 class="it-name">준벅</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">4도</span><span class="m str">◆◇</span><span class="m glass">롱</span><span class="m blurb">달콤한 칵테일 1위</span></div><p class="it-desc">달달한 칵테일 NO.1 미도리, 바나나시럽, 말리부, 스윗앤사워, 파인애플주스가 들어간 트로피컬 칵테일</p></div>
+<div class="blk item" data-item-id="long-gin-fizz" data-sec="long"><div class="it-top"><h3 class="it-name">진 피즈</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">8도</span><span class="m str">◆◆</span><span class="m glass">롱</span></div><p class="it-desc">허브향이 좋은 진에 레몬주스와 탄산수로 만드는 칵테일</p></div>
+<div class="blk item" data-item-id="long-gin-rickey" data-sec="long"><div class="it-top"><h3 class="it-name">진 리키</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">8도</span><span class="m str">◆◆</span><span class="m glass">롱</span></div><p class="it-desc">허브향이 좋은 진에 라임주스와 탄산수로 만드는 칵테일</p></div>
+<div class="blk item" data-item-id="long-gin-tonic" data-sec="long"><div class="it-top"><h3 class="it-name">진 토닉</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">14,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">7도</span><span class="m str">◆◆</span><span class="m glass">롱</span><span class="m blurb">진을 바꿔서 나만의 G&amp;T를 :)</span></div><p class="it-desc">허브향이 좋은 진과 토닉워터를 섞어서 만든 칵테일 // 상큼, 향긋</p><p class="it-desc">고든스 ( 14,000원)/ 탱커레이 넘버 10( 16,000원)</p><p class="it-desc">저는 빠에 가면 첫 잔은 진토닉으로 시작합니다 :)</p></div>
+<div class="blk item" data-item-id="long-moscow-mule" data-sec="long"><div class="it-top"><h3 class="it-name">모스코 뮬</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">6도</span><span class="m str">◆◆◇</span><span class="m glass">롱</span></div><p class="it-desc">보드카와 라임주스, 진저에일로 만든 칵테일, 기주를 바꿔서 다양한 모스코뮬의 변형도 도전 해보세요 :)</p><p class="it-desc">모스코뮬(보드카-1.5만), 멕시칸뮬(데킬라-2만), 쿠반뮬(럼-1.5만), 런던뮬(고든스진-1.5만),켄터키뮬(와일드터키-2만)</p></div>
+<div class="blk item" data-item-id="long-jack-and-coke" data-sec="long"><div class="it-top"><h3 class="it-name">잭 콕</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m glass">롱</span></div><p class="it-desc">잭 다니엘과 콜라.</p></div>
+<div class="blk item" data-item-id="long-irish-car-bomb" data-sec="long"><div class="it-top"><h3 class="it-name">아이리쉬 카밤</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">20,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m glass">롱</span></div><p class="it-desc">기네스 흑맥주에 베일리스와 제임슨 한 샷을 떨어뜨려 마시는 칵테일.</p></div>
+<div class="blk sec-head" data-sec="short" data-keep="2" data-newpage="before"><div class="sec-eyebrow"><span class="sec-en">Short Drinks</span><span class="sec-no">05</span></div><h2 class="sec-ko">숏 드링크</h2><p class="sec-sub">상대적으로 알코올 도수가 높은 칵테일입니다</p><p class="sec-note">◆ = 소주 1잔과 같은 강도</p></div>
+<div class="blk item" data-item-id="short-gimlet" data-sec="short"><div class="it-top"><h3 class="it-name">김렛</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">22도</span><span class="m str">◆◆◆◇</span><span class="m glass">숏</span></div><p class="it-desc">진과 라임주스를 쉐이킹한 칵테일 // 신맛이 특징 :)</p><p class="it-desc">고든스( 16,000원 )/ 탱커레이 넘버10( 19,000원 )</p></div>
+<div class="blk item" data-item-id="short-daiquiri" data-sec="short"><div class="it-top"><h3 class="it-name">다이키리</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">20도</span><span class="m str">◆◆◆◇</span><span class="m glass">숏</span></div><p class="it-desc">럼과 라임주스를 쉐이킹한 칵테일입니다.  // 신맛이 특징 :)</p></div>
+<div class="blk item" data-item-id="short-margarita" data-sec="short"><div class="it-top"><h3 class="it-name">마가리타</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">22도</span><span class="m str">◆◆◆◇</span><span class="m glass">숏</span></div><p class="it-desc">데킬라와 라임주스, 트리플섹을 쉐이킹한 칵테일 // 잔 테두리에 소금이 있습니다.</p></div>
+<div class="blk item" data-item-id="short-cosmopolitan" data-sec="short"><div class="it-top"><h3 class="it-name">코스모폴리탄</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">14,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">17도</span><span class="m str">◆◆◇</span><span class="m glass">숏</span></div><p class="it-desc">보드카, 트리플섹, 라임주스, 크랜베리주스를 쉐이킹한 상큼한 칵테일입니다.</p></div>
+<div class="blk item" data-item-id="short-sidecar" data-sec="short"><div class="it-top"><h3 class="it-name">사이드 카</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">19,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">18도</span><span class="m str">◆◆</span><span class="m glass">숏</span></div><p class="it-desc">포도주를 증류한 꼬냑과 트리플섹, 레몬주스, 심플 시럽이 들어간 상큼한 오렌지 향 칵테일입니다.</p></div>
+<div class="blk item" data-item-id="short-dry-martini" data-sec="short"><div class="it-top"><h3 class="it-name">드라이 마티니</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">28도</span><span class="m str">◆◆◆◆</span><span class="m glass">숏</span><span class="m blurb">왕</span></div><p class="it-desc">진, 드라이 버무스를 저어서 만든 마티니, 단맛이 나는 칵테일이 싫다면 이 걸로 주문하세요 :)</p></div>
+<div class="blk item" data-item-id="short-vesper-martini" data-sec="short"><div class="it-top"><h3 class="it-name">베스퍼 마티니</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">32도</span><span class="m str">◆◆◆◆◆◆◆◇</span><span class="m glass">숏</span><span class="m blurb">알코올 가성비 최고 (1인 1잔)</span></div><p class="it-desc">진, 보드카, 릴레블랑을 쉐이킹한 마티니</p><p class="it-desc">007영화 [ 카지노로얄 ]에서 제임스 본드가 직접 말한 레시피, 그대로 만듭니다.</p></div>
+<div class="blk item" data-item-id="short-espresso-martini" data-sec="short"><div class="it-top"><h3 class="it-name">에스프레소 마티니</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">17도</span><span class="m str">◆◆◆◇</span><span class="m glass">숏</span><span class="m blurb">카페인과 알코올을 한 잔에 :)</span></div><p class="it-desc">보드카, 깔루아, 에스프레소가 들어가는 마티니 스타일 칵테일 ( Wake me up!! Fuck me up!! )</p></div>
+<div class="blk item" data-item-id="short-valencia" data-sec="short"><div class="it-top"><h3 class="it-name">발렌시아</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">14,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">12도</span><span class="m str">◆◆◇</span><span class="m glass">숏</span></div><p class="it-desc">살구맛, 애프리코트 브랜디와 오렌지 주스가 들어간 향긋한 오렌지 향이 느껴지는 칵테일</p></div>
+<div class="blk item" data-item-id="short-faust" data-sec="short"><div class="it-top"><h3 class="it-name">파우스트</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">20,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">40도</span><span class="m str">◆◆◆◆◆◇</span><span class="m glass">숏</span><span class="m blurb">경고 — 자신 있는 분만!</span><span class="m warn">주의</span></div><p class="it-desc">75.5도의 럼과 카시스, 거기에 또 화이트 럼이 들어가는 도수는 극강, 맛은 묘하게 매력적인 한 잔</p></div>
+<div class="blk item" data-item-id="short-catharsis" data-sec="short"><div class="it-top"><h3 class="it-name">카타르시스</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">20,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">42도</span><span class="m str">◆◆◆◆◆◇</span><span class="m glass">숏</span><span class="m blurb">경고 — 자신 있는 분만!</span><span class="m warn">주의</span></div><p class="it-desc">75.5도의 럼과 아마레또 리큐르, 거기에 라임즙이 들어가는 도수 쎈, 맛은 스윗, 사워!! 마성의 한 잔</p></div>
+<div class="blk item" data-item-id="short-ps-i-love-you" data-sec="short"><div class="it-top"><h3 class="it-name">PS. I LOVE YOU ♥</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">16도</span><span class="m str">◆◆◇</span><span class="m glass">숏</span></div><p class="it-desc">아이리쉬 위스키와 크림으로 만든 베일리스와 다크럼, 아마레또, 깔루아 그리고 크림이 들어간 달콤한 칵테일</p></div>
+<div class="blk item" data-item-id="short-okbodan" data-sec="short"><div class="it-top"><h3 class="it-name">옥보단</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">18,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">5도</span><span class="m str">◆</span><span class="m glass">숏</span></div><p class="it-desc">복숭아와 코코넛, 새콤한 과즙의 유혹, 입 안 가득 퍼지는 상큼달콤한 열대 한 모금</p></div>
+<div class="blk item" data-item-id="short-orgasm" data-sec="short"><div class="it-top"><h3 class="it-name">오르가즘</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">18,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">15도</span><span class="m str">◆◆◆</span><span class="m glass">숏</span></div><p class="it-desc">크리미한 베일리스, 살구향 아마레또, 커피향 깔루아, 이 세 리큐르로 쉐이킹한 달콤한 칵테일</p></div>
+<div class="blk item" data-item-id="short-baileys-milk" data-sec="short"><div class="it-top"><h3 class="it-name">베일리스 밀크</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">14,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">5도</span><span class="m str">◆</span><span class="m glass">숏</span><span class="m blurb">칼루아 밀크를 좋아한다면 이걸</span></div><p class="it-desc">아이리쉬 크림 리큐르 베일리스와 밀크로 만든 달콤한 칵테일, 깔루아 밀크를 좋아한다면 이 것도 맘에 들거예요</p></div>
+<div class="blk item" data-item-id="short-kahlua-milk" data-sec="short"><div class="it-top"><h3 class="it-name">깔루아 밀크</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">14,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">5도</span><span class="m str">◆</span><span class="m glass">숏</span></div><p class="it-desc">커피맛 깔루아와 밀크로 만든 칵테일, 깔루아 밀크를 좋아한다면 다음은 베일리스 밀크 어때요?</p></div>
+<div class="blk item" data-item-id="short-negroni" data-sec="short"><div class="it-top"><h3 class="it-name">네그로니</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">21도</span><span class="m str">◆◆◆◇</span><span class="m glass">숏</span><span class="m blurb">쌉쌀하고 어른스럽고, 뼛속까지 클래식</span></div><p class="it-desc">캄파리, 진, 스위트 버무스, 그리고 오렌지 필이 들어가는 칵테일, 칵테일 단 맛이 질렸다면 쌉쌀한 네그로니가 정답!!</p></div>
+<div class="blk item" data-item-id="short-boulevardier" data-sec="short"><div class="it-top"><h3 class="it-name">불바디에</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">18,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">20도</span><span class="m str">◆◆◆◇</span><span class="m glass">숏</span><span class="m blurb">네그로니를 좋아한다면 이걸</span></div><p class="it-desc">캄파리, 버번 위스키, 스위트 버무스, 레몬필이 들어가는 칵테일, 네그로니에서 진을 버번으로 바꾸면 이 칵테일!!</p></div>
+<div class="blk item" data-item-id="short-black-russian" data-sec="short"><div class="it-top"><h3 class="it-name">블랙 러시안</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">22도</span><span class="m str">◆◆◆</span><span class="m glass">숏</span></div><p class="it-desc">깔루아와 보드카로 만든 칵테일입니다. 단순하고 직관적이죠. 맛있어요</p></div>
+<div class="blk item" data-item-id="short-brave-bull" data-sec="short"><div class="it-top"><h3 class="it-name">브레이브 불</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">22도</span><span class="m str">◆◆◆</span><span class="m glass">숏</span><span class="m blurb">블랙 러시안을 좋아한다면 이걸</span></div><p class="it-desc">블랙러시안에서 보드카를 데킬라로 바꾸면 브레이브 불 Brave Bull -!!, 데킬라를 좋아한다면 이렇게 드셔보세요</p></div>
+<div class="blk item" data-item-id="short-godfather" data-sec="short"><div class="it-top"><h3 class="it-name">갓파더</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">25도</span><span class="m str">◆◆◆◇</span><span class="m glass">숏</span><span class="m blurb">우든탬퍼 판매 3위</span></div><p class="it-desc">위스키와 아마레또 리큐르로 만든 칵테일입니다.</p></div>
+<div class="blk item" data-item-id="short-godmother" data-sec="short"><div class="it-top"><h3 class="it-name">갓마더</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">25도</span><span class="m str">◆◆◆◇</span><span class="m glass">숏</span><span class="m blurb">갓파더를 좋아한다면 이걸</span></div><p class="it-desc">갓파더에서, 위스키를 보드카로 바꾸면 갓마더가 됩니다.</p></div>
+<div class="blk item" data-item-id="short-french-connection" data-sec="short"><div class="it-top"><h3 class="it-name">프렌치 커넥션</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">18,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">22도</span><span class="m str">◆◆◇</span><span class="m glass">숏</span><span class="m blurb">갓파더를 좋아한다면 이걸</span></div><p class="it-desc">포도주를 증류한 꼬냑과 아마레또 리큐르로 만든 칵테일입니다.</p></div>
+<div class="blk item" data-item-id="short-old-fashioned" data-sec="short"><div class="it-top"><h3 class="it-name">올드패션드</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">19,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">40도</span><span class="m str">◆◆◆</span><span class="m glass">숏</span><span class="m blurb">정의상 클래식</span></div><p class="it-desc">와일드터키와 앙고스투라 비터로 만드는  이름 그대로 올드 패션드 칵테일</p></div>
+<div class="blk item" data-item-id="short-manhattan" data-sec="short"><div class="it-top"><h3 class="it-name">맨하탄</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">20,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">30도</span><span class="m str">◆◆◆◇</span><span class="m glass">숏</span><span class="m blurb">여왕</span></div><p class="it-desc">라이 위스키, 스위트 버무스, 앙고스투라 비터, 마무리한 후에 마라스키노 체리를 퐁당!</p></div>
+<div class="blk item" data-item-id="short-rob-roy" data-sec="short"><div class="it-top"><h3 class="it-name">롭로이</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">19,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">26도</span><span class="m str">◆◆◆◇</span><span class="m glass">숏</span><span class="m blurb">맨해튼의 변주</span></div><p class="it-desc">스카치 위스키, 스위트 버무스, 앙고스투라 비터, 마무리한 후에 마라스키노 체리를 퐁당!</p></div>
+<div class="blk item" data-item-id="short-rusty-nail" data-sec="short"><div class="it-top"><h3 class="it-name">러스티 네일</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">18,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">27도</span><span class="m str">◆◆◆◇</span><span class="m glass">숏</span><span class="m blurb">단골이 생길 만큼 매력적인</span></div><p class="it-desc">올드파 12, 위스키 베이스에 허브와 꿀로 만든 리큐르,드람뷔를 섞어 만드는 칵테일</p></div>
+<div class="blk item" data-item-id="short-whisky-sour" data-sec="short"><div class="it-top"><h3 class="it-name">위스키 사워</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">20,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">30도</span><span class="m str">◆◆◆◆</span><span class="m glass">숏</span><span class="m blurb">밝은 위스키 칵테일? 좋지.</span></div><p class="it-desc">와일드터키 8년 위스키를 베이스로 레몬즙과 시럽과 함께 쉐이킹한 칵테일</p></div>
+<div class="blk sec-head" data-sec="beer" data-keep="2" data-newpage="before"><div class="sec-eyebrow"><span class="sec-en">Beer</span><span class="sec-no">06</span></div><h2 class="sec-ko">맥주</h2><p class="sec-sub">곡물(보리, 밀 등)을 발효시켜 만든 술</p></div>
+<div class="blk item" data-item-id="beer-guinness" data-sec="beer"><div class="it-top"><h3 class="it-name">기네스 드래프트</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">10,000</span><span class="won">원</span></span><span class="p-sub">440ml 캔</span></div></div><div class="it-meta"><span class="m abv">4.2도</span><span class="m style">흑맥주</span><span class="m origin">아일랜드</span></div><p class="it-desc">아로마 — 구운 맥아, 구운 커피, 다크 초콜릿</p><p class="it-desc">맛 — 구운 커피, 카카오</p><p class="it-desc">피니시 — 길고 부드럽게</p><p class="it-desc">세계에서 가장 많이 팔리는 흑맥주</p></div>
+<div class="blk item" data-item-id="beer-sapporo" data-sec="beer"><div class="it-top"><h3 class="it-name">삿포로</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">10,000</span><span class="won">원</span></span><span class="p-sub">500ml 캔</span></div></div><div class="it-meta"><span class="m abv">5도</span><span class="m style">라거</span><span class="m origin">일본</span></div><p class="it-desc">아로마 — 곡물</p><p class="it-desc">맛 — 가볍고 깔끔한 곡물의 단맛, 은은한 홉</p><p class="it-desc">피니시 — 깔끔하게</p></div>
+<div class="blk sec-head" data-sec="wine" data-keep="2" data-newpage="before"><div class="sec-eyebrow"><span class="sec-en">Wine</span><span class="sec-no">07</span></div><h2 class="sec-ko">와인</h2><p class="sec-sub">포도를 발효시켜 만든 술 — 병으로 제공됩니다</p></div>
+<div class="blk item" data-item-id="wine-19crimes" data-sec="wine"><div class="it-top"><h3 class="it-name">19 크라임스 업라이징 레드</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">65,000</span><span class="won">원</span></span><span class="p-sub">병 750 ml</span></div></div><div class="it-meta"><span class="m abv">15도</span><span class="m style">레드 와인</span><span class="m origin">호주</span><span class="m grapes">품종 쉬라즈, 메를로, 카베르네 소비뇽</span><span class="m blurb">저희 가게 픽 ;)</span></div><p class="it-desc">아로마-럼,라즈베리,블랙베리,모카,캐러멜,감초</p><p class="it-desc">맛-풍성한,토피,시나몬,달콤한,향신료</p><p class="it-desc">피니시-바닐라,초콜릿,타바코</p><p class="it-desc">바디: ★★★★ 타닌:★★★ 당도:★★ 산미:★★★</p><p class="it-desc">럼 배럴에서 30일 숙성 후, 프렌치, 아메리칸 오크통에서 숙성을 거쳤습니다.</p><p class="it-desc">럼에서 비롯한 달콤한 향신료 아로마가 느껴져 전반적으로 부드러운 느낌을 줍니다,</p></div>
+<div class="blk item" data-item-id="wine-submission" data-sec="wine"><div class="it-top"><h3 class="it-name">서브미션 까베르네 쇼비뇽</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">62,000</span><span class="won">원</span></span><span class="p-sub">병 750 ml</span></div></div><div class="it-meta"><span class="m abv">14.5도</span><span class="m style">레드 와인</span><span class="m origin">미국</span><span class="m grapes">품종 카베르네 소비뇽, 메를로, 말벡</span><span class="m blurb">이건 다들 좋아해</span></div><p class="it-desc">아로마- 검붉은 과일, 바닐라, 오크, 흑연, 블랙체리, 블랙커런트, 삼나무</p><p class="it-desc">맛- 체리, 바닐라, 초콜릿, 향신료</p><p class="it-desc">바디: ★★★★★ 타닌:★★★ 당도:★★ 산미:★★★</p><p class="it-desc">묵직하고 크리미한 와인, 과실향이 좋게 느껴져 부드러운 목 넘김이 좋습니다.</p><p class="it-note">풍성하고 크리미하며 과일 맛이 가득하고 마무리가 부드럽습니다.</p></div>
+<div class="blk item" data-item-id="wine-elephant" data-sec="wine"><div class="it-top"><h3 class="it-name">엘리펀트 인 더 룸 피노누아</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">65,000</span><span class="won">원</span></span><span class="p-sub">병 750 ml</span></div></div><div class="it-meta"><span class="m abv">14도</span><span class="m style">레드 와인</span><span class="m origin">호주</span><span class="m grapes">품종 피노누아</span><span class="m blurb">&quot; 내 아내가 제일 좋아하는 ;) &quot;</span></div><p class="it-desc">아로마-체리,바닐라,초콜릿</p><p class="it-desc">맛-딸기,과일잼,자두</p><p class="it-desc">피니시-오크,블랙베리</p><p class="it-desc">바디: ★★★ 타닌:★★ 당도:★★ 산미:★★★★  [ VIVINO 평점: 3.6 ]</p></div>
+<div class="blk item" data-item-id="wine-twohands" data-sec="wine"><div class="it-top"><h3 class="it-name">투 핸즈 블루 스카이</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">85,000</span><span class="won">원</span></span><span class="p-sub">병 750 ml</span></div></div><div class="it-meta"><span class="m abv">14.5도</span><span class="m style">레드 와인</span><span class="m origin">호주 맥라렌 베일</span><span class="m grapes">품종 쉬라즈 100%</span></div><p class="it-desc">아로마- 블랙베리, 자두, 바닐라, 오크</p><p class="it-desc">맛- 자두, 블랙베리, 후추, 스파이스</p><p class="it-desc">피니시- 오크, 은은한 허브, 스모크</p><p class="it-desc">바디: ★★★★ 타닌:★★★ 당도:★ 산미:★★★  [ VIVINO 평점: 3.6 ]</p></div>
+<div class="blk item" data-item-id="wine-wakefield" data-sec="wine"><div class="it-top"><h3 class="it-name">웨이크 필드 리저브 파셀 쉬라즈</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">58,000</span><span class="won">원</span></span><span class="p-sub">병 750 ml</span></div></div><div class="it-meta"><span class="m abv">14.5도</span><span class="m style">레드 와인</span><span class="m origin">호주</span><span class="m grapes">품종 쉬라즈</span></div><p class="it-desc">아로마- 블랙 플럼, 레드커런트, 체리, 은은한 오크 스파이스</p><p class="it-desc">맛- 라즈베리, 블랙베리, 잘 익은 잼, 리코리스, 풍성한 과실감</p><p class="it-desc">피니시- 바이올렛과 산미가 이어지며 부드럽고 풍성하게 마무리</p><p class="it-desc">바디: ★★★★ 타닌:★★★ 당도:★ 산미:★★★★</p></div>
+<div class="blk item" data-item-id="wine-alamos" data-sec="wine"><div class="it-top"><h3 class="it-name">알라모스 말벡 2024</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">65,000</span><span class="won">원</span></span><span class="p-sub">병</span></div></div><div class="it-meta"><span class="m abv">13도</span><span class="m style">레드 와인</span><span class="m origin">아르헨티나</span><span class="m grapes">품종 말벡</span></div><p class="it-desc">아로마- 블랙베리, 다크 체리, 화이트 페퍼, 초콜릿, 블랙커런트, 화이트 페퍼, 달콤한 차잎 향, 얇게 썬 초콜릿 향</p><p class="it-desc">맛- 플로럴, 감초, 자두, 블랙베리, 부드러운 맛, 균형잡힌 타닌,</p><p class="it-desc">바디: ★★★ 타닌:★★★ 당도:★ 산미:★★ [ VIVINO 평점: 3.8 ]</p><p class="it-desc">미디엄 바디에 부드러운 타닌, 과실 향이 가득한 미디엄 피니시</p><p class="it-note">중간 바디, 부드러운 타닌, 풍부한 과일 맛, 중간 피니시.</p></div>
+<div class="blk item" data-item-id="wine-dondavid" data-sec="wine"><div class="it-top"><h3 class="it-name">돈 데이비드 리저브 말벡</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">56,000</span><span class="won">원</span></span><span class="p-sub">병</span></div></div><div class="it-meta"><span class="m abv">12도</span><span class="m style">레드 와인</span><span class="m origin">아르헨티나</span><span class="m grapes">품종 말벡</span></div><p class="it-desc">아로마- 자두잼, 건포도, 초콜릿, 은은한 오크</p><p class="it-desc">맛- 잘 익은 검붉은 과실감, 부드러운 단맛, 둥근 탄닌감</p><p class="it-desc">피니시- 오크와 초콜릿 여운이 부드럽게 남는 긴 마무리</p><p class="it-desc">바디: ★★★★ 타닌:★★★ 당도:★★ 산미:★★★</p></div>
+<div class="blk item" data-item-id="wine-conosur" data-sec="wine"><div class="it-top"><h3 class="it-name">코노 수르 그란 레세르바 시라 / 칠레</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">65,000</span><span class="won">원</span></span><span class="p-sub">병</span></div></div><div class="it-meta"><span class="m abv">14.5도</span><span class="m style">레드 와인</span><span class="m origin">칠레 (산안토니오 밸리)</span><span class="m grapes">품종 시라 100%</span></div><p class="it-desc">아로마- 블랙베리, 자두, 후추, 바이올렛(제비꽃)</p><p class="it-desc">맛- 검붉은 과일, 체리, 다크 초콜릿, 오크, 향신료</p><p class="it-desc">피니시- 스모크, 다크 초콜릿, 묵직하고 매끄러운 여운</p><p class="it-desc">바디: ★★★★ 타닌: ★★★★ 당도: ★ 산미: ★★★ [ vivino평점: 3.8 ]</p></div>
+<div class="blk item" data-item-id="wine-saintcosme" data-sec="wine"><div class="it-top"><h3 class="it-name">생 코슴 꼬뜨 뒤 론</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">61,000</span><span class="won">원</span></span><span class="p-sub">병</span></div></div><div class="it-meta"><span class="m abv">14.5도</span><span class="m style">레드 와인</span><span class="m origin">프랑스</span><span class="m grapes">품종 시라</span></div><p class="it-desc">아로마- 딸기 콩포트, 라일락, 블랙페퍼, 은은한 허브</p><p class="it-desc">맛- 검붉은 과실감, 리코리스, 스파이스, 부드러운 탄닌</p><p class="it-desc">피니시- 허브와 후추 향이 은은하게 남는 드라이한 마무리</p><p class="it-desc">바디: ★★★ 타닌:★★★ 당도:★ 산미:★★★</p></div>
+<div class="blk item" data-item-id="wine-kungfugirl" data-sec="wine"><div class="it-top"><h3 class="it-name">쿵푸걸 리슬링</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">55,000</span><span class="won">원</span></span><span class="p-sub">병</span></div></div><div class="it-meta"><span class="m abv">12도</span><span class="m style">화이트 와인</span><span class="m origin">미국</span><span class="m grapes">품종 리슬링</span></div><p class="it-desc">아로마- 건살구, 꿀, 라임, 오렌지껍질, 복숭아 향</p><p class="it-desc">맛- 상큼한 신맛과 적당한 단맛 밸런스가 좋음</p><p class="it-desc">피니시- 긴 피니시, 풍부한 미네랄로 마무리 함</p><p class="it-desc">바디: ★★ 타닌:★ 당도:★★ 산미:★★★★</p></div>
+<div class="blk item" data-item-id="wine-stonebay" data-sec="wine"><div class="it-top"><h3 class="it-name">스톤베이 쇼비뇽블랑</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">61,000</span><span class="won">원</span></span><span class="p-sub">병</span></div></div><div class="it-meta"><span class="m abv">12.5도</span><span class="m style">화이트 와인</span><span class="m origin">뉴질랜드</span><span class="m grapes">품종 소비뇽 블랑</span></div><p class="it-desc">아로마- 허브, 건초, 레몬, 시트러스</p><p class="it-desc">맛- 산뜻한, 청포도, 풋사과, 풀</p><p class="it-desc">피니시- 부드럽고, 상쾌한, 청량함</p><p class="it-desc">바디: ★★★ 타닌:★ 당도:★ 산미:★★★★</p></div>
+<div class="blk grp-head" data-tocgroup="whisky" data-keep="1" data-newpage="before"><div class="grp-en">Whisky &amp; Spirits</div><h1 class="grp-ko">위스키</h1><div class="grp-rule"></div><p class="grp-meta">6가지 갈래, 모두 59종</p></div>
+<div class="blk sec-head" data-sec="blended" data-keep="2"><div class="sec-eyebrow"><span class="sec-en">Blended Whisky (Scotch)</span><span class="sec-no">08</span></div><h2 class="sec-ko">블렌디드 위스키</h2><p class="sec-sub">각기 다른 증류소에서 생산된 위스키를 블렌딩한 위스키</p></div>
+<div class="blk item" data-item-id="w-royal-salute-21" data-sec="blended"><div class="it-top"><h3 class="it-name">로얄살루트 21<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">40,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span></div><p class="it-desc">증류소: ( 스트라스아일라 등등 )/ 향 또는 맛: 꽃,바닐라, 서양 배, 체리, 멜론, 스모키, 헤이즐넛, 오크</p></div>
+<div class="blk item" data-item-id="w-old-parr-12" data-sec="blended"><div class="it-top"><h3 class="it-name">올드 파 12</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span></div><p class="it-desc">증류소: ( 크라겐모어 등등 )/ 향 또는 맛: 오크, 셰리, 시나몬, 허브, 토피, 견과류, 캐러멜, 스모키, 과일, 스파이시</p></div>
+<div class="blk item" data-item-id="w-jw-blue" data-sec="blended"><div class="it-top"><h3 class="it-name">조니워커 블루라벨<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">50,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span><span class="m blurb">프리미엄 위스키의 걸작</span></div><p class="it-desc">향 또는 맛: 건포도, 스모키, 다크초콜릿, 헤이즐넛, 꿀, 장미꽃, 셰리, 오렌지, 블랙페퍼</p></div>
+<div class="blk item" data-item-id="w-jw-black-12" data-sec="blended"><div class="it-top"><h3 class="it-name">조니워커 블랙라벨 12</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span></div><p class="it-desc">증류소: ( 탈리스커, 코릴라, 글렌둘란 등등 )/ 향 또는 맛: 스모키, 백후추, 감귤류, 토피, 몰트, 바닐라, 프루티</p></div>
+<div class="blk item" data-item-id="w-jw-green-15" data-sec="blended"><div class="it-top"><h3 class="it-name">조니워커 그린라벨 15</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">43도</span></div><p class="it-desc">향 또는 맛: 잔디,나무,연기,후추,바닐라,과일,에스프레소커피,시리얼,초콜릿,스파이시</p></div>
+<div class="blk item" data-item-id="w-monkey-shoulder" data-sec="blended"><div class="it-top"><h3 class="it-name">몽키숄더</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span></div><p class="it-desc">증류소: ( 발베니, 글렌피딕, 키닌비)/ 향 또는 맛: 코코아, 맥아, 바닐라, 팔각, 정향, 버터스카치, 꿀, 사과</p></div>
+<div class="blk item" data-item-id="w-macnairs-lum-reek-10" data-sec="blended"><div class="it-top"><h3 class="it-name">맥네어스 럼릭 10 피티드 CS</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">19,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">55.4도</span></div><p class="it-desc">빌리워커의 걸작!! 아일라,하이랜드,스페이사이드의 최고급 싱글몰트 블렌디드,셰리캐스크+와인바리크+버진오크캐스크 2차</p><p class="it-desc">향 또는 맛: 꿀향,바닐라향,스모크향,시나몬향,진저향,다크초콜릿,시트러스,진저,향신료</p></div>
+<div class="blk sec-head" data-sec="single_malt" data-keep="2" data-newcol="before"><div class="sec-eyebrow"><span class="sec-en">Single Malt Whisky (Scotch)</span><span class="sec-no">09</span></div><h2 class="sec-ko">싱글 몰트 위스키 (스카치)</h2><p class="sec-sub">싱글 증류소에서 몰트보리만을 사용해 만든 위스키</p><p class="sec-note">15ml는 한 드램입니다. 30ml 가격이 표시된 위스키는 더블로 주문하실 수 있습니다.</p></div>
+<div class="blk item" data-item-id="w-glenfiddich-15" data-sec="single_malt"><div class="it-top"><h3 class="it-name">글렌피딕 15</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">19,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span><span class="m origin">스페이사이드 / 버번 캐스크, 포르투갈 셰리, 버진 오크, 솔레라</span></div><p class="it-desc">향 또는 맛: 셰리, 감귤류, 건포도, 과일케이크, 향신료, 스위트</p></div>
+<div class="blk item" data-item-id="w-glenfiddich-18" data-sec="single_malt"><div class="it-top"><h3 class="it-name">글렌피딕 18</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">32,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span><span class="m origin">스페이사이드 / 올로로소 셰리 캐스크, 버번 캐스크</span></div><p class="it-desc">향 또는 맛: 말린 살구, 계피, 토피, 생강, 자몽껍질, 프루티, 풍부한 향</p></div>
+<div class="blk item" data-item-id="w-macallan-12-double-cask" data-sec="single_malt"><div class="it-top"><h3 class="it-name">맥켈란 12 더블 캐스크</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span><span class="m origin">스페이사이드 / 유러피언 &amp; 아메리칸 셰리 오크</span></div><p class="it-desc">향 또는 맛: 바닐라, 버터, 사과, 오렌지, 토피, 건포도, 시트러스, 감귤, 캐러멜, 달콤하고 따뜻한 피니시 오크의 여운</p></div>
+<div class="blk item" data-item-id="w-balvenie-12-doublewood" data-sec="single_malt"><div class="it-top"><h3 class="it-name">발베니 12 더블 우드</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span><span class="m origin">스페이사이드 / 올로로소 셰리 캐스크</span></div><p class="it-desc">향 또는 맛: 향신료, 견과류, 꿀, 버번, 바닐라, 넛맥, 계피, 스위트, 굿바디</p></div>
+<div class="blk item" data-item-id="w-glenallachie-12" data-sec="single_malt"><div class="it-top"><h3 class="it-name">글렌알라키 12</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">18,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">46도</span><span class="m origin">스페이사이드 / 페드로 히메네스 &amp; 올로로소 셰리 캐스크</span></div><p class="it-desc">향 또는 맛: 튀긴 바나나, 갓 자른 오크, 아몬드, 줄기 생강,버터 바닐라, 과일,</p></div>
+<div class="blk item" data-item-id="w-glenallachie-15" data-sec="single_malt"><div class="it-top"><h3 class="it-name">글렌알라키 15</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">28,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">46도</span><span class="m origin">스페이사이드 / 페드로 히메네스 &amp; 올로로소 셰리 캐스크</span></div><p class="it-desc">향 또는 맛: 호두,건포도,생강,커피,터키쉬 딜라이트,</p></div>
+<div class="blk item" data-item-id="w-glen-grant-15" data-sec="single_malt"><div class="it-top"><h3 class="it-name">글렌그란트 15 배치 스트렝스 1st 에디션</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">20,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">50도</span><span class="m origin">스페이사이드</span></div><p class="it-desc">향 또는 맛: 프루티, 바닐라, 오크, 레몬머랭, 비스킷, 흑설탕, 바나나칩, 말린 살구, 감귤류, 생강, 복숭아, 사과, 향신료</p></div>
+<div class="blk item" data-item-id="w-benriach-12" data-sec="single_malt"><div class="it-top"><h3 class="it-name">벤리악 12</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">46도</span><span class="m origin">스페이사이드 / 셰리, 버번, 포트 캐스크</span></div><p class="it-desc">향 또는 맛: 풍부한 메이플꿀, 코코아,마라스키노체리, 구운 오렌지, 헤이즐넛, 스파이스모카</p></div>
+<div class="blk item" data-item-id="w-aberlour-12" data-sec="single_malt"><div class="it-top"><h3 class="it-name">아벨라워 12</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span><span class="m origin">스페이사이드 / 셰리 캐스크</span></div><p class="it-desc">향 또는 맛:  꿀, 과일 배, 바닐라 토피향, 시트러스, 상큼한 오렌지, 붉은 사과, 감초, 시나몬, 아몬드 향, 부드러운 맛</p></div>
+<div class="blk item" data-item-id="w-aberlour-abunadh" data-sec="single_malt"><div class="it-top"><h3 class="it-name">아벨라워 CS 아부나흐<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">25,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">61.2도</span><span class="m origin">스페이사이드 / 올로로소 셰리 캐스크</span></div><p class="it-desc">향 또는 맛: 졸인 오렌지,버터향,캬라멜,향신료,말린과일,셰리,마말레이드,진저브레드,후추,건포도,코코아가루,긴여운</p></div>
+<div class="blk item" data-item-id="w-benromach-10" data-sec="single_malt"><div class="it-top"><h3 class="it-name">벤로막 10</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">43도</span><span class="m origin">스페이사이드 / 퍼스트필 버번 &amp; 셰리 캐스크 / 피트 &amp; 셰리</span></div><p class="it-desc">향 또는 맛: 달콤한 향, 버터 향, 청사과 향, 토피 향, 스모키향, 스파이시, 카다멈, 과일과 향신료의 피니시</p></div>
+<div class="blk item" data-item-id="w-benromach-2014-cs" data-sec="single_malt"><div class="it-top"><h3 class="it-name">벤로막 빈티지 2014 Cask Strength 배치03<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">26,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">60.6도</span><span class="m origin">스페이사이드 / 피트 &amp; 셰리</span></div><p class="it-desc">향 또는 맛: 풍부한 셰리, 시나몬풍미,오렌지, 졸인 과일, 긴 여운, 달콤함, 스모키</p></div>
+<div class="blk item" data-item-id="w-dalmore-12" data-sec="single_malt"><div class="it-top"><h3 class="it-name">달모어 12</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span><span class="m origin">하이랜드 / 버번 9년, 셰리 3년</span></div><p class="it-desc">향 또는 맛: 스파이시, 열대과일, 초콜릿, 바닐라, 셰리, 로스팅한 커피, 스모키,</p></div>
+<div class="blk item" data-item-id="w-dalmore-15" data-sec="single_malt"><div class="it-top"><h3 class="it-name">달모어 15</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">33,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span><span class="m origin">하이랜드 / 마투살렘, 아포스톨레스, 아모로소 셰리 캐스크</span></div><p class="it-desc">향 또는 맛: 겨울 향신료, 오렌지 제스트, 초콜릿, 셰리, 큐라소, 팔각, 스모키 에스프레소</p></div>
+<div class="blk item" data-item-id="w-glenmorangie-12-original" data-sec="single_malt"><div class="it-top"><h3 class="it-name">글렌모렌지 12 디 오리지널</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span><span class="m origin">하이랜드 / 버번 캐스크</span></div><p class="it-desc">향 또는 맛: 시트러스, 오렌지, 잘 익은 복숭아, 바닐라, 꽃, 꿀, 과일, 아몬드, 메이플 시럽, 긴 여운</p></div>
+<div class="blk item" data-item-id="w-glenmorangie-15-lasanta" data-sec="single_malt"><div class="it-top"><h3 class="it-name">글렌모렌지 15 더 라산타</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">19,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">43도</span><span class="m origin">하이랜드 / 버번 캐스크, 올로로소 셰리 캐스크</span></div><p class="it-desc">향 또는 맛: 견과류, 과일, 향긋함, 시나몬, 클로브, 다크 초콜릿, 오렌지 마멜레이드 긴여운</p></div>
+<div class="blk item" data-item-id="w-glenmorangie-14-quinta-ruban" data-sec="single_malt"><div class="it-top"><h3 class="it-name">글렌모렌지 14 퀸타루반</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">19,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">46도</span><span class="m origin">하이랜드 / 루비 포트 캐스크 피니시</span></div><p class="it-desc">향 또는 맛: 과일, 구운 아몬드, 건포도, 졸인 베리</p></div>
+<div class="blk item" data-item-id="w-glenmorangie-16-nectar" data-sec="single_malt"><div class="it-top"><h3 class="it-name">글렌모렌지 16 넥타</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">21,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">46도</span><span class="m origin">하이랜드 / 소테른, 리브잘트, 뮈스카, 토카이 캐스크</span></div><p class="it-desc">향 또는 맛: 브리오슈, 구운 살구, 바닐라 푸딩, 아몬드, 허브, 건포도, 구운 밤, 육두구, 구운 빵, 벌집, 레몬 껍질, 오크</p></div>
+<div class="blk item" data-item-id="w-glendronach-12" data-sec="single_malt"><div class="it-top"><h3 class="it-name">글렌드로낙 12</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">43도</span><span class="m origin">하이랜드 / 올로로소 &amp; 페드로 히메네스 캐스크</span></div><p class="it-desc">향 또는 맛: 건포도,계피,캬라멜설탕, 과일,버터리, 스모키토피</p></div>
+<div class="blk item" data-item-id="w-royal-brackla-12" data-sec="single_malt"><div class="it-top"><h3 class="it-name">로얄 브라클라 12</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">46도</span><span class="m origin">하이랜드 / 올로로소 셰리 캐스크 피니시</span></div><p class="it-desc">향 또는 맛: 체리, 건포도, 다크초콜릿, 복숭아, 카라멜, 시나몬</p></div>
+<div class="blk item" data-item-id="w-glenfarclas-105" data-sec="single_malt"><div class="it-top"><h3 class="it-name">글렌파클라스 105 CS 캐스크 스트랭스</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">60도</span><span class="m origin">하이랜드 / 셰리 캐스크</span></div><p class="it-desc">향 또는 맛: 오크,사과,토피, 과일, 셰리, 스파이시,</p></div>
+<div class="blk item" data-item-id="w-glenfarclas-12" data-sec="single_malt"><div class="it-top"><h3 class="it-name">글렌파클라스 12</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">43도</span><span class="m origin">하이랜드 / 100% 올로로소 셰리 캐스크</span></div><p class="it-desc">향 또는 맛: 시나몬,자두,무화과,오렌지,바닐라, 건포도,사과,꿀,체리,초콜릿,캐러멜,스파이시</p></div>
+<div class="blk item" data-item-id="w-glenfarclas-heritage" data-sec="single_malt"><div class="it-top"><h3 class="it-name">글렌파클라스 헤리티지</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span><span class="m origin">하이랜드 / 버번 &amp; 셰리 캐스크</span></div><p class="it-desc">향 또는 맛: 견과류, 꽃, 셰리, 오렌지, 스파이시, 바닐라, 복숭아, 사과, 달콤한, 깔끔함</p></div>
+<div class="blk item" data-item-id="w-glenfarclas-12-cs-b5" data-sec="single_malt"><div class="it-top"><h3 class="it-name">글렌파클라스 12 CS(캐스크스트랭스) 배치 5번<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span><span class="p-sub p-alt">30 ml 34,000원</span></div></div><div class="it-meta"><span class="m abv">59.6도</span><span class="m origin">하이랜드 / 일본 한정 — 3,600병</span></div><p class="it-desc">향 또는 맛: 잘 익은 과일향, 초콜릿향, 건포도,감귤,커피,셰리 오크,계피,사과,후추,</p></div>
+<div class="blk item" data-item-id="w-aberfeldy-16" data-sec="single_malt"><div class="it-top"><h3 class="it-name">애버펠디 16</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">18,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span><span class="m origin">하이랜드 / 버번 캐스크, 올로로소 셰리 캐스크</span></div><p class="it-desc">향 또는 맛: 셰리,스파이시,정향,오렌지,시트러스,꿀,건포도,다크초콜릿,오크,바닐라,열대과일</p></div>
+<div class="blk item" data-item-id="w-highland-park-12" data-sec="single_malt"><div class="it-top"><h3 class="it-name">하이랜드파크 12</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span><span class="m origin">오크니 제도 / 피트 &amp; 셰리</span></div><p class="it-desc">향 또는 맛: 스모키,꿀,프루티,몰트,긴여운, 굿밸런스</p></div>
+<div class="blk item" data-item-id="w-oban-14" data-sec="single_malt"><div class="it-top"><h3 class="it-name">오반 14</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">18,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">43도</span><span class="m origin">하이랜드 / 버번 캐스크</span></div><p class="it-desc">향 또는 맛: 마말레이드, 서양 배, 견과류, 무화과, 꿀, 소금, 스모키, 복합적인 향미</p></div>
+<div class="blk item" data-item-id="w-arran-sherry-cask" data-sec="single_malt"><div class="it-top"><h3 class="it-name">아란 셰리캐스크 CS</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">55.8도</span><span class="m origin">아란 섬, 로크란자</span></div><p class="it-desc">향 또는 맛: 토피, 초콜릿, 건포도, 감귤, 체리, 무화과, 다크초콜릿, 헤이즐넛 ( 내추럴 컬러, 논칠필터링)</p></div>
+<div class="blk item" data-item-id="w-arran-port-cask" data-sec="single_malt"><div class="it-top"><h3 class="it-name">아란 포트 캐스크 피니쉬</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">22,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">50도</span><span class="m origin">아란 섬, 로크란자</span></div><p class="it-desc">향 또는 맛: 시나몬, 구운 사과, 캐러멜, 말린 과일, 바닐라, 꿀, 시트러스, 견과류, 초콜릿, 체리, 향신료, 오렌지, 쌉쌀함</p></div>
+<div class="blk item" data-item-id="w-kilchoman-sanaig" data-sec="single_malt"><div class="it-top"><h3 class="it-name">킬호만 사닉<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">19,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">46도</span><span class="m origin">아일라 / 피트 &amp; 셰리</span><span class="m blurb">★ 내 No.1</span></div><p class="it-desc">향 또는 맛: 다크초콜릿,건포도,붉은열매,피트,후추, 토피( 내추럴 컬러, 논칠필터링)</p></div>
+<div class="blk item" data-item-id="w-ardbeg-10" data-sec="single_malt"><div class="it-top"><h3 class="it-name">아드벡 10</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">46도</span><span class="m origin">아일라 / 버번 캐스크 / 피트</span></div><p class="it-desc">향 또는 맛: 바닐라, 감귤류, 레몬, 라임, 스모키, 씨솔트 카라멜, 밸런스( 논칠필터링 )</p></div>
+<div class="blk item" data-item-id="w-ardbeg-corryvreckan" data-sec="single_malt"><div class="it-top"><h3 class="it-name">아드벡 코리브레칸<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">30,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">57.1도</span><span class="m origin">아일라 / 버번 캐스크 / 피트</span></div><p class="it-desc">향 또는 맛: 강한 피트 향, 다크초콜렛, 구운고기, 향신료, 바닐라, 바다 짠내, 오일리, 후추, 칠리, 캐러멜, 탄 오크,</p></div>
+<div class="blk item" data-item-id="w-laphroaig-quarter-cask" data-sec="single_malt"><div class="it-top"><h3 class="it-name">라프로익 쿼터캐스크</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">48도</span><span class="m origin">아일라 / 피트 / 마지막 7개월 쿼터 캐스크</span></div><p class="it-desc">향 또는 맛: 오일리,버터리,토피,견과류,럼 향, 스위트,시리얼,콜라시럽 맛, 중간길이의 애프터, 프루티, 커스터드향, 시가연기향 애프터</p></div>
+<div class="blk item" data-item-id="w-lagavulin-16" data-sec="single_malt"><div class="it-top"><h3 class="it-name">라가불린 16</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">25,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">43도</span><span class="m origin">아일라 / 피트</span></div><p class="it-desc">향 또는 맛: 스모키, 홍차, 셰리향, 바닐라향, 베이컨, 해초의 풍미, 말린과일의 달콤함, 스파이시</p></div>
+<div class="blk item" data-item-id="w-octomore-15-1" data-sec="single_malt"><div class="it-top"><h3 class="it-name">옥토모어 15.1<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">30,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span><span class="p-sub p-alt">30 ml 60,000원</span></div></div><div class="it-meta"><span class="m abv">59.1도</span><span class="m origin">아일라 / 브루클래디 — 세계에서 가장 피트가 강한 위스키</span></div><p class="it-desc">향 또는 맛: 캬라멜,시트러스,피트,아니스,바닐라,커스터드,열대과일,망고,바나나,살구잼,토피,몰트,그을린오크,스모키,바다내음</p></div>
+<div class="blk sec-head" data-sec="single_malt_other" data-keep="2" data-newcol="before"><div class="sec-eyebrow"><span class="sec-en">Single Malt from Other Countries</span><span class="sec-no">10</span></div><h2 class="sec-ko">그 외 다른 지역 싱글 몰트</h2><p class="sec-sub">대만, 일본, 호주, 인도</p></div>
+<div class="blk item" data-item-id="w-kavalan-oloroso" data-sec="single_malt_other"><div class="it-top"><h3 class="it-name">카발란 솔리스트 올로로쏘 셰리 CS [ 캐스크 스트렝스 ]<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">22,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span><span class="p-sub p-alt">30 ml 44,000원</span></div></div><div class="it-meta"><span class="m abv">56.3도</span><span class="m origin">대만</span></div><p class="it-desc">향 또는 맛:  키위,망고,멜론, 달콤함,열대과일,시트러스,감귤,후추,복합적인,부드러운,풍부한,섬세한</p></div>
+<div class="blk item" data-item-id="w-morris-muscat" data-sec="single_malt_other"><div class="it-top"><h3 class="it-name">모리스 머스캣 배럴</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">22,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">46도</span><span class="m origin">호주 / 뮈스카 캐스크 숙성</span></div><p class="it-desc">향 또는 맛:  잘 익은 블랙베리, 말린 무화과, 달콤 화사한 향, 건포도, 다크초콜릿의 묵직한 달콤함, 오크향과 과일의 여운</p></div>
+<div class="blk item" data-item-id="w-amrut-cs" data-sec="single_malt_other"><div class="it-top"><h3 class="it-name">암룻 인디안 CS 캐스크스트랭스</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">21,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">61.8도</span><span class="m origin">인도 / 논피트</span></div><p class="it-desc">향 또는 맛:  비스킷, 커피, 설탕, 달콤, 쌉쌀, 보리, 시트러스, 버터, 오일리,흑설탕,코코아(인도북부 6줄 보리, 스코틀랜드 2줄 보리 사용)</p></div>
+<div class="blk item" data-item-id="w-hibiki-blenders-choice" data-sec="single_malt_other"><div class="it-top"><h3 class="it-name">히비키 블렌더스 초이스<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">32,000</span><span class="won">원</span></span><span class="p-sub">30 ml</span></div></div><div class="it-meta"><span class="m abv">43도</span><span class="m origin">일본 / 블렌디드 위스키</span></div><p class="it-desc">향 또는 맛:  바닐라,파인애플, 복숭아, 우디향, 토피, 청사과, 크렌베리, 육두구맛, 오크, 캐러멜, 레드와인 여운</p><p class="it-note">부드럽고 섬세한 과일 향에 와인 캐스크의 단맛이 살짝 — 히비키의 상위 블렌드.</p></div>
+<div class="blk item" data-item-id="w-hakushu-forest" data-sec="single_malt_other"><div class="it-top"><h3 class="it-name">하쿠슈 재패니즈 포레스트 비터스윗 에디션</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">32,000</span><span class="won">원</span></span><span class="p-sub">30 ml</span></div></div><div class="it-meta"><span class="m abv">43도</span><span class="m origin">일본 / 싱글몰트 위스키</span></div><p class="it-desc">향 또는 맛:  꿀,오렌지껍질, 청량한 숲 향,오렌지 마말레이드,은은한 카카오,에스프레소 옅은 스모키함</p><p class="it-note">숲의 공기, 은은한 스모키함, 그리고 오래 남는 쌉쌀한 단맛.</p></div>
+<div class="blk sec-head" data-sec="bourbon" data-keep="2" data-newcol="before"><div class="sec-eyebrow"><span class="sec-en">Bourbon Whisky (American)</span><span class="sec-no">11</span></div><h2 class="sec-ko">버번 위스키 (미국)</h2><p class="sec-sub">옥수수를 51% 이상 사용한 위스키</p></div>
+<div class="blk item" data-item-id="w-woodford-reserve" data-sec="bourbon"><div class="it-top"><h3 class="it-name">우드포드 리저브</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">43.2도</span></div><p class="it-desc">향 또는 맛: 크림, 꿀, 향신료, 가죽, 코코아, 약한 스모키, 버터스카치, 구운 오크, 호밀, 생강, 아몬드오일, 럼</p></div>
+<div class="blk item" data-item-id="w-russells-reserve" data-sec="bourbon"><div class="it-top"><h3 class="it-name">러셀 리저브 싱글배럴</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">55도</span><span class="m blurb">내가 제일 좋아하는 버번 :)</span></div><p class="it-desc">향 또는 맛: 토피, 바닐라, 오크, 스파이시, 감초, 몰티, 브라운슈가, 시나몬, 너츠</p></div>
+<div class="blk item" data-item-id="w-wild-turkey-8" data-sec="bourbon"><div class="it-top"><h3 class="it-name">와일드터키 8</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">14,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">50.5도</span></div><p class="it-desc">향 또는 맛: 흑설탕, 바닐라, 스파이시, 향신료, 오크</p></div>
+<div class="blk item" data-item-id="w-wild-turkey-rare-breed" data-sec="bourbon"><div class="it-top"><h3 class="it-name">와일드터키 레어 브리드</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">58.4도</span><span class="m origin">배럴 프루프 / 6년, 8년, 12년 블렌드</span></div><p class="it-desc">향 또는 맛: 정향,오크향,버터향/ 캬라멜,초콜렛, 허브 흑설탕 백후추의 여운</p></div>
+<div class="blk item" data-item-id="w-jack-daniels-old7" data-sec="bourbon"><div class="it-top"><h3 class="it-name">잭 다니엘 올드넘버세븐 Old No.7</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">14,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span><span class="m origin">테네시 위스키, 메이플 숯 여과</span></div><p class="it-desc">향 또는 맛: 바나나 밀크쉐이크,바닐라,너트,캬라멜,구운 오크</p></div>
+<div class="blk item" data-item-id="w-jack-daniels-single-barrel" data-sec="bourbon"><div class="it-top"><h3 class="it-name">잭 다니엘 싱글배럴 배럴스트렝스</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">30,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">62.5도</span><span class="m origin">캐스크 스트렝스 (원액 그대로)</span></div><p class="it-desc">향 또는 맛: 오크 스파이스,꿀,연기냄새,호두,말린과일,시나몬,후추,캬라멜</p></div>
+<div class="blk item" data-item-id="w-four-roses-single-barrel" data-sec="bourbon"><div class="it-top"><h3 class="it-name">포 로지스 싱글배럴</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">50도</span><span class="m origin">마스터 디스틸러가 고른</span></div><p class="it-desc">향 또는 맛: 메이플 시럽향, 배, 코코아, 향신료, 잘 익은 자두맛, 바닐라 맛, 체리맛, 부드럽고, 섬세한 긴 여운.</p></div>
+<div class="blk sec-head" data-sec="rye" data-keep="2" data-newcol="before"><div class="sec-eyebrow"><span class="sec-en">Rye Whisky (American)</span><span class="sec-no">12</span></div><h2 class="sec-ko">라이 위스키 (미국)</h2><p class="sec-sub">호밀을 51% 이상 사용한 위스키</p></div>
+<div class="blk item" data-item-id="w-barrell-seagrass" data-sec="rye"><div class="it-top"><h3 class="it-name">배럴 씨그라스 seagrass<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">21,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span><span class="p-sub p-alt">30 ml 42,000원</span></div></div><div class="it-meta"><span class="m abv">약 60도</span></div><p class="it-desc">마르티니크 럼, 마데이라&amp;애프리코트 브랜디 배럴 피니시</p></div>
+<div class="blk item" data-item-id="w-bulleit-rye" data-sec="rye"><div class="it-top"><h3 class="it-name">불렛라이</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">45도</span></div><p class="it-desc">향 또는 맛: 건포도, 말린 살구, 가죽, 담배, 바닐라, 복숭아, 체리, 오렌지, 꿀, 메이플 시럽,계피,스파이스, 스모키,산뜻함</p><p class="it-note">라이 95%, 몰트보리 5% / 아메리칸 오크 6년</p></div>
+<div class="blk item" data-item-id="w-whistlepig-10" data-sec="rye"><div class="it-top"><h3 class="it-name">휘슬피그 10</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">19,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">50도</span><span class="m blurb">라이 위스키가 어떤 맛인지 궁금하면 이걸!!</span></div><p class="it-desc">라이 위스키 특성이 궁금하다면 선택!! x</p><p class="it-note">라이 95% 또는 100% — 역대 최고 평가를 받은 라이 위스키 중 하나 (96점)</p></div>
+<div class="blk item" data-item-id="w-russells-rye" data-sec="rye"><div class="it-top"><h3 class="it-name">러셀 리저브 싱글배럴 라이</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">52도</span></div><p class="it-desc">향 또는 맛: 레몬, 바닐라, 오크, 오렌지껍질, 후추, 시가, 타바코, 배, 향신료</p></div>
+<div class="blk sec-head" data-sec="limited" data-keep="2" data-newcol="before"><div class="sec-eyebrow"><span class="sec-en">Limited Whisky</span><span class="sec-no">13</span></div><h2 class="sec-ko">한정판 위스키</h2><p class="sec-sub">언제 없어질지 모르는 위스키 — 배치마다 맛이 조금씩 다릅니다</p><p class="sec-note">원래 분류에도 함께 수록된 한정판 위스키 6종</p></div>
+<div class="blk item" data-item-id="w-aberlour-abunadh-b77" data-sec="limited"><div class="it-top"><h3 class="it-name">아벨라워 CS 아부나흐 배치 77번<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">25,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">60.8도</span><span class="m origin">스페이사이드 / 올로로소 셰리 캐스크</span></div><p class="it-desc">향 또는 맛: 졸인 오렌지,버터향,캬라멜,향신료,말린과일,셰리,과일케잌,마말레이드,진저브레드,후추,건포도,코코아가루</p></div>
+<div class="blk item" data-item-id="w-benromach-2014-cs" data-sec="limited"><div class="it-top"><h3 class="it-name">벤로막 빈티지 2014 Cask Strength 배치03<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">26,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">60.6도</span><span class="m origin">스페이사이드 / 피트 &amp; 셰리</span></div><p class="it-desc">향 또는 맛: 풍부한 셰리, 시나몬풍미,오렌지, 졸인 과일, 긴 여운, 달콤함, 스모키</p></div>
+<div class="blk item" data-item-id="w-glenfarclas-12-cs-b5" data-sec="limited"><div class="it-top"><h3 class="it-name">글렌파클라스 12 CS(캐스크스트랭스) 배치 5번<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span><span class="p-sub p-alt">30 ml 34,000원</span></div></div><div class="it-meta"><span class="m abv">59.6도</span><span class="m origin">하이랜드 / 일본 한정 — 3,600병</span></div><p class="it-desc">향 또는 맛: 잘 익은 과일향, 초콜릿향, 건포도,감귤,커피,셰리 오크,계피,사과,후추,</p></div>
+<div class="blk item" data-item-id="w-octomore-15-1" data-sec="limited"><div class="it-top"><h3 class="it-name">옥토모어 15.1<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">30,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span><span class="p-sub p-alt">30 ml 60,000원</span></div></div><div class="it-meta"><span class="m abv">59.1도</span><span class="m origin">아일라 / 브루클래디 — 세계에서 가장 피트가 강한 위스키</span></div><p class="it-desc">향 또는 맛: 캬라멜,시트러스,피트,아니스,바닐라,커스터드,열대과일,망고,바나나,살구잼,토피,몰트,그을린오크,스모키,바다내음</p></div>
+<div class="blk item" data-item-id="w-kavalan-oloroso" data-sec="limited"><div class="it-top"><h3 class="it-name">카발란 솔리스트 올로로쏘 셰리 CS [ 캐스크 스트렝스 ]<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">22,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span><span class="p-sub p-alt">30 ml 44,000원</span></div></div><div class="it-meta"><span class="m abv">56.3도</span><span class="m origin">대만</span></div><p class="it-desc">향 또는 맛:  키위,망고,멜론, 달콤함,열대과일,시트러스,감귤,후추,복합적인,부드러운,풍부한,섬세한</p></div>
+<div class="blk item" data-item-id="w-barrell-seagrass" data-sec="limited"><div class="it-top"><h3 class="it-name">배럴 씨그라스 seagrass<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">21,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span><span class="p-sub p-alt">30 ml 42,000원</span></div></div><div class="it-meta"><span class="m abv">약 60도</span></div><p class="it-desc">마르티니크 럼, 마데이라&amp;애프리코트 브랜디 배럴 피니시</p></div>
+<div class="blk grp-head" data-tocgroup="spirits" data-keep="1" data-newpage="before"><div class="grp-en">Spirits &amp; Traditional</div><h1 class="grp-ko">스피릿 &amp; 전통주</h1><div class="grp-rule"></div><p class="grp-meta">5가지 갈래, 모두 9종</p></div>
+<div class="blk sec-head" data-sec="cognac" data-keep="2"><div class="sec-eyebrow"><span class="sec-en">Cognac</span><span class="sec-no">14</span></div><h2 class="sec-ko">꼬냑</h2><p class="sec-sub">프랑스 꼬냑 지방에서 와인을 증류한 술</p><p class="sec-note">등급: VS(2년 이상) / VSOP(4년) / 나폴레옹(6년) / XO(10년)</p></div>
+<div class="blk item" data-item-id="sp-martell-vsop" data-sec="cognac"><div class="it-top"><h3 class="it-name">마르텔 V.S.O.P</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span></div><p class="it-desc">향 또는 맛: 프루티, 건포도, 바닐라</p></div>
+<div class="blk item" data-item-id="sp-hennessy-xo" data-sec="cognac"><div class="it-top"><h3 class="it-name">헤네시 X.O<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">40,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span><span class="m origin">1870년에 처음 만들어진 오리지널 X.O</span></div><p class="it-desc">향 또는 맛: 말린 과일, 건포도, 말린 자두, 오크, 바닐라, 시나몬, 정향, 가죽, 다크초콜릿, 긴 여운</p></div>
+<div class="blk item" data-item-id="sp-hennessy-vsop" data-sec="cognac"><div class="it-top"><h3 class="it-name">헤네시 V.S.O.P</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span></div><p class="it-desc">향 또는 맛: 꿀, 바닐라, 프루티, 벌집, 오렌지, 멜론</p></div>
+<div class="blk sec-head" data-sec="rum" data-keep="2"><div class="sec-eyebrow"><span class="sec-en">Rum</span><span class="sec-no">15</span></div><h2 class="sec-ko">럼</h2><p class="sec-sub">사탕수수 즙이나 당밀을 발효시켜 증류한 술</p></div>
+<div class="blk item" data-item-id="sp-solera-5" data-sec="rum"><div class="it-top"><h3 class="it-name">(럼) 솔레라 5 골드 오브 모리셔스 다크 럼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">17,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span><span class="m origin">모리셔스 — 5년 솔레라 럼</span></div><p class="it-desc">향 또는 맛: 구운 견과류, 초콜릿, 바닐라, 오크, 몰트, 달콤한, 부드럽고 긴 여운/ 솔레라 방식으로 5년 숙성한 럼</p><p class="it-desc">정보: 포트와인 오크-아메리칸 오크- 버번 오크통 총 3가지 오크통 사용</p></div>
+<div class="blk item" data-item-id="sp-bacardi-carta-blanca" data-sec="rum"><div class="it-top"><h3 class="it-name">바카디 카르타 블랑카</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span></div><p class="it-desc">깔끔하고 드라이한 화이트 럼.</p></div>
+<div class="blk item" data-item-id="sp-goslings" data-sec="rum"><div class="it-top"><h3 class="it-name">(럼) 고슬링 블랙 실 럼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span></div><p class="it-desc">향 또는 맛: 버터스카치,바닐라,허브,캬라멜,시나몬/ 복잡한, 스파이시,달콤,당밀,과일조림,오렌지/ 부드러움,바닐라,정향</p></div>
+<div class="blk sec-head" data-sec="tequila" data-keep="1"><div class="sec-eyebrow"><span class="sec-en">Tequila</span><span class="sec-no">16</span></div><h2 class="sec-ko">데킬라</h2><p class="sec-sub">멕시코 할리스코주 테킬라 마을에서 이름이 유래한 술</p><p class="sec-note">아가베 증류주를 흔히 데킬라라고 부르지만, 일반적인 이름은 메스칼입니다. 블루 아가베(Agave tequilana)로 만들어 할리스코 과달라하라 근처에서 생산된 것만 데킬라이고, 나머지는 모두 메스칼입니다.</p></div>
+<div class="blk item" data-item-id="sp-jose-cuervo" data-sec="tequila"><div class="it-top"><h3 class="it-name">호세 쿠엘보 실버</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">38도</span></div><p class="it-desc">블루 아가베로 만든 실버(언에이지드) 데킬라.</p></div>
+<div class="blk sec-head" data-sec="vodka" data-keep="1"><div class="sec-eyebrow"><span class="sec-en">Vodka</span><span class="sec-no">17</span></div><h2 class="sec-ko">보드카</h2><p class="sec-sub">녹말이나 당을 당화·발효해 만든 술을 여러 번 증류·여과해 색과 맛, 냄새가 없는 술</p></div>
+<div class="blk item" data-item-id="sp-smirnoff" data-sec="vodka"><div class="it-top"><h3 class="it-name">스미노프 레드</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">40도</span></div><p class="it-desc">색과 맛, 냄새가 없는 깔끔한 보드카.</p></div>
+<div class="blk sec-head" data-sec="traditional" data-keep="1"><div class="sec-eyebrow"><span class="sec-en">Traditional (Korea)</span><span class="sec-no">18</span></div><h2 class="sec-ko">전통주</h2><p class="sec-sub">우리나라에서 증류한 술</p></div>
+<div class="blk item" data-item-id="sp-hwayo" data-sec="traditional"><div class="it-top"><h3 class="it-name">화요</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">12,000</span><span class="won">원</span></span><span class="p-sub">15 ml</span></div></div><div class="it-meta"><span class="m abv">53도</span></div><p class="it-desc">쌀로 증류한 우리나라 전통주, 53도.</p></div></div>
+<div class="source" id="source-tasting_set"><div class="blk sec-head" data-sec="tasting_set" data-keep="2" data-newpage="before"><div class="sec-eyebrow"><span class="sec-en">Whisky Tasting Sets</span><span class="sec-no">19</span></div><h2 class="sec-ko">위스키 테이스팅 세트</h2><p class="sec-sub">위스키가 처음이라면, 이곳에서 시작해보세요</p><p class="sec-note">테이스팅 세트는 니트로만 제공됩니다. 온더락은 싱글 드램 주문 시 가능합니다.</p></div>
+<div class="blk item" data-item-id="set-starter" data-sec="tasting_set"><div class="it-top"><h3 class="it-name">입문세트</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">26,000</span><span class="won">원</span></span><span class="p-sub">3잔</span></div></div><p class="it-desc">부드럽고 균형 좋은 위스키 3종 각 15ml씩 3잔</p><ul class="it-pours"><li>글렌모렌지 12 디 오리지널 15ml</li><li>글렌피딕 15년 15ml</li><li>맥켈란 12 더블 캐스크 15ml</li></ul></div>
+<div class="blk item" data-item-id="set-peat" data-sec="tasting_set"><div class="it-top"><h3 class="it-name">피트세트</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">28,000</span><span class="won">원</span></span><span class="p-sub">3잔</span></div></div><p class="it-desc">스모키한 위스키의 단계별 비교 각 15ml씩 3잔</p><ul class="it-pours"><li>아드벡 10년 15ml</li><li>라프로익 쿼터 캐스크 15ml</li><li>킬호만 사니그 15ml</li></ul></div>
+<div class="blk item" data-item-id="set-sherry" data-sec="tasting_set"><div class="it-top"><h3 class="it-name">셰리세트</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">29,000</span><span class="won">원</span></span><span class="p-sub">3잔</span></div></div><p class="it-desc">셰리 캐스크의 달콤하고 깊은 풍미 각 15ml씩 3잔</p><ul class="it-pours"><li>맥켈란 12 더블 캐스크 15ml</li><li>글렌알라키 12년 15ml</li><li>달모어 12년 15ml</li></ul></div>
+<div class="blk item" data-item-id="set-peat-sherry" data-sec="tasting_set"><div class="it-top"><h3 class="it-name">피트&amp;셰리세트</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">28,000</span><span class="won">원</span></span><span class="p-sub">3잔</span></div></div><p class="it-desc">피트와 셰리를 함께 즐기는 개성있는 구성 각 15ml씩 3잔</p><ul class="it-pours"><li>하이랜드파크 12년 15ml</li><li>벤로막 10년 15ml</li><li>킬호만 사니그 15ml</li></ul></div>
+<div class="blk item" data-item-id="set-japanese" data-sec="tasting_set"><div class="it-top"><h3 class="it-name">일본 위스키 세트</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">55,000</span><span class="won">원</span></span><span class="p-sub">3잔</span></div></div><p class="it-desc">일본 대표 위스키 3종을 한 번에 비교 테이스팅 — 각 15ml, 3잔</p><ul class="it-pours"><li>히비키 블렌더스 초이스 15ml</li><li>하쿠슈 재패니즈 포레스트 비터스윗 에디션 15ml</li><li>하쿠슈 12년 15ml</li></ul><p class="it-note">각자의 개성을 느끼고 싶은 분들께 추천합니다.</p></div></div>
+<div class="source" id="source-coffee"><div class="blk sec-head" data-sec="coffee" data-keep="2" data-newpage="before"><div class="sec-eyebrow"><span class="sec-en">Coffee</span><span class="sec-no">20</span></div><h2 class="sec-ko">커피</h2><p class="sec-sub">매장에서 드시면 아메리카노 또는 티 한 잔을 더 드립니다</p><p class="sec-note">테이크아웃은 스탬프 적립이 되지 않습니다.</p></div>
+<div class="blk item" data-item-id="cf-americano" data-sec="coffee"><div class="it-top"><h3 class="it-name">아메리카노</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span><span class="p-sub">테이크아웃 3,500원</span></div></div><p class="it-desc">뜨아파 얼죽아파 누가 마셔도 만족할 만한 커피 ♥</p></div>
+<div class="blk item" data-item-id="cf-cafe-latte" data-sec="coffee"><div class="it-top"><h3 class="it-name">카페 라떼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span><span class="p-sub">테이크아웃 5,000원</span></div></div><p class="it-desc">우든탬퍼는 라떼아트 전문점입니다. 귀여운 라떼아트 그려드립니다.</p></div>
+<div class="blk item" data-item-id="cf-vanilla-latte" data-sec="coffee"><div class="it-top"><h3 class="it-name">바닐라 라떼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span><span class="p-sub">테이크아웃 6,000원</span></div></div><p class="it-desc">고소하고 향긋한 &quot; 다빈치 바닐라 시럽 &quot;을 사용한  달콤한 라떼 ♡</p></div>
+<div class="blk item" data-item-id="cf-cream-coffee-black" data-sec="coffee"><div class="it-top"><h3 class="it-name">크림커피 - 블랙</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span><span class="p-sub">테이크아웃 7,500원</span></div></div><p class="it-desc">아메리카노에 달콤한 크림이 올라간 커피입니다.</p></div>
+<div class="blk item" data-item-id="cf-cream-coffee-latte" data-sec="coffee"><div class="it-top"><h3 class="it-name">크림커피 - 라떼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span><span class="p-sub">테이크아웃 8,500원</span></div></div><p class="it-desc">카페라떼에 달콤한 크림이 올라간 커피입니다.</p></div>
+<div class="blk item" data-item-id="cf-hand-drip" data-sec="coffee"><div class="it-top"><h3 class="it-name">핸드 드립 커피</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span><span class="p-sub">테이크아웃 7,000원</span></div></div><p class="it-desc">상황에 따라 한 가지 또는 여러가지 커피가 준비되어 있습니다. 취향을 알려주시면 좋습니다</p></div>
+<div class="blk item" data-item-id="cf-tea" data-sec="coffee"><div class="it-top"><h3 class="it-name">티</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span><span class="p-sub">테이크아웃 4,000원</span></div></div><p class="it-desc">여러가지 티가 준비 되어 있습니다. 원하시는 티가 있으면 알려주세요 :)</p></div>
+<div class="blk item" data-item-id="cf-irish-coffee" data-sec="coffee"><div class="it-top"><h3 class="it-name">아이리쉬 커피<span class="rec" aria-label="추천">★</span></h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span><span class="p-sub">매장 전용</span></div></div><p class="it-desc">아이리쉬 위스키가 들어간 크림커피 블랙입니다/ 술도 마시고 싶고, 커피도 마시고 싶을 때 딱 좋은 메뉴입니다.</p></div>
+<div class="blk item" data-item-id="cf-affogato" data-sec="coffee"><div class="it-top"><h3 class="it-name">아포가토</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span><span class="p-sub">매장 전용</span></div></div><p class="it-desc">아이스크림 위에 에스프레소를 부어서 스푼으로 떠 먹는 달콤한 메뉴입니다</p></div>
+<div class="blk item" data-item-id="cf-whisky-affogato" data-sec="coffee"><div class="it-top"><h3 class="it-name">위스키 아포가토</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">13,000</span><span class="won">원</span></span><span class="p-sub">매장 전용</span></div></div><p class="it-desc">기본 위스키는 [ 와일드터키 8 ]으로 제공 됩니다( 위스키 변경시 추가요금 있습니다 )</p></div></div>
+<div class="source" id="source-food"><div class="blk sec-head" data-sec="food" data-keep="2" data-newpage="before"><div class="sec-eyebrow"><span class="sec-en">Side Menu</span><span class="sec-no">21</span></div><h2 class="sec-ko">사이드 메뉴</h2><p class="sec-sub">음료 주문 후에 추가로 주문하실 수 있습니다</p></div>
+<div class="blk item food-card" data-item-id="food-popcorn" data-sec="food"><div class="fc-media"><img class="menu-photo" src="assets/img/popcorn.jpg" alt="산더미 팝콘 🍿"></div><div class="fc-body"><div class="it-top"><h3 class="it-name">산더미 팝콘 🍿</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">6,000</span><span class="won">원</span></span></div></div><p class="it-desc">갓 튀긴 팝콘은 얼마나 맛있게요? :)</p><p class="it-desc">자꾸 손이 가다보면 어느새 순삭</p><p class="it-note">한 줌이면 그릇이 비어요 😆</p></div></div>
+<div class="blk item food-card" data-item-id="food-nachos" data-sec="food"><div class="fc-media"><img class="menu-photo" src="assets/img/nachos.jpg" alt="그냥 나초"></div><div class="fc-body"><div class="it-top"><h3 class="it-name">그냥 나초</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">6,000</span><span class="won">원</span></span></div></div><p class="it-desc">치즈 디핑 소스에 푹 찍어 먹는 바삭한 나초 :)</p><p class="it-desc">토핑 추가( 치즈 1,500원/ 베이컨 크럼블 1,500원)</p></div></div>
+<div class="blk item food-card" data-item-id="food-fries" data-sec="food"><div class="fc-media"><img class="menu-photo" src="assets/img/fries.jpg" alt="그냥 감자튀김"></div><div class="fc-body"><div class="it-top"><h3 class="it-name">그냥 감자튀김</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">6,500</span><span class="won">원</span></span></div></div><p class="it-desc">토핑 추가( 치즈 1,500원/ 베이컨 크럼블 1,500원)</p><p class="it-desc">간단한게 최고, 케찹과 감자튀김</p></div></div>
+<div class="blk item food-card" data-item-id="food-loaded-fries" data-sec="food"><div class="fc-media"><img class="menu-photo" src="assets/img/loaded-fries.jpg" alt="풀 토핑 감자튀김"></div><div class="fc-body"><div class="it-top"><h3 class="it-name">풀 토핑 감자튀김</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">9,500</span><span class="won">원</span></span></div></div><p class="it-desc">( 감자+치즈+베이컨 크럼블 )</p><p class="it-desc">고소한 치즈에 짭짤한 베이컨까지! 냄새부터 최고</p></div></div>
+<div class="blk item food-card" data-item-id="food-cheese-spaghetti" data-sec="food"><div class="fc-media"><img class="menu-photo" src="assets/img/cheese-spaghetti.jpg" alt="치즈 오븐 스파게티"></div><div class="fc-body"><div class="it-top"><h3 class="it-name">치즈 오븐 스파게티</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">9,500</span><span class="won">원</span></span></div></div><p class="it-desc">피자집 치즈오븐스파게티가 우리의 라이벌!!</p></div></div>
+<div class="blk item food-card" data-item-id="food-vanilla-ice-cream" data-sec="food"><div class="fc-media"><img class="menu-photo" src="assets/img/vanilla-ice-cream.jpg" alt="바닐라 아이스크림"></div><div class="fc-body"><div class="it-top"><h3 class="it-name">바닐라 아이스크림</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">5,000</span><span class="won">원</span></span></div></div><p class="it-desc">술이 살짝 오르면 달달한게 땡기는 법이죠</p></div></div></div>
+<div class="source" id="source-event"><div class="blk sec-head ev-head" data-sec="event" data-keep="2" data-newpage="before"><div class="sec-eyebrow"><span class="ev-badge"><span class="ev-en">EVENT</span><span class="ev-ko">이벤트</span></span><span class="sec-no">22</span></div><div class="sec-en ev-en-name">Japanese Spirits Selection</div><h2 class="sec-ko">일본 스피릿 셀렉션</h2><p class="sec-sub">기간 한정 일본 스피릿 셀렉션 — 재고 소진 시 종료됩니다.</p></div>
+<div class="blk ev-group has-photo" data-sec="event" data-keep="1"><div class="eg-media"><img class="menu-photo" src="assets/img/event-kinotea-studio.png" alt="키노티 교토 드라이 진"></div><div class="eg-body"><div class="sg-top"><span class="sg-name">키노티 교토 드라이 진</span><span class="sg-meta">45.1도 / 교토 우지</span></div><p class="sg-note">교토 우지 지역 최고급 녹차(텐차·교쿠로)와 유자·히노키·생강 등 일본 보태니컬이 어우러진 깔끔하고 섬세한 크래프트 진.</p><div class="eg-items"><div class="blk item" data-item-id="ev-kinotea-neat" data-sec="event"><div class="it-top"><h3 class="it-name">키노티 — 칠드 니트</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">15,000</span><span class="won">원</span></span><span class="p-sub">30 ml</span></div></div><div class="it-meta"><span class="m abv">45.1도</span><span class="m style">크래프트 진</span></div><p class="it-desc">냉장 보관한 키노티를 그대로, 30ml.</p></div><div class="blk item" data-item-id="ev-kinotea-soda" data-sec="event"><div class="it-top"><h3 class="it-name">키노티 — 탄산수 하이볼</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">16,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">45.1도</span><span class="m style">크래프트 진</span></div><p class="it-desc">키노티 30ml + 탄산수 120ml.</p></div><div class="blk item" data-item-id="ev-kinotea-mizuwari" data-sec="event"><div class="it-top"><h3 class="it-name">키노티 — 미즈와리</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">18,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">45.1도</span><span class="m style">크래프트 진</span></div><p class="it-desc">키노티 45ml + 찬물 45ml, 큰 얼음 한 조각과 함께.</p></div><div class="blk item" data-item-id="ev-kinotea-martini" data-sec="event"><div class="it-top"><h3 class="it-name">키노티 — 드라이 마티니</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">22,000</span><span class="won">원</span></span></div></div><div class="it-meta"><span class="m abv">45.1도</span><span class="m style">크래프트 진</span></div><p class="it-desc">키노티 60ml + 드라이 돌린 베르무트 10ml + 레몬 필.</p></div></div></div></div>
+<div class="blk item ev-photo" data-item-id="ev-hibiki-bc" data-sec="event"><div class="ip-media"><img class="menu-photo" src="assets/img/event-hibiki-studio.png" alt="히비키 블렌더스 초이스"></div><div class="ip-body"><div class="it-top"><h3 class="it-name">히비키 블렌더스 초이스</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">32,000</span><span class="won">원</span></span><span class="p-sub">30 ml</span></div></div><div class="it-meta"><span class="m abv">43도</span><span class="m style">블렌디드 위스키</span></div><p class="it-desc">와인 캐스크 숙성 원액을 블렌딩해 잘 익은 과일, 꿀, 부드러운 스모키함이 어우러진 산토리의 대표 블렌디드 위스키.</p></div></div>
+<div class="blk item ev-photo" data-item-id="ev-hakushu-bittersweet" data-sec="event"><div class="ip-media"><img class="menu-photo" src="assets/img/event-hakushu-bittersweet-studio.png" alt="하쿠슈 비터스윗 에디션"></div><div class="ip-body"><div class="it-top"><h3 class="it-name">하쿠슈 비터스윗 에디션</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">32,000</span><span class="won">원</span></span><span class="p-sub">30 ml</span></div></div><div class="it-meta"><span class="m abv">43도</span><span class="m style">싱글몰트 위스키</span></div><p class="it-desc">은은한 피트감과 쌉쌀한 카카오·다크 초콜릿, 시트러스와 상쾌한 숲의 여운이 겹쳐지는 하쿠슈 한정 에디션.</p></div></div>
+<div class="blk item ev-photo" data-item-id="ev-hakushu-12" data-sec="event"><div class="ip-media"><img class="menu-photo" src="assets/img/event-hakushu-12-studio.png" alt="하쿠슈 12년"></div><div class="ip-body"><div class="it-top"><h3 class="it-name">하쿠슈 12년</h3><span class="it-leader"></span><div class="it-price"><span class="p-main"><span class="num">40,000</span><span class="won">원</span></span><span class="p-sub">30 ml</span><span class="p-sub p-alt">15 ml 20,000원</span></div></div><div class="it-meta"><span class="m abv">43도</span><span class="m style">싱글몰트 위스키</span></div><p class="it-desc">남알프스 숲속 증류소에서 12년 이상 숙성한 대표작. 풋사과·배, 민트의 청량감과 부드러운 스모키가 균형을 이룹니다.</p></div></div></div>
+<script id="sec-titles" type="application/json">{"best": "우든탬퍼 베스트 콜렉션", "event": "EVENT  일본 스피릿 셀렉션", "signature": "시그니처 칵테일", "long": "롱 드링크", "short": "숏 드링크", "highball": "하이볼", "mocktail": "논알콜 칵테일", "coffee": "커피", "beer": "맥주", "wine": "와인", "tasting_set": "위스키 테이스팅 세트", "blended": "블렌디드 위스키", "single_malt": "싱글 몰트 위스키 (스카치)", "single_malt_other": "그 외 다른 지역 싱글 몰트", "bourbon": "버번 위스키 (미국)", "rye": "라이 위스키 (미국)", "limited": "한정판 위스키", "cognac": "꼬냑", "rum": "럼", "tequila": "데킬라", "vodka": "보드카", "traditional": "전통주", "food": "사이드 메뉴", "group:whisky": "위스키", "group:spirits": "스피릿 & 전통주"}</script>
+<script id="toc-data" type="application/json">[{"key": "best", "level": 1}, {"key": "signature", "level": 1}, {"key": "highball", "level": 1}, {"key": "mocktail", "level": 1}, {"key": "long", "level": 1}, {"key": "short", "level": 1}, {"key": "beer", "level": 1}, {"key": "wine", "level": 1}, {"key": "group:whisky", "level": 1, "children": ["blended", "single_malt", "single_malt_other", "bourbon", "rye", "limited"]}, {"key": "blended", "level": 2}, {"key": "single_malt", "level": 2}, {"key": "single_malt_other", "level": 2}, {"key": "bourbon", "level": 2}, {"key": "rye", "level": 2}, {"key": "limited", "level": 2}, {"key": "group:spirits", "level": 1, "children": ["cognac", "rum", "tequila", "vodka", "traditional"]}, {"key": "cognac", "level": 2}, {"key": "rum", "level": 2}, {"key": "tequila", "level": 2}, {"key": "vodka", "level": 2}, {"key": "traditional", "level": 2}, {"key": "tasting_set", "level": 1}, {"key": "coffee", "level": 1}, {"key": "food", "level": 1}, {"key": "event", "level": 1}]</script>
+<script id="single-pages" type="application/json">[{"id": "tasting_set", "cols": 1, "page": "wide-page"}, {"id": "coffee", "cols": 1, "page": "wide-page"}, {"id": "food", "cols": 3, "page": "food-page", "rowGrid": true, "headSpan": true}, {"id": "event", "cols": 1, "page": "event-page"}]</script>
+<script>
+
+(async function () {
+  'use strict';
+  var deck = document.getElementById('deck');
+  var srcBest = document.getElementById('source-best');
+  var srcMain = document.getElementById('source-main');
+  var SINGLE_PAGES = JSON.parse(document.getElementById('single-pages').textContent);
+  var SEC_TITLES = JSON.parse(document.getElementById('sec-titles').textContent);
+  var TOC = JSON.parse(document.getElementById('toc-data').textContent);
+  // 2026-12-19 3차 수정 (IMG_1848·1849): 발치의 기준 문구(FOOT_NOTE)와 주소(FOOT_URL)를 없앴다.
+  // 발치에는 오른쪽 페이지 번호(N / 20)만 남는다.
+  var warnings = [];
+  var pages = [];
+  var cur = null, colIdx = 0;
+
+  // 페이지 나눔 전에 인쇄용 폰트를 모두 불러온다. 폰트 로딩 뒤 글자 높이가 바뀌면
+  // 분할 결과가 흔들리므로, 실제로 쓰는 굵기와 글자를 미리 요청한다.
+  async function waitFonts() {
+    var ko = '가나다라마바사아자차카타파하 0123456789';
+    var specs = [
+      ['400 10pt "Gowun Batang"', ko],
+      ['400 8.5pt "Pretendard"', ko],
+      ['500 8.5pt "Pretendard"', ko],
+      ['600 10pt "Pretendard"', ko],
+      ['700 10pt "Pretendard"', ko],
+      ['italic 500 10pt "Cormorant Garamond"', 'woodenTAMPER'],
+      ['600 12pt "Cormorant Garamond"', 'woodenTAMPER'],
+      ['400 8pt "Cormorant Garamond"', '0123456789']
+    ];
+    try {
+      await Promise.all(specs.map(function (s) { return document.fonts.load(s[0], s[1]); }));
+    } catch (e) {}
+    try { await document.fonts.ready; } catch (e) {}
+  }
+  await waitFonts();
+
+  function makePage(ncols, extraClass) {
+    var sec = document.createElement('section');
+    sec.className = 'page body-page' + (extraClass ? ' ' + extraClass : '');
+    sec.innerHTML =
+      '<div class="page-inner">' +
+        '<header class="run-head"><span class="rh-brand"><span class="rh-mark">woodenTAMPER</span>' +
+        '<span class="rh-sub">BAR &amp; COFFEE</span></span><span class="rh-sec"></span></header>' +
+        '<div class="cols">' + new Array(ncols + 1).join('<div class="col"></div>') + '</div>' +
+        '<footer class="run-foot"><span class="rf-page"></span></footer>' +
+      '</div>';
+    deck.appendChild(sec);
+    var cols = Array.prototype.slice.call(sec.querySelectorAll('.col'));
+    var p = { el: sec, cols: cols, ncols: ncols, sections: [], secSet: {}, blocks: 0, tocgroups: [] };
+    pages.push(p);
+    cur = p; colIdx = 0;
+    return p;
+  }
+  function curHasContent() {
+    if (!cur) return false;
+    for (var i = 0; i < cur.cols.length; i++) if (cur.cols[i].children.length) return true;
+    return false;
+  }
+  function fits(node) {
+    var c = cur.cols[colIdx];
+    var cr = c.getBoundingClientRect();
+    var lr = node.getBoundingClientRect();
+    return lr.bottom <= cr.bottom + 0.25;
+  }
+  function advance(ncols, extraClass) {
+    if (cur && colIdx < cur.ncols - 1) { colIdx++; return; }
+    makePage(ncols, extraClass);
+  }
+  function register(node) {
+    var sec = node.dataset.sec;
+    if (sec && !cur.secSet[sec]) { cur.secSet[sec] = 1; cur.sections.push(sec); }
+    if (node.dataset.tocgroup) cur.tocgroups.push(node.dataset.tocgroup);
+    cur.blocks++;
+  }
+  function keepEnd(blocks, i, capKn) {
+    var end = i;
+    var queue = [i];
+    var loops = 0;
+    while (queue.length) {
+      var k = queue.shift();
+      var kn = (k === i && capKn != null) ? capKn : (parseInt(blocks[k].dataset.keep || '0', 10) || 0);
+      for (var j = 1; j <= kn; j++) {
+        var t = k + j;
+        if (t >= blocks.length) break;
+        if (blocks[t].dataset.newpage) break;
+        if (t > end) { end = t; queue.push(t); }
+      }
+      if (++loops > 200) break;
+    }
+    return end;
+  }
+  function paginate(blocks, opts) {
+    makePage(opts.ncols, opts.pageClass || '');
+    var i = 0, guard = 0;
+    while (i < blocks.length) {
+      if (++guard > 5000) throw new Error('pagination loop');
+      var b = blocks[i];
+      if (b.dataset.newpage && curHasContent()) {
+        makePage(opts.ncols, opts.pageClass || '');
+      }
+      // 3) 소분류가 바뀌면 새 단(column) 맨 위에서 시작한다.
+      if (b.dataset.newcol && cur.cols[colIdx].children.length > 0) {
+        advance(opts.ncols, opts.pageClass || '');
+      }
+      var kn = parseInt(b.dataset.keep || '0', 10) || 0;
+      if (kn > 0) {
+        while (true) {
+          var emptyCol = cur.cols[colIdx].children.length === 0;
+          var end = i, okAll = false;
+          // 제목 + 다음 N개가 한 기둥에 들어가는지 본다. 안 되면 N을 하나씩 줄여
+          // (제목 + 최소 1개)까지 시도해 빈 칸을 줄인다. 제목만 홀로 남기는 적이 없다.
+          for (var tryKn = kn; tryKn >= 1; tryKn--) {
+            end = keepEnd(blocks, i, tryKn);
+            for (var k = i; k <= end; k++) cur.cols[colIdx].appendChild(blocks[k]);
+            okAll = true;
+            for (var k2 = i; k2 <= end; k2++) if (!fits(blocks[k2])) { okAll = false; break; }
+            if (okAll) break;
+            for (var k4 = i; k4 <= end; k4++) {
+              if (blocks[k4].parentNode) blocks[k4].parentNode.removeChild(blocks[k4]);
+            }
+          }
+          if (okAll) {
+            for (var k3 = i; k3 <= end; k3++) register(blocks[k3]);
+            i = end + 1;
+            break;
+          }
+          if (emptyCol) {
+            warnings.push({ type: 'keep-too-tall', cls: b.className, sec: b.dataset.sec || '' });
+            for (var k5 = i; k5 <= end; k5++) { cur.cols[colIdx].appendChild(blocks[k5]); register(blocks[k5]); }
+            i = end + 1;
+            break;
+          }
+          advance(opts.ncols, opts.pageClass || '');
+        }
+        continue;
+      }
+      var empty2 = cur.cols[colIdx].children.length === 0;
+      cur.cols[colIdx].appendChild(b);
+      if (fits(b)) { register(b); i++; continue; }
+      cur.cols[colIdx].removeChild(b);
+      if (empty2) {
+        warnings.push({ type: 'block-too-tall', cls: b.className, sec: b.dataset.sec || '', item: b.dataset.itemId || '' });
+        cur.cols[colIdx].appendChild(b); register(b); i++; continue;
+      }
+      advance(opts.ncols, opts.pageClass || '');
+    }
+  }
+
+  var bestBlocks = Array.prototype.slice.call(srcBest.children);
+  var mainBlocks = Array.prototype.slice.call(srcMain.children);
+  if (bestBlocks.length) paginate(bestBlocks, { ncols: 1, pageClass: 'best-page' });
+  if (mainBlocks.length) paginate(mainBlocks, { ncols: 2, pageClass: '' });
+  // 3단 x 2행 사진 갤러리(사이드 메뉴): 머리글은 쪽 전체 폭(page-top)으로 빼고, 카드는 왼쪽 위부터 행 우선(row-major)으로 놓는다.
+  function paginateRowGrid(blocks, opts) {
+    makePage(opts.ncols, opts.pageClass || '');
+    var i = 0;
+    if (opts.headSpan && blocks.length && blocks[0].classList.contains('sec-head')) {
+      var inner = cur.el.querySelector('.page-inner');
+      var colsEl = inner.querySelector('.cols');
+      var top = document.createElement('div');
+      top.className = 'page-top';
+      inner.insertBefore(top, colsEl);
+      top.appendChild(blocks[0]);
+      register(blocks[0]);
+      i = 1;
+    }
+    for (; i < blocks.length; i++) {
+      var b = blocks[i];
+      var ci = (i - 1) % cur.ncols;
+      var c = cur.cols[ci];
+      c.appendChild(b);
+      var cr = c.getBoundingClientRect(), br = b.getBoundingClientRect();
+      if (br.bottom > cr.bottom + 0.25) {
+        warnings.push({ type: 'grid-too-tall', cls: b.className, sec: b.dataset.sec || '', item: b.dataset.itemId || '' });
+      }
+      register(b);
+    }
+  }
+  // 단독 쪽(1단 풀폭 / 사진 카드 / EVENT) — SINGLE_PAGES 순서대로 이어 붙인다.
+  SINGLE_PAGES.forEach(function (spec) {
+    var el = document.getElementById('source-' + spec.id);
+    if (!el) return;
+    var blocks = Array.prototype.slice.call(el.children);
+    if (!blocks.length) return;
+    if (spec.rowGrid) {
+      paginateRowGrid(blocks, { ncols: spec.cols, pageClass: spec.page || '', headSpan: !!spec.headSpan });
+    } else {
+      paginate(blocks, { ncols: spec.cols, pageClass: spec.page || '' });
+    }
+  });
+  // 2) 시그니처·논알콜의 두 단 높이 맞춤은 없앴다 (2026-12-19 지훈 님 지시: 왼쪽 단부터 차례로 채운다).
+
+  // ---- header / footer / TOC after pagination
+  var total = pages.length + 1;   // cover is page 1
+  var secPages = {};
+  var groupPages = {};
+  pages.forEach(function (p, idx) {
+    var pageNo = idx + 2;
+    p.pageNo = pageNo;
+    p.el.dataset.page = pageNo;
+    p.sections.forEach(function (s) { (secPages[s] = secPages[s] || []).push(pageNo); });
+    p.tocgroups.forEach(function (g) { (groupPages[g] = groupPages[g] || []).push(pageNo); });
+    var names = p.sections.map(function (s) { return SEC_TITLES[s] || s; });
+    var txt = '';
+    // 대분류 장 머리글이 있는 쪽에 소분류가 3개 이상 몰리면(스피릿 & 전통주 한 장) 머리글은 장 이름으로 쓴다.
+    if (names.length > 2 && p.tocgroups.length === 1 && SEC_TITLES['group:' + p.tocgroups[0]]) {
+      txt = SEC_TITLES['group:' + p.tocgroups[0]];
+    } else if (names.length === 1) txt = names[0];
+    else if (names.length === 2) txt = names.join(' / ');
+    else if (names.length > 2) txt = names[0] + ' 외 ' + (names.length - 1);
+    p.el.querySelector('.rh-sec').textContent = txt;
+    p.el.querySelector('.rf-page').textContent = pageNo + ' / ' + total;
+  });
+
+  function rangeOf(arr) {
+    if (!arr || !arr.length) return '–';
+    var a = Math.min.apply(null, arr), b = Math.max.apply(null, arr);
+    return a === b ? String(a) : a + '–' + b;
+  }
+  var tocOut = {};
+  TOC.forEach(function (e) {
+    var arr = [];
+    if (e.key.indexOf('group:') === 0) {
+      (e.children || []).forEach(function (c) { arr = arr.concat(secPages[c] || []); });
+      var gid = e.key.slice(6);
+      if (groupPages[gid]) arr = arr.concat(groupPages[gid]);
+    } else {
+      arr = (secPages[e.key] || []).slice();
+    }
+    var txt = rangeOf(arr);
+    tocOut[e.key] = txt;
+    var el = document.querySelector('[data-toc-key="' + e.key + '"] .toc-page');
+    if (el) el.textContent = txt;
+  });
+
+  // ---- QA snapshot
+  var itemNodes = Array.prototype.slice.call(document.querySelectorAll('.item[data-item-id]'));
+  var counts = {};
+  var ids = [];
+  itemNodes.forEach(function (n) {
+    counts[n.dataset.sec] = (counts[n.dataset.sec] || 0) + 1;
+    ids.push(n.dataset.itemId);
+  });
+  var over = [];
+  var fills = [];
+  pages.forEach(function (p) {
+    var pf = [], pi = [];
+    p.cols.forEach(function (c, ci) {
+      var cr = c.getBoundingClientRect();
+      var last = c.lastElementChild;
+      var f = last ? (last.getBoundingClientRect().bottom - cr.top) / cr.height : 0;
+      pf.push(Math.round(Math.max(0, Math.min(1, f)) * 1000) / 1000);
+      pi.push(c.querySelectorAll('.item[data-item-id]').length);
+      Array.prototype.forEach.call(c.children, function (ch) {
+        var r = ch.getBoundingClientRect();
+        if (r.bottom > cr.bottom + 0.6 || r.right > cr.right + 0.8 || r.left < cr.left - 0.8) {
+          over.push({ page: p.pageNo, col: ci, cls: ch.className, sec: ch.dataset.sec || '',
+                      item: ch.dataset.itemId || '', overBottom: Math.round((r.bottom - cr.bottom) * 100) / 100 });
+        }
+      });
+    });
+    fills.push({ page: p.pageNo, ncols: p.ncols, cols: pf, items: pi, sections: p.sections.slice(), tocgroups: p.tocgroups.slice(), blocks: p.blocks });
+  });
+  var colSize = (function () {
+    if (!pages.length) return null;
+    var out = {};
+    for (var pi = 0; pi < pages.length; pi++) {
+      var pr = pages[pi];
+      var c = pr.cols[0].getBoundingClientRect();
+      var key = pr.ncols === 2 ? 'twoCol' : (pr.ncols === 1 ? 'oneCol' : String(pr.ncols));
+      if (!out[key]) out[key] = { w: Math.round(c.width * 100) / 100, h: Math.round(c.height * 100) / 100 };
+    }
+    return out;
+  })();
+  var orphanHeads = [];
+  Array.prototype.forEach.call(document.querySelectorAll('.page.body-page .sec-head'), function (h) {
+    if (h.closest('.page-top')) return;   // 쪽 전체 폭 머리글(사이드 메뉴 갤러리)은 단에 매이지 않는다
+    if (!h.nextElementSibling) orphanHeads.push(h.dataset.sec || '');
+  });
+  var secHeadAttrs = Array.prototype.slice.call(document.querySelectorAll('.page.body-page .sec-head')).map(function (h) {
+    var pgEl = h.closest('.page');
+    return { sec: h.dataset.sec || '', page: pgEl ? pgEl.dataset.page : '',
+             newpage: !!h.dataset.newpage, newcol: !!h.dataset.newcol, top: !!h.closest('.page-top') };
+  });
+  var bodyText = document.body.innerText;
+  var dotMatches = bodyText.match(/[\u00b7\u2022]/g) || [];
+  var dotCtx = (bodyText.match(/.{0,9}[\u00b7\u2022].{0,9}/g) || []).slice(0, 16);
+
+  // 쪽 맨 첫 블록(왼쪽 단 첫 자식) — 대분류가 새 쪽 왼쪽 단 맨 위에서 시작하는지 검수
+  var pageStarts = pages.map(function (p) {
+    var pt = p.el.querySelector('.page-top');
+    var first = (pt && pt.firstElementChild) ? pt.firstElementChild : p.cols[0].firstElementChild;
+    return {
+      page: p.pageNo,
+      cls: first ? first.className : '',
+      sec: first ? (first.dataset.sec || '') : '',
+      group: first ? (first.dataset.tocgroup || '') : '',
+      newpage: first ? !!first.dataset.newpage : false
+    };
+  });
+
+  // 단(column) 맨 첫 블록들 — 소분류가 새 단 맨 위에서 시작하는지 검수 (규칙 3)
+  var colStarts = [];
+  pages.forEach(function (p) {
+    p.cols.forEach(function (c, ci) {
+      var first = c.firstElementChild;
+      colStarts.push({
+        page: p.pageNo, col: ci + 1,
+        cls: first ? first.className : '',
+        sec: first ? (first.dataset.sec || '') : '',
+        group: first ? (first.dataset.tocgroup || '') : ''
+      });
+    });
+  });
+  // 단 중간에 들어간 소분류 제목 (있으면 규칙 3 위반)
+  var secHeadsMidCol = [];
+  pages.forEach(function (p) {
+    p.cols.forEach(function (c, ci) {
+      Array.prototype.forEach.call(c.children, function (ch, idx) {
+        if (ch.classList.contains('sec-head') && idx > 0) {
+          secHeadsMidCol.push({ page: p.pageNo, col: ci + 1, sec: ch.dataset.sec || '' });
+        }
+      });
+    });
+  });
+  // 실물 사진 QA
+  var photos = Array.prototype.slice.call(document.querySelectorAll('img.menu-photo')).map(function (im) {
+    var hostSec = im.closest('[data-sec]');
+    var hostItem = im.closest('[data-item-id]');
+    var cs = window.getComputedStyle(im);
+    var ir = im.getBoundingClientRect();
+    var mr = im.parentElement.getBoundingClientRect();
+    // object-fit:contain 이면 상자 안에 원본 비율 그대로 맞춤. 그려지는 영역(displayed)을 계산해 잘림 여부를 본다.
+    var sc = 0;
+    if (im.naturalWidth > 0 && im.naturalHeight > 0) {
+      if (cs.objectFit === 'cover') sc = Math.max(ir.width / im.naturalWidth, ir.height / im.naturalHeight);
+      else if (cs.objectFit === 'contain') sc = Math.min(ir.width / im.naturalWidth, ir.height / im.naturalHeight);
+      else sc = 0;
+    }
+    var dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+    return {
+      src: im.getAttribute('src'),
+      sec: hostSec ? (hostSec.dataset.sec || '') : '',
+      item: hostItem ? hostItem.dataset.itemId : '',
+      kind: im.closest('.food-card') ? 'food-card' : (im.closest('.ev-group') ? 'ev-group' : (im.closest('.ev-photo') ? 'ev-photo' : '')),
+      ok: im.complete && im.naturalWidth > 0,
+      w: im.naturalWidth, h: im.naturalHeight,
+      fit: cs.objectFit,
+      boxPx: [Math.round(ir.width * 100) / 100, Math.round(ir.height * 100) / 100],
+      drawnPx: [Math.round(dw * 100) / 100, Math.round(dh * 100) / 100],
+      mediaPx: [Math.round(mr.width * 100) / 100, Math.round(mr.height * 100) / 100],
+      clipped: (dw > mr.width + 1.0) || (dh > mr.height + 1.0)
+    };
+  });
+
+  // 2026-12-19 3차 수정 검수용: 발치 글자(기준 문구·주소가 0인지)와 표지 QR 박스 위치
+  var footTexts = Array.prototype.slice.call(document.querySelectorAll('.run-foot')).map(function (f) {
+    return (f.innerText || f.textContent || '').replace(/\s+/g, ' ').trim();
+  });
+  var coverLegendEl = document.querySelector('.cover-legend');
+  var coverLegendText = coverLegendEl ? (coverLegendEl.innerText || coverLegendEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
+  var teaItemEl = document.querySelector('.item[data-item-id="cf-tea"]');
+  var teaItem = teaItemEl ? {
+    descs: Array.prototype.slice.call(teaItemEl.querySelectorAll('.it-desc')).map(function (d) { return (d.textContent || '').trim(); }),
+    note: (function () { var n = teaItemEl.querySelector('.it-note'); return n ? (n.textContent || '').trim() : ''; })(),
+    text: (teaItemEl.innerText || teaItemEl.textContent || '').replace(/\s+/g, ' ').trim()
+  } : null;
+  var coverQrBox = (function () {
+    var page = document.getElementById('cover');
+    if (!page) return null;
+    var qr = page.querySelector('.cover-qr');
+    var contact = page.querySelector('.cover-contact');
+    var frame = page.querySelector('.hero-frame');
+    var hero = page.querySelector('.cover-hero');
+    if (!qr || !contact || !frame || !hero) return null;
+    var q = qr.getBoundingClientRect(), c = contact.getBoundingClientRect();
+    var f = frame.getBoundingClientRect(), h = hero.getBoundingClientRect();
+    var gapTop = c.bottom, gapBottom = f.bottom;
+    var gap = gapBottom - gapTop;
+    var mid = (gapTop + gapBottom) / 2;
+    var center = (q.top + q.bottom) / 2;
+    return {
+      contactBottom: Math.round(c.bottom * 100) / 100, frameBottom: Math.round(f.bottom * 100) / 100,
+      frameTop: Math.round(f.top * 100) / 100, heroTop: Math.round(h.top * 100) / 100, heroBottom: Math.round(h.bottom * 100) / 100,
+      qrTop: Math.round(q.top * 100) / 100, qrBottom: Math.round(q.bottom * 100) / 100,
+      qrCenter: Math.round(center * 100) / 100, gapMid: Math.round(mid * 100) / 100, gap: Math.round(gap * 100) / 100,
+      aboveMidPx: Math.round((mid - center) * 100) / 100,
+      aboveMidRatio: Math.round(((mid - center) / gap) * 1000) / 1000,
+      belowContact: q.top > c.bottom, aboveFrameBottom: q.bottom < f.bottom
+    };
+  })();
+
+  window.__PRINT_QA__ = {
+    totalPages: total,
+    bodyPages: pages.length,
+    pages: fills,
+    itemCount: itemNodes.length,
+    itemIds: ids,
+    sectionCounts: counts,
+    bestCount: document.querySelectorAll('.best-item[data-best-id]').length,
+    secPages: secPages,
+    groupPages: groupPages,
+    tocPages: tocOut,
+    pageStarts: pageStarts,
+    colStarts: colStarts,
+    secHeadsMidCol: secHeadsMidCol,
+    secHeadAttrs: secHeadAttrs,
+    photos: photos,
+    footTexts: footTexts,
+    coverLegendText: coverLegendText,
+    teaItem: teaItem,
+    coverQrBox: coverQrBox,
+    overflow: over,
+    warnings: warnings,
+    orphanHeads: orphanHeads,
+    dotCount: dotMatches.length,
+    dotSamples: dotCtx,
+    colSize: colSize,
+    docWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+    genAt: new Date().toISOString()
+  };
+
+  // sources are empty now
+  Array.prototype.forEach.call(document.querySelectorAll('.source'), function (el) {
+    if (el.parentNode) el.parentNode.removeChild(el);
+  });
+  document.documentElement.dataset.paginated = '1';
+})();
+
+</script>
+</body>
+</html>

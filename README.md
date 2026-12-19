@@ -15,10 +15,13 @@ index.html                     the page
 styles.css                     all styling (dark by default, light theme toggle top right)
 app.js                         tabs, search, language picker, guide, best collection, picture viewer
 data/menu.json                 every menu item, section, info card, tabs and UI wording  ← edit this
-assets/img/                    food and bottle photos used by the menu
+print.html                     the A4 full menu (20 pages, Korean) with a print / PDF button
+assets/img/                    food and bottle photos used by the menu and the print menu
 assets/woodenTAMPER_Menu_KO.pdf  the printed 26-page Korean menu (linked from Guide and the footer)
 assets/woodenTAMPER_Menu_EN.pdf  the printed 26-page English menu (linked from Guide and the footer)
-assets/fonts/                  Cormorant Garamond (SIL Open Font License)
+assets/woodenTAMPER_Full_Menu_A4_Auto.pdf  the A4 full menu PDF (20 pages), regenerated from data/menu.json
+assets/fonts/                  Cormorant Garamond, Gowun Batang, Pretendard (print page)
+tools/build_full_menu_print.py builds print.html and the A4 PDF from data/menu.json
 ```
 
 Only menu material lives in this repository. Costs, sales figures, guest data and
@@ -90,6 +93,22 @@ To add a photo, drop a JPEG in `assets/img/` and point `image` at it. Nothing el
 
 A limited-time tab ("Event") can be removed later by deleting its section, its items
 and its entry in `tabs` / the `all` tab list.
+
+## Printing the full menu (A4)
+
+`print.html` is the 20-page A4 Korean menu (cover + 19 pages) built from `data/menu.json`.
+The Guide tab and the footer link to it with a `🖨️ 전체 메뉴판 인쇄` button. After editing
+`data/menu.json`, regenerate the page and the PDF with:
+
+```bash
+python3 tools/build_full_menu_print.py
+```
+
+It rewrites `print.html`, `assets/woodenTAMPER_Full_Menu_A4_Auto.pdf` and
+`assets/qr_bar_menu.svg`, prints 26 QA checks (page count, all menu names in the PDF,
+photos, QR) and exits 2 if any fails. Previews and `qa_report.json` go to `.print-preview/`
+(git-ignored). Needs Python 3.12 with playwright (Chromium), pymupdf, Pillow, segno and
+opencv-python.
 
 ## Publishing a change
 

@@ -9,7 +9,7 @@
   "instagram": "@bar_wdtp",
   "menu_date": "2026-11-02",
   "currency": "KRW",
-  "updated": "2026-11-29",
+  "updated": "2026-12-19",
   "note": "Prices in Korean won (₩). Menu and prices follow the printed menus (Korean and English) of 2 November 2026."
  },
  "tabs": [
@@ -8028,9 +8028,7 @@
    "ko": {
     "name": "스모키 피칸 콜린스",
     "lines": [
-     "피칸과 스모키 향이 은은하게 남는, 담백하고 고소한 오후의 콜린스",
-     "허니스파이스 브리즈",
-     "바닐라와 펌킨 스파이스, 허니가 어우러진 포근한 바람 한 잔"
+     "피칸과 스모키 향이 은은하게 남는, 담백하고 고소한 오후의 콜린스"
     ]
    },
    "de": {
@@ -8652,12 +8650,8 @@
    "ko": {
     "name": "티",
     "lines": [
-     "여러가지 티가 준비 되어 있습니다. 원하시는 티가 있으면 알려주세요 :)",
-     "[스칼렛-과일 허브차] / [유기농 라벤더 민트 허브차]",
-     "[피치 우롱차] / [유기농 얼그레이 라벤더 홍차]",
-     "[문라이트 자스민 그린티] / [유기농 유즈 피치 그린티]"
-    ],
-    "note": "스칼렛(과일 허브) · 유기농 라벤더 민트 허브 · 피치 우롱 · 유기농 얼그레이 라벤더 · 문라이트 자스민 그린 · 유기농 유자 피치 그린"
+     "여러가지 티가 준비 되어 있습니다. 원하시는 티가 있으면 알려주세요 :)"
+    ]
    },
    "de": {
     "name": "Tee",
@@ -13537,140 +13531,6 @@
    }
   },
   {
-   "id": "w-kavalan-port",
-   "section": "single_malt_other",
-   "name": "Kavalan Solist Port Cask Strength",
-   "abv": "57.1%",
-   "style": "Single malt whisky",
-   "price": 22000,
-   "price_30": 44000,
-   "origin": "Taiwan",
-   "rec": true,
-   "description": "Nose & palate: fruit, nuts, citrus, chocolate, lemon, passion fruit.",
-   "tags": [
-    "whisky",
-    "single malt",
-    "taiwan"
-   ],
-   "price_label": "15 ml",
-   "ko": {
-    "name": "카발란 솔리스트 포트 캐스크 CS [ 캐스크 스트렝스 ]",
-    "lines": [
-     "향 또는 맛:  과일, 견과류, 시트러스, 초콜릿, 레몬, 패션프루츠"
-    ],
-    "origin": "대만"
-   },
-   "de": {
-    "lines": [
-     "Nase & Gaumen: Frucht, Nüsse, Zitrus, Schokolade, Zitrone, Passionsfrucht."
-    ],
-    "origin": "Taiwan"
-   },
-   "ja": {
-    "lines": [
-     "香りと味わい：果実、ナッツ、シトラス、チョコレート、レモン、パッションフルーツ。"
-    ],
-    "origin": "台湾"
-   },
-   "zh-CN": {
-    "lines": [
-     "香气与口感：水果、坚果、柑橘、巧克力、柠檬、百香果。"
-    ],
-    "origin": "台湾"
-   },
-   "zh-TW": {
-    "lines": [
-     "香氣與口感：水果、堅果、柑橘、巧克力、檸檬、百香果。"
-    ],
-    "origin": "台灣"
-   },
-   "mn": {
-    "lines": [
-     "Үнэр ба амт: жимс, самар, цитрус, шоколад, нимбэг, пассион фрут."
-    ],
-    "origin": "Тайвань"
-   },
-   "es": {
-    "lines": [
-     "Nariz y paladar: fruta, frutos secos, cítricos, chocolate, limón, maracuyá."
-    ],
-    "origin": "Taiwán"
-   },
-   "ru": {
-    "lines": [
-     "Аромат и вкус: фрукты, орехи, цитрус, шоколад, лимон, маракуйя."
-    ],
-    "origin": "Тайвань"
-   }
-  },
-  {
-   "id": "w-starward-fortis",
-   "section": "single_malt_other",
-   "name": "Starward Fortis",
-   "abv": "50%",
-   "style": "Single malt whisky",
-   "price": 20000,
-   "price_30": null,
-   "origin": "Australia / American oak, Australian red-wine casks",
-   "rec": false,
-   "description": "Nose & palate: raisin, vanilla, tropical fruit, fig, banana, caramel, milk chocolate (non-chill filtered).",
-   "tags": [
-    "whisky",
-    "single malt",
-    "australia"
-   ],
-   "price_label": "15 ml",
-   "ko": {
-    "name": "스타워드 포티스",
-    "lines": [
-     "향 또는 맛:  건포도, 바닐라, 열대과일, 무화과, 바나나, 캐러멜, 밀크 초콜릿( 논칠필터링)"
-    ],
-    "origin": "호주 / 아메리칸 오크, 호주산 레드와인 캐스크"
-   },
-   "de": {
-    "lines": [
-     "Nase & Gaumen: Rosine, Vanille, tropische Früchte, Feige, Banane, Karamell, Vollmilchschokolade. (nicht kühlfiltriert.)"
-    ],
-    "origin": "Australien / amerikanische Eiche, australische Rotweinfässer"
-   },
-   "ja": {
-    "lines": [
-     "香りと味わい：レーズン、バニラ、トロピカルフルーツ、イチジク、バナナ、キャラメル、ミルクチョコレート。 (ノンチルフィルター。)"
-    ],
-    "origin": "オーストラリア / アメリカンオーク、豪州産赤ワイン樽"
-   },
-   "zh-CN": {
-    "lines": [
-     "香气与口感：葡萄干、香草、热带水果、无花果、香蕉、焦糖、牛奶巧克力。 (非冷凝过滤。)"
-    ],
-    "origin": "澳大利亚 / 美国橡木、澳洲红酒桶"
-   },
-   "zh-TW": {
-    "lines": [
-     "香氣與口感：葡萄乾、香草、熱帶水果、無花果、香蕉、焦糖、牛奶巧克力。 (非冷凝過濾。)"
-    ],
-    "origin": "澳洲 / 美國橡木、澳洲紅酒桶"
-   },
-   "mn": {
-    "lines": [
-     "Үнэр ба амт: үзэм, ванил, халуун орны жимс, инжир, гадил, карамель, сүүтэй шоколад. (хүйтэн шүүлтгүй.)"
-    ],
-    "origin": "Австрали / Америк царс, Австралийн улаан дарсны торх"
-   },
-   "es": {
-    "lines": [
-     "Nariz y paladar: pasa, vainilla, fruta tropical, higo, plátano, caramelo, chocolate con leche. (sin filtración en frío.)"
-    ],
-    "origin": "Australia / roble americano, barricas de vino tinto australiano"
-   },
-   "ru": {
-    "lines": [
-     "Аромат и вкус: изюм, ваниль, тропические фрукты, инжир, банан, карамель, молочный шоколад. (без холодной фильтрации.)"
-    ],
-    "origin": "Австралия / американский дуб, австралийские бочки из-под красного вина"
-   }
-  },
-  {
    "id": "w-morris-muscat",
    "section": "single_malt_other",
    "name": "Morris Muscat Barrel",
@@ -13809,7 +13669,7 @@
    "section": "single_malt_other",
    "name": "Hibiki Blender's Choice",
    "abv": "43%",
-   "style": "Single malt whisky",
+   "style": "Blended whisky",
    "price": 32000,
    "price_30": null,
    "origin": "Japan / blended whisky",
@@ -13817,7 +13677,7 @@
    "description": "Nose & palate: vanilla, pineapple, peach, wood, toffee, green apple, cranberry, nutmeg, oak, caramel, red-wine finish.",
    "tags": [
     "whisky",
-    "single malt",
+    "blended",
     "japan"
    ],
    "note": "Soft, subtle fruit with a touch of wine-cask sweetness — Hibiki's upper-tier blend.",
@@ -15108,8 +14968,7 @@
    "ko": {
     "name": "(럼) 고슬링 블랙 실 럼",
     "lines": [
-     "향 또는 맛: 버터스카치,바닐라,허브,캬라멜,시나몬/ 복잡한, 스파이시,달콤,당밀,과일조림,오렌지/ 부드러움,바닐라,정향",
-     "메스칼 중에서 블루 아가베(agave azul, Agave tequilana), 혹은 데킬라 아가베로 불리는 용설란만을 재료로 해서"
+     "향 또는 맛: 버터스카치,바닐라,허브,캬라멜,시나몬/ 복잡한, 스파이시,달콤,당밀,과일조림,오렌지/ 부드러움,바닐라,정향"
     ]
    },
    "de": {
@@ -16236,6 +16095,7 @@
    "brandsub": "BAR & Coffee · Menu",
    "pdf_menu_ko": "📄 PDF Menu (KR)",
    "pdf_menu_en": "📄 PDF Menu (EN)",
+   "print_full": "🖨️ Print the full menu",
    "language": "Language",
    "menu_sections": "Menu sections",
    "close_picture": "Close picture",
@@ -16290,6 +16150,7 @@
    "brandsub": "BAR & Coffee · 메뉴",
    "pdf_menu_ko": "📄 PDF 메뉴판 (국문)",
    "pdf_menu_en": "📄 PDF 메뉴판 (영문)",
+   "print_full": "🖨️ 전체 메뉴판 인쇄",
    "language": "언어",
    "menu_sections": "메뉴 분류",
    "close_picture": "사진 닫기",
@@ -16326,6 +16187,7 @@
    "brandsub": "BAR & Coffee · Menü",
    "pdf_menu_ko": "📄 PDF-Karte (KR)",
    "pdf_menu_en": "📄 PDF-Karte (EN)",
+   "print_full": "🖨️ Gesamte Karte drucken",
    "language": "Sprache",
    "menu_sections": "Menükategorien",
    "close_picture": "Bild schließen",
@@ -16380,6 +16242,7 @@
    "brandsub": "BAR & Coffee · メニュー",
    "pdf_menu_ko": "📄 PDFメニュー（韓国語）",
    "pdf_menu_en": "📄 PDFメニュー（英語）",
+   "print_full": "🖨️ 全体メニューを印刷",
    "language": "言語",
    "menu_sections": "メニューカテゴリー",
    "close_picture": "写真を閉じる",
@@ -16434,6 +16297,7 @@
    "brandsub": "BAR & Coffee · 菜单",
    "pdf_menu_ko": "📄 PDF 菜单（韩文）",
    "pdf_menu_en": "📄 PDF 菜单（英文）",
+   "print_full": "🖨️ 打印完整菜单",
    "language": "语言",
    "menu_sections": "菜单分类",
    "close_picture": "关闭照片",
@@ -16488,6 +16352,7 @@
    "brandsub": "BAR & Coffee · 菜單",
    "pdf_menu_ko": "📄 PDF 菜單（韓文）",
    "pdf_menu_en": "📄 PDF 菜單（英文）",
+   "print_full": "🖨️ 列印完整菜單",
    "language": "語言",
    "menu_sections": "菜單分類",
    "close_picture": "關閉照片",
@@ -16542,6 +16407,7 @@
    "brandsub": "BAR & Coffee · Цэс",
    "pdf_menu_ko": "📄 PDF цэс (солонгос)",
    "pdf_menu_en": "📄 PDF цэс (англи)",
+   "print_full": "🖨️ Бүрэн цэсийг хэвлэх",
    "language": "Хэл",
    "menu_sections": "Цэсийн ангилал",
    "close_picture": "Зургийг хаах",
@@ -16596,6 +16462,7 @@
    "brandsub": "BAR & Coffee · Carta",
    "pdf_menu_ko": "📄 Carta PDF (KR)",
    "pdf_menu_en": "📄 Carta PDF (EN)",
+   "print_full": "🖨️ Imprimir la carta completa",
    "language": "Idioma",
    "menu_sections": "Categorías de la carta",
    "close_picture": "Cerrar la foto",
@@ -16650,6 +16517,7 @@
    "brandsub": "BAR & Coffee · Меню",
    "pdf_menu_ko": "📄 PDF-меню (кор.)",
    "pdf_menu_en": "📄 PDF-меню (англ.)",
+   "print_full": "🖨️ Печать полного меню",
    "language": "Язык",
    "menu_sections": "Разделы меню",
    "close_picture": "Закрыть фото",

@@ -212,6 +212,8 @@
       const a = $("#foot-pdf-" + l);
       if (a) a.textContent = ui("pdf_menu_" + l);
     });
+    const footPrint = $("#foot-print");
+    if (footPrint) footPrint.textContent = ui("print_full");
     $("#foot-hours").textContent = ui("footer_hours");
     $("#foot-note").textContent = ui("footer_note");
     $("#foot-updated").textContent = ui("updated") + " " + (state.data ? state.data.meta.updated : "");
@@ -624,6 +626,9 @@
       </a>
       <a class="pdf-btn" href="assets/woodenTAMPER_Menu_EN.pdf" target="_blank" rel="noopener">
         ${esc(ui("pdf_menu_en"))}
+      </a>
+      <a class="pdf-btn print" href="print.html" target="_blank" rel="noopener">
+        ${esc(ui("print_full"))}
       </a>
     </div>`;
   }
