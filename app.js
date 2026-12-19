@@ -609,7 +609,7 @@
       <i class="corn tl"></i><i class="corn tr"></i><i class="corn bl"></i><i class="corn br"></i>
       <div class="bk-top">WHISKY TASTING CARD</div>
       <div class="bk-word">woodenTAMPER</div>
-      <div class="bk-sub">BAR &amp; Coffee</div>
+      <div class="bk-sub">우든탬퍼</div>
       <div class="bk-div d1"></div>
       <div class="qr-tile"><img src="assets/qr_bar_menu.svg" alt="woodentamper.github.io/bar-menu QR"></div>
       <div class="bk-menu">${esc(c.menu)}</div>

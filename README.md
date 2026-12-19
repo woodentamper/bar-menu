@@ -1,6 +1,6 @@
 # woodenTAMPER — bar menu (QR)
 
-The mobile menu behind the QR code on the tables at **woodenTAMPER** (BAR & Coffee, Gangseo-gu, Seoul).
+The mobile menu behind the QR code on the tables at **woodenTAMPER** (Gangseo-gu, Seoul).
 One static page, no build step, no CDN — open `index.html` or browse it live at
 **https://woodentamper.github.io/bar-menu/**
 

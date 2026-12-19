@@ -1,7 +1,7 @@
 {
  "meta": {
   "venue": "woodenTAMPER",
-  "subtitle": "BAR & Coffee",
+  "subtitle": "우든탬퍼",
   "hours": "19:30 – 03:00",
   "address": "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul, Korea (1F, #101)",
   "address_ko": "서울특별시 강서구 강서로29길 11, 1층 101호",
@@ -2273,7 +2273,7 @@
     "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul, Korea (1F, #101)",
     "서울특별시 강서구 강서로29길 11, 1층 101호",
     "Instagram @bar_wdtp  ·  +82 10-3365-9517",
-    "woodenTAMPER — BAR & Coffee"
+    "woodenTAMPER"
    ],
    "ko": {
     "title": "찾아오시는 길",
@@ -2281,7 +2281,7 @@
      "서울특별시 강서구 강서로29길 11, 1층 101호",
      "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul, Korea (1F, #101)",
      "인스타그램 @bar_wdtp  ·  +82 10-3365-9517",
-     "우든탬퍼 — BAR & Coffee"
+     "우든탬퍼"
     ]
    },
    "de": {
@@ -2290,7 +2290,7 @@
      "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul, Korea (1F, #101)",
      "서울특별시 강서구 강서로29길 11, 1층 101호",
      "Instagram @bar_wdtp  ·  +82 10-3365-9517",
-     "woodenTAMPER — BAR & Coffee"
+     "woodenTAMPER"
     ]
    },
    "ja": {
@@ -2299,7 +2299,7 @@
      "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul, Korea (1F, #101)",
      "서울특별시 강서구 강서로29길 11, 1층 101호",
      "Instagram @bar_wdtp  ·  +82 10-3365-9517",
-     "woodenTAMPER — BAR & Coffee"
+     "woodenTAMPER"
     ]
    },
    "zh-CN": {
@@ -2308,7 +2308,7 @@
      "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul, Korea (1F, #101)",
      "서울특별시 강서구 강서로29길 11, 1층 101호",
      "Instagram @bar_wdtp  ·  +82 10-3365-9517",
-     "woodenTAMPER — BAR & Coffee"
+     "woodenTAMPER"
     ]
    },
    "zh-TW": {
@@ -2317,7 +2317,7 @@
      "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul, Korea (1F, #101)",
      "서울특별시 강서구 강서로29길 11, 1층 101호",
      "Instagram @bar_wdtp  ·  +82 10-3365-9517",
-     "woodenTAMPER — BAR & Coffee"
+     "woodenTAMPER"
     ]
    },
    "mn": {
@@ -2326,7 +2326,7 @@
      "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul, Korea (1F, #101)",
      "서울특별시 강서구 강서로29길 11, 1층 101호",
      "Instagram @bar_wdtp  ·  +82 10-3365-9517",
-     "woodenTAMPER — BAR & Coffee"
+     "woodenTAMPER"
     ]
    },
    "es": {
@@ -2335,7 +2335,7 @@
      "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul, Korea (1F, #101)",
      "서울특별시 강서구 강서로29길 11, 1층 101호",
      "Instagram @bar_wdtp  ·  +82 10-3365-9517",
-     "woodenTAMPER — BAR & Coffee"
+     "woodenTAMPER"
     ]
    },
    "ru": {
@@ -2344,7 +2344,7 @@
      "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul, Korea (1F, #101)",
      "서울특별시 강서구 강서로29길 11, 1층 101호",
      "Instagram @bar_wdtp  ·  +82 10-3365-9517",
-     "woodenTAMPER — BAR & Coffee"
+     "woodenTAMPER"
     ]
    }
   }
@@ -16137,7 +16137,7 @@
    "dinein_only": "dine-in only",
    "drams": "drams",
    "bottle": "bottle",
-   "sub": "BAR & Coffee · English &amp; 한국어",
+   "sub": "woodenTAMPER · English &amp; 한국어",
    "footer_hours": "Open 19:30 – 03:00 · Days off on NAVER Maps",
    "footer_note": "Prices in Korean won (₩) · follows the printed menu of 2 November 2026",
    "updated": "Last updated",
@@ -16145,7 +16145,7 @@
    "error": "The menu could not be loaded. Please refresh or ask the bar.",
    "title": "woodenTAMPER — Bar Menu",
    "metadesc": "woodenTAMPER, a whisky and cocktail bar in Gangseo-gu, Seoul. Signature cocktails, highballs, whiskies, tasting sets, coffee and side menu — 한국어 · English · Deutsch · 日本語 · 简体中文 · 繁體中文 · Монгол · Español. Open 19:30–03:00.",
-   "brandsub": "BAR & Coffee · Menu",
+   "brandsub": "Menu",
    "pdf_menu_ko": "📄 PDF Menu (KR)",
    "pdf_menu_en": "📄 PDF Menu (EN)",
    "print_full": "🖨️ Print the full menu",
@@ -16192,7 +16192,7 @@
    "dinein_only": "매장 전용",
    "drams": "잔",
    "bottle": "병",
-   "sub": "BAR & Coffee · English / 한국어",
+   "sub": "woodenTAMPER · English / 한국어",
    "footer_hours": "매일 19:30 – 03:00 · 휴무는 네이버지도 공지",
    "footer_note": "가격은 원(₩) · 2026년 11월 2일 인쇄 메뉴판 기준",
    "updated": "최종 수정",
@@ -16200,7 +16200,7 @@
    "error": "메뉴를 불러오지 못했습니다. 새로고침하거나 직원에게 문의해 주세요.",
    "title": "woodenTAMPER — 바 메뉴",
    "metadesc": "우든탬퍼 — 서울 강서구의 위스키·칵테일 바. 시그니처 칵테일, 하이볼, 위스키, 테이스팅 세트, 커피와 사이드 메뉴. 매일 19:30–03:00.",
-   "brandsub": "BAR & Coffee · 메뉴",
+   "brandsub": "메뉴",
    "pdf_menu_ko": "📄 PDF 메뉴판 (국문)",
    "pdf_menu_en": "📄 PDF 메뉴판 (영문)",
    "print_full": "🖨️ 전체 메뉴판 인쇄",
@@ -16237,7 +16237,7 @@
   "de": {
    "title": "woodenTAMPER — Barmenu",
    "metadesc": "woodenTAMPER, eine Whisky- und Cocktailbar in Gangseo-gu, Seoul. Signature Cocktails, Highballs, Whisky, Tasting-Sets, Kaffee und Beilagen. Täglich 19:30–03:00.",
-   "brandsub": "BAR & Coffee · Menü",
+   "brandsub": "Menü",
    "pdf_menu_ko": "📄 PDF-Karte (KR)",
    "pdf_menu_en": "📄 PDF-Karte (EN)",
    "print_full": "🖨️ Gesamte Karte drucken",
@@ -16287,12 +16287,12 @@
    "guide_sub": "Zum ersten Mal hier? Hier starten — Öffnungszeiten, Hausregeln und die gedruckte Karte als PDF.",
    "drams": "Drams",
    "bottle": "Flasche",
-   "sub": "BAR & Coffee · Englisch & Koreanisch"
+   "sub": "woodenTAMPER · Englisch & Koreanisch"
   },
   "ja": {
    "title": "woodenTAMPER — バーメニュー",
    "metadesc": "ソウル市江西区のウイスキー＆カクテルバー woodenTAMPER。シグネチャーカクテル、ハイボール、ウイスキー、テイスティングセット、コーヒー、サイドメニュー。毎日 19:30〜03:00。",
-   "brandsub": "BAR & Coffee · メニュー",
+   "brandsub": "メニュー",
    "pdf_menu_ko": "📄 PDFメニュー（韓国語）",
    "pdf_menu_en": "📄 PDFメニュー（英語）",
    "print_full": "🖨️ 全体メニューを印刷",
@@ -16342,12 +16342,12 @@
    "guide_sub": "初めての方はここからどうぞ — 営業時間、ご利用案内、印刷メニューのPDF。",
    "drams": "杯",
    "bottle": "ボトル",
-   "sub": "BAR & Coffee · 英語 & 韓国語"
+   "sub": "woodenTAMPER · 英語 & 韓国語"
   },
   "zh-CN": {
    "title": "woodenTAMPER — 酒吧菜单",
    "metadesc": "woodenTAMPER，首尔江西区的威士忌与鸡尾酒吧。招牌鸡尾酒、嗨棒、威士忌、品鉴套装、咖啡与小吃。每晚 19:30–03:00。",
-   "brandsub": "BAR & Coffee · 菜单",
+   "brandsub": "菜单",
    "pdf_menu_ko": "📄 PDF 菜单（韩文）",
    "pdf_menu_en": "📄 PDF 菜单（英文）",
    "print_full": "🖨️ 打印完整菜单",
@@ -16397,12 +16397,12 @@
    "guide_sub": "第一次来？从这里开始 — 营业时间、店内规则和印刷菜单 PDF。",
    "drams": "杯",
    "bottle": "瓶",
-   "sub": "BAR & Coffee · 英语 & 韩语"
+   "sub": "woodenTAMPER · 英语 & 韩语"
   },
   "zh-TW": {
    "title": "woodenTAMPER — 酒吧菜單",
    "metadesc": "woodenTAMPER，首爾江西區的威士忌與雞尾酒吧。招牌雞尾酒、嗨棒、威士忌、品飲組合、咖啡與小食。每晚 19:30–03:00。",
-   "brandsub": "BAR & Coffee · 菜單",
+   "brandsub": "菜單",
    "pdf_menu_ko": "📄 PDF 菜單（韓文）",
    "pdf_menu_en": "📄 PDF 菜單（英文）",
    "print_full": "🖨️ 列印完整菜單",
@@ -16452,12 +16452,12 @@
    "guide_sub": "第一次來？從這裡開始 — 營業時間、店內規則和印刷菜單 PDF。",
    "drams": "杯",
    "bottle": "瓶",
-   "sub": "BAR & Coffee · 英語 & 韓語"
+   "sub": "woodenTAMPER · 英語 & 韓語"
   },
   "mn": {
    "title": "woodenTAMPER — Барны цэс",
    "metadesc": "woodenTAMPER — Сөүл хотын Кансо дүүргийн виски, коктейлийн бар. Өөрийн гарын коктейль, хайбол, виски, амталгын сет, кофе, хөнгөн хоол. Өдөр бүр 19:30–03:00.",
-   "brandsub": "BAR & Coffee · Цэс",
+   "brandsub": "Цэс",
    "pdf_menu_ko": "📄 PDF цэс (солонгос)",
    "pdf_menu_en": "📄 PDF цэс (англи)",
    "print_full": "🖨️ Бүрэн цэсийг хэвлэх",
@@ -16507,12 +16507,12 @@
    "guide_sub": "Анх ирж байна уу? Эндээс эхэл — ажиллах цаг, байрны дүрэм, хэвлэмэл цэсийн PDF.",
    "drams": "хундага",
    "bottle": "шил",
-   "sub": "BAR & Coffee · Англи & Солонгос"
+   "sub": "woodenTAMPER · Англи & Солонгос"
   },
   "es": {
    "title": "woodenTAMPER — Carta del bar",
    "metadesc": "woodenTAMPER, un bar de whisky y cócteles en Gangseo-gu, Seúl. Cócteles de autor, highballs, whiskies, sets de cata, café y comida. Abierto de 19:30 a 03:00.",
-   "brandsub": "BAR & Coffee · Carta",
+   "brandsub": "Carta",
    "pdf_menu_ko": "📄 Carta PDF (KR)",
    "pdf_menu_en": "📄 Carta PDF (EN)",
    "print_full": "🖨️ Imprimir la carta completa",
@@ -16562,12 +16562,12 @@
    "guide_sub": "¿Primera vez? Empieza aquí — horario, normas de la casa y la carta impresa en PDF.",
    "drams": "tragos",
    "bottle": "botella",
-   "sub": "BAR & Coffee · inglés y coreano"
+   "sub": "woodenTAMPER · inglés y coreano"
   },
   "ru": {
    "title": "woodenTAMPER — Барное меню",
    "metadesc": "woodenTAMPER — бар виски и коктейлей в районе Кансо-гу, Сеул. Авторские коктейли, хайболы, виски, сеты для дегустации, кофе и закуски. Ежедневно 19:30–03:00.",
-   "brandsub": "BAR & Coffee · Меню",
+   "brandsub": "Меню",
    "pdf_menu_ko": "📄 PDF-меню (кор.)",
    "pdf_menu_en": "📄 PDF-меню (англ.)",
    "print_full": "🖨️ Печать полного меню",
@@ -16617,7 +16617,7 @@
    "w_dram": "{n} драм",
    "drams": "драм",
    "bottle": "бутылка",
-   "sub": "BAR & Coffee · английский и корейский"
+   "sub": "woodenTAMPER · английский и корейский"
   }
  }
 }
