@@ -32,6 +32,7 @@
   const state = {
     tab: "guide", q: "", data: null, lang: "en",
     itemsBySection: {}, itemsById: {}, sectionsById: {},
+    cards: [], cardIndex: {}, cardOpen: false, cardPos: 0, cardFlipped: false,
   };
 
   const SPIRIT_SECTIONS = new Set(["blended", "single_malt", "single_malt_other", "bourbon",
@@ -223,7 +224,7 @@
     $("#foot-addr2").textContent = isKo() ? addrEn : addrKo;
     $("#foot-addr2").setAttribute("lang", isKo() ? "en" : "ko");
     themeBtn.setAttribute("title", ui("light_dark"));
-    if (state.data) { renderTabs(); render(); updateTabFade(); }
+    if (state.data) { renderTabs(); render(); updateTabFade(); if (state.cardOpen) renderCard(); }
   }
 
   /* --------------------------------------------------------------- data */
@@ -258,6 +259,18 @@
         (state.itemsBySection[sid] = state.itemsBySection[sid] || []).push(it);
       });
     });
+
+    // 위스키 수채화 테이스팅 카드: 59종(blended..limited)을 메뉴 순서대로, 이벤트 항목은 같은 병 카드로 연결
+    state.cards = data.items.filter((it) => it.watercolor && CARD_SECTIONS.has(it.section));
+    state.cardIndex = {};
+    state.cards.forEach((it, i) => { state.cardIndex[it.id] = i; });
+    data.items.forEach((it) => {
+      if (it.watercolor && state.cardIndex[it.id] == null) {
+        const twin = state.cards.find((c) => c.watercolor === it.watercolor);
+        if (twin) state.cardIndex[it.id] = state.cardIndex[twin.id];
+      }
+    });
+
     state.data = data;
     return data;
   }
@@ -380,6 +393,320 @@
     return b && b.name ? b.name : it.name;
   };
 
+  /* ====================================================== whisky card (63 x 88) */
+  const CARD_SECTIONS = new Set(["blended", "single_malt", "single_malt_other", "bourbon", "rye", "limited"]);
+
+  const joinAnd = (arr, word) => arr.length < 2 ? arr.join("")
+    : arr.slice(0, -1).join(", ") + " " + word + " " + arr[arr.length - 1];
+
+  /* card UI strings: the card and its controls follow the language picked in the menu */
+  const CARD_UI = {
+    ko: { view: "카드 보기", flip: "뒷면 보기", front: "앞면 보기", prev: "이전 위스키", next: "다음 위스키",
+      close: "닫기", qr: "뒷면 QR", menu: "전체 메뉴판", hours: "매일 19:30 – 03:00",
+      addr: "서울특별시 강서구 강서로29길 11, 1층 101호", rec: "추천", flavorJoin: (a) => a.join(", ") + "의 향미가 어우러집니다." },
+    en: { view: "Tasting card", flip: "See back", front: "See front", prev: "Previous whisky", next: "Next whisky",
+      close: "Close", qr: "QR back", menu: "Full menu", hours: "Daily 19:30 – 03:00",
+      addr: "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul", rec: "recommended", flavorJoin: (a) => "Flavours of " + joinAnd(a, "and") + "." },
+    de: { view: "Karte", flip: "Rückseite", front: "Vorderseite", prev: "Vorheriger Whisky", next: "Nächster Whisky",
+      close: "Schließen", qr: "QR hinten", menu: "Gesamte Karte", hours: "Täglich 19:30 – 03:00",
+      addr: "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul", rec: "Empfehlung", flavorJoin: (a) => "Aromen: " + a.join(", ") + "." },
+    ja: { view: "カード", flip: "裏面を見る", front: "表面を見る", prev: "前のウイスキー", next: "次のウイスキー",
+      close: "閉じる", qr: "裏面 QR", menu: "全体メニュー", hours: "毎日 19:30 – 03:00",
+      addr: "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul", rec: "おすすめ", flavorJoin: (a) => a.join("、") + "の香りと味わい。" },
+    "zh-CN": { view: "卡片", flip: "看背面", front: "看正面", prev: "上一款威士忌", next: "下一款威士忌",
+      close: "关闭", qr: "背面 QR", menu: "完整菜单", hours: "每天 19:30 – 03:00",
+      addr: "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul", rec: "推荐", flavorJoin: (a) => a.join("、") + "的风味。" },
+    "zh-TW": { view: "卡片", flip: "看背面", front: "看正面", prev: "上一款威士忌", next: "下一款威士忌",
+      close: "關閉", qr: "背面 QR", menu: "完整菜單", hours: "每天 19:30 – 03:00",
+      addr: "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul", rec: "推薦", flavorJoin: (a) => a.join("、") + "的風味。" },
+    mn: { view: "Карт", flip: "Ард талыг харах", front: "Нүүр талыг харах", prev: "Өмнөх виски", next: "Дараагийн виски",
+      close: "Хаах", qr: "Ард тал QR", menu: "Бүрэн цэс", hours: "Өдөр бүр 19:30 – 03:00",
+      addr: "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul", rec: "зөвлөмж", flavorJoin: (a) => "Амт, үнэр: " + a.join(", ") + "." },
+    es: { view: "Ficha", flip: "Ver dorso", front: "Ver frente", prev: "Whisky anterior", next: "Whisky siguiente",
+      close: "Cerrar", qr: "QR al dorso", menu: "Carta completa", hours: "Todos los días 19:30 – 03:00",
+      addr: "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul", rec: "recomendado", flavorJoin: (a) => "Aromas de " + joinAnd(a, "y") + "." },
+    ru: { view: "Карточка", flip: "Оборот", front: "Лицевая сторона", prev: "Предыдущий виски", next: "Следующий виски",
+      close: "Закрыть", qr: "QR сзади", menu: "Полное меню", hours: "Ежедневно 19:30 – 03:00",
+      addr: "11 Gangseo-ro 29-gil, Gangseo-gu, Seoul", rec: "рекомендуем", flavorJoin: (a) => "Аромат и вкус: " + a.join(", ") + "." },
+  };
+  const cardUi = () => CARD_UI[state.lang] || CARD_UI.en;
+  const pad2 = (n) => (n < 10 ? "0" : "") + n;
+
+  const FLAVOR_PREFIX = {
+    ko: "향 또는 맛", en: "Nose & palate", de: "Nase & Gaumen", ja: "香りと味わい",
+    "zh-CN": "香气与口感", "zh-TW": "香氣與口感", mn: "Үнэр ба амт", es: "Nariz y paladar", ru: "Аромат и вкус",
+  };
+
+  /* 원문 향미 줄: 현재 언어의 lines 에서 그 언어의 향미 머리말이 있는 줄을 찾는다.
+     (데이터에 번역 줄이 없는 항목만 원문 영문 description 으로 폴백) */
+  function flavorLine(it) {
+    const l = state.lang;
+    if (l === "en") return it.description || "";
+    const b = blk(it);
+    const lines = (b && Array.isArray(b.lines)) ? b.lines : [];
+    const pre = FLAVOR_PREFIX[l] || FLAVOR_PREFIX.en;
+    const hit = lines.find((s) => typeof s === "string" && s.indexOf(pre) !== -1);
+    return hit || it.description || "";
+  }
+
+  /* '향 또는 맛: a, b, c (스펙, 스펙)' -> { notes: [a,b,c], specs: [스펙, 스펙] } */
+  function parseFlavor(line) {
+    let body = String(line || "");
+    const ci = Math.max(body.lastIndexOf(":"), body.lastIndexOf("："));
+    if (ci >= 0) body = body.slice(ci + 1);
+    const specs = [];
+    body = body.replace(/[（(]([^()（）]*)[)）]/g, (m, g) => {
+      g.split(/[,、]/).forEach((s) => {
+        s = s.trim().replace(/[.。\s]+$/, "");
+        if (s) specs.push(s);
+      });
+      return " ";
+    });
+    const notes = body.split(/[,、/]/)
+      .map((s) => s.trim().replace(/^[\s:：]+/, "").replace(/[.。\s]+$/, ""))
+      .filter((s) => s && s.length <= 48);
+    return { notes, specs };
+  }
+
+  /* 카드 상단 배지 (원산지/스타일, 영문 대문자 표기) */
+  function cardBadge(it) {
+    const o = it.origin || "";
+    const tests = [
+      [/\bIslay\b/i, "ISLAY"], [/\bSpeyside\b/i, "SPEYSIDE"], [/\bHighland\b/i, "HIGHLAND"],
+      [/\bOrkney\b/i, "ORKNEY"], [/\bArran\b/i, "ARRAN"], [/\bJapan\b/i, "JAPAN"],
+      [/\bTaiwan\b/i, "TAIWAN"], [/\bAustralia\b/i, "AUSTRALIA"], [/\bIndia\b/i, "INDIA"],
+      [/\bTennessee\b/i, "TENNESSEE"],
+    ];
+    for (const [re, badge] of tests) if (re.test(o)) return badge;
+    if (/Jack Daniel/i.test(it.name || "")) return "TENNESSEE";
+    if (it.style === "Blended malt whisky") return "BLENDED MALT";
+    return { blended: "BLENDED", single_malt: "SCOTCH", single_malt_other: "WORLD",
+      bourbon: "BOURBON", rye: "RYE", limited: "LIMITED" }[it.section] || "WHISKY";
+  }
+
+  /* 헤더의 작은 스타일 문구: origin 의 둘째 조각(예: 'Islay / peat & sherry' -> '피트 & 셰리') */
+  function cardProfile(it, origin) {
+    const parts = String(origin || "").split("/").map((s) => s.trim()).filter(Boolean);
+    if (parts.length < 2) return "";
+    const rest = parts.slice(1).map((p) => p.split("—")[0].trim()).filter(Boolean);
+    if (!rest.length) return "";
+    const style = styleLabel(it.style) || "";
+    const limit = ["ko", "ja", "zh-CN", "zh-TW"].includes(state.lang) ? 18 : 30;
+    let prof = rest.join(" / ");
+    if (prof.length > limit) prof = rest[rest.length - 1];
+    if (prof.length > limit) {
+      const bits = prof.split(",").map((s) => s.trim()).filter(Boolean);
+      if (bits.length > 1) {
+        prof = bits[0];
+        if (prof.length < 5 && bits[1]) prof = bits[0] + ", " + bits[1];
+      }
+    }
+    if (prof.length > limit) {
+      const amp = prof.split("&").map((s) => s.trim()).filter(Boolean);
+      if (amp.length > 1) prof = amp[0];
+    }
+    if (!prof || prof.length > limit) return "";
+    if (prof.toLowerCase() === style.toLowerCase()) return "";
+    return prof;
+  }
+
+  function cardModel(it, pos, total) {
+    const l = state.lang;
+    const b = blk(it);
+    const loc = (k) => (b && b[k]) || it[k] || "";
+    const localName = (b && b.name) || it.name || "";
+    const koName = (it.ko && it.ko.name) || it.name || "";
+    let nameMain, nameSub;
+    if (l === "ko") { nameMain = koName; nameSub = it.name || ""; }
+    else { nameMain = localName; nameSub = localName !== koName ? koName : ""; }
+
+    const raw = String(it.abv || "").trim();
+    const approx = /^[≈~∼]/.test(raw);
+    const num = raw.replace(/^[≈~∼]\s*/, "").replace(/%\s*$/, "").trim();
+    const abvNum = (approx ? (l === "ko" ? "약 " : "≈") : "") + num;
+    const abvUnit = l === "ko" ? "도" : "%";
+    const abvLong = (abvNum + abvUnit).length >= 4;
+
+    const origin = loc("origin");
+    const style = styleLabel(it.style) || it.style || "";
+    const fl = parseFlavor(flavorLine(it));
+    const clean = (x) => String(x || "").replace(/\s*[·•]\s*/g, ", ");
+    fl.notes = fl.notes.map(clean);
+    fl.specs = fl.specs.map(clean);
+
+    /* 한 줄 설명: 번역된 note 가 있으면 그대로, 없으면 원문 향미 단어만으로 만든 한 줄 요약 */
+    let desc = loc("note");
+    if (!desc && fl.notes.length) {
+      const pick = fl.notes.length > 4
+        ? [fl.notes[0], fl.notes[1], fl.notes[2], fl.notes[fl.notes.length - 1]]
+        : fl.notes;
+      desc = cardUi().flavorJoin(pick);
+    }
+    /* 카드 안에서는 가운데 온점을 쓰지 않는다 (원문 note 에 있는 것만 쉼표로 바꿈) */
+    desc = String(desc || "").replace(/\s*[·•]\s*/g, ", ");
+
+    let ribbon = "";
+    if (it.rec) {
+      let txt = String(loc("blurb") || "").replace(/^★\s*/, "").trim();
+      if (!txt || txt.length > 20) txt = cardUi().rec;
+      ribbon = `<span class="ribbon"><span class="star" aria-hidden="true">★</span>${esc(txt)}</span>`;
+    }
+
+    const priceNum = Number(it.price).toLocaleString("en-US");
+    const price = l === "ko" ? priceNum + "원" : "₩" + priceNum;
+    return {
+      nameMain, nameSub, badge: cardBadge(it), cat: cardProfile(it, origin),
+      abvNum, abvUnit, abvLong, ribbon, price, vol: it.price_label || "",
+      style, notes: fl.notes, specs: fl.specs, desc,
+      idx: pad2((pos || 0) + 1), total: pad2(total || 0),
+    };
+  }
+
+  function goldFrame(id) {
+    return `<svg class="fr-gold-svg" viewBox="0 0 63 88" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="63" y2="88" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8c6a33"/><stop offset="0.16" stop-color="#ecd392"/><stop offset="0.34" stop-color="#b88b43"/><stop offset="0.50" stop-color="#f9eab8"/><stop offset="0.66" stop-color="#c49a4e"/><stop offset="0.82" stop-color="#e3c582"/><stop offset="1" stop-color="#86622d"/></linearGradient></defs><rect x="1.84" y="1.84" width="59.32" height="84.32" rx="1.76" fill="none" stroke="url(#${id})" stroke-width="0.44"/></svg>`;
+  }
+
+  function cardFrontHTML(it, pos, total) {
+    const m = cardModel(it, pos, total);
+    const c = cardUi();
+    const chips = m.notes.map((s) => `<span class="chip">${esc(s)}</span>`).join("")
+      + m.specs.map((s) => `<span class="chip spec">${esc(s)}</span>`).join("");
+    return `
+      <i class="fr-esp"></i>${goldFrame("wcardGoldF")}<i class="fr-hair"></i>
+      <i class="corn tl"></i><i class="corn tr"></i><i class="corn bl"></i><i class="corn br"></i>
+      <div class="topline"><span class="badge">${esc(m.badge)}</span><span class="rule"></span>${m.cat ? `<span class="cat">${esc(m.cat)}</span>` : ""}</div>
+      <div class="wc-name-wrap"><h2 class="wc-name" id="wcard-title">${esc(m.nameMain)}</h2></div>
+      <div class="wc-sub-wrap"><div class="wc-sub">${esc(m.nameSub)}</div></div>
+      <div class="abv${m.abvLong ? " long" : ""}"><div class="abv-in"><span class="abv-txt"><span class="abv-num">${esc(m.abvNum)}</span><span class="abv-unit">${esc(m.abvUnit)}</span></span></div></div>
+      <div class="art"><img src="${esc(it.watercolor)}" alt="${esc(m.nameMain)}" decoding="async">${m.ribbon}</div>
+      <div class="minibar"><div class="price"><b>${esc(m.price)}</b> <span>/ ${esc(m.vol)}</span></div><div class="origin">${esc(m.style)}</div></div>
+      <section class="notes"><div class="notes-in">
+        <div class="notes-head"><span class="k">TASTING NOTES</span><span class="rule"></span></div>
+        <div class="chips">${chips}</div>
+        <p class="desc">${esc(m.desc)}</p>
+      </div></section>
+      <div class="foot-rule"></div>
+      <footer class="foot">
+        <span class="brand">woodenTAMPER</span>
+        <span class="backhint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="6.4" width="13.2" height="15" rx="2.6" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M8.4 3.4h10.2A2.8 2.8 0 0 1 21.4 6.2v11.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>${esc(c.qr)}</span>
+        <span class="idx"><b>${esc(m.idx)}</b>/${esc(m.total)}</span>
+      </footer>`;
+  }
+
+  function cardBackHTML() {
+    const c = cardUi();
+    return `
+      <i class="fr-esp"></i>${goldFrame("wcardGoldB")}<i class="fr-hair"></i>
+      <i class="corn tl"></i><i class="corn tr"></i><i class="corn bl"></i><i class="corn br"></i>
+      <div class="bk-top">WHISKY TASTING CARD</div>
+      <div class="bk-word">woodenTAMPER</div>
+      <div class="bk-sub">BAR &amp; Coffee</div>
+      <div class="bk-div d1"></div>
+      <div class="qr-tile"><img src="assets/qr_bar_menu.svg" alt="woodentamper.github.io/bar-menu QR"></div>
+      <div class="bk-menu">${esc(c.menu)}</div>
+      <div class="bk-url">woodentamper.github.io/bar-menu</div>
+      <div class="bk-div d2"></div>
+      <div class="bk-hours">${esc(c.hours)}</div>
+      <div class="bk-addr">${esc(c.addr)}</div>
+      <div class="bk-ig">@bar_wdtp</div>
+      <div class="bk-flourish">◆</div>`;
+  }
+
+  /* 카드 안 글자가 상자를 넘지 않도록: 이름 한 줄 맞춤, 노트 영역 자동 축소 */
+  function fitCard() {
+    const front = $("#wcard-front");
+    const d3 = $("#wcard-3d");
+    if (!front || !d3) return;
+    const base = parseFloat(getComputedStyle(d3).fontSize) || 6;
+    const shrink = (el, minEm) => {
+      if (!el) return;
+      el.style.fontSize = "";
+      const cw = el.clientWidth;
+      if (cw > 0 && el.scrollWidth > cw + 0.5) {
+        const cur = parseFloat(getComputedStyle(el).fontSize) / base;
+        const next = Math.max(minEm, cur * cw / el.scrollWidth * 0.985);
+        el.style.fontSize = next.toFixed(2) + "em";
+      }
+    };
+    shrink(front.querySelector(".wc-name"), 1.85);
+    shrink(front.querySelector(".wc-sub"), 1.5);
+    shrink(front.querySelector(".topline .cat"), 1.1);
+
+    const notes = front.querySelector(".notes");
+    const notesIn = front.querySelector(".notes-in");
+    const rule = front.querySelector(".foot-rule");
+    if (notes && notesIn && rule) {
+      notesIn.style.removeProperty("--ns");
+      const maxBottom = rule.getBoundingClientRect().top;
+      let fs = 1, guard = 0;
+      while (notes.getBoundingClientRect().bottom > maxBottom - 0.5 && fs > 0.7 && guard < 24) {
+        fs -= 0.035;
+        notesIn.style.setProperty("--ns", fs.toFixed(3));
+        guard++;
+      }
+    }
+  }
+
+  function renderCard() {
+    if (!state.cardOpen) return;
+    const it = state.cards[state.cardPos];
+    if (!it) return;
+    const total = state.cards.length;
+    $("#wcard-front").innerHTML = cardFrontHTML(it, state.cardPos, total);
+    $("#wcard-back").innerHTML = cardBackHTML();
+    const c = cardUi();
+    $("#wcard-flip").textContent = state.cardFlipped ? c.front : c.flip;
+    $("#wcard-prev").setAttribute("aria-label", c.prev);
+    $("#wcard-next").setAttribute("aria-label", c.next);
+    $("#wcard-close").setAttribute("aria-label", c.close);
+    $("#wcard-3d").classList.toggle("flipped", state.cardFlipped);
+    const n = state.cards.length;
+    [1, -1].forEach((d) => {
+      const nb = state.cards[(state.cardPos + d + n) % n];
+      if (nb) { const im = new Image(); im.src = nb.watercolor; }
+    });
+    requestAnimationFrame(fitCard);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => { if (state.cardOpen) fitCard(); });
+    }
+  }
+
+  function openCard(id) {
+    const pos = state.cardIndex[id];
+    if (pos == null) return;
+    state.cardOpen = true;
+    state.cardPos = pos;
+    state.cardFlipped = false;
+    const modal = $("#wcard");
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (!$("#lb").hidden) closeLightbox();
+    renderCard();
+    $("#wcard-close").focus({ preventScroll: true });
+  }
+
+  function closeCard() {
+    if (!state.cardOpen) return;
+    state.cardOpen = false;
+    $("#wcard").hidden = true;
+    $("#wcard-3d").classList.remove("flipped");
+    document.body.style.overflow = "";
+  }
+
+  function stepCard(delta) {
+    if (!state.cards.length) return;
+    const n = state.cards.length;
+    state.cardPos = (state.cardPos + delta + n) % n;
+    state.cardFlipped = false;
+    renderCard();
+  }
+
+  function flipCard() {
+    state.cardFlipped = !state.cardFlipped;
+    $("#wcard-3d").classList.toggle("flipped", state.cardFlipped);
+    $("#wcard-flip").textContent = state.cardFlipped ? cardUi().front : cardUi().flip;
+  }
+
   /* -------------------------------------------------------------- items */
   function priceHTML(it) {
     if (it.price == null) return "";
@@ -467,9 +794,13 @@
     const kr = it.korean_name && !isKo() ? ` <span class="kr">${esc(it.korean_name)}</span>` : "";
     const rec = it.rec
       ? ` <span class="rec" aria-label="${esc(ui("rec"))}">★</span>` : "";
+    const hasCard = state.cardIndex[it.id] != null;
+    const cardBtn = hasCard
+      ? `<div class="card-cta"><button class="wcard-btn" type="button" data-wcard="${esc(it.id)}"><span class="wcard-ico" aria-hidden="true">🃏</span>${esc(cardUi().view)}</button></div>`
+      : "";
 
     return `
-      <article class="item" id="i-${esc(it.id)}">
+      <article class="item${hasCard ? " has-card" : ""}" id="i-${esc(it.id)}"${hasCard ? ` data-wcard="${esc(it.id)}"` : ""}>
         ${thumb}
         <div class="body">
           <div class="line1">
@@ -478,6 +809,7 @@
           </div>
           ${chipsHTML(it)}
           ${bodyHTML(it, opts)}
+          ${cardBtn}
         </div>
       </article>`;
   }
@@ -745,12 +1077,45 @@
       const go = e.target.closest(".guide-link");
       if (go) { setTab(go.dataset.goto, { clearSearch: true }); return; }
       const th = e.target.closest(".thumb");
-      if (th) openLightbox(th.dataset.img, th.dataset.cap);
+      if (th) { openLightbox(th.dataset.img, th.dataset.cap); return; }
+      const cbtn = e.target.closest(".wcard-btn");
+      if (cbtn) { openCard(cbtn.dataset.wcard); return; }
+      const citem = e.target.closest(".item.has-card");
+      if (citem && !e.target.closest("a, button")) openCard(citem.dataset.wcard);
     });
     $("#lb").addEventListener("click", (e) => {
       if (e.target.id === "lb" || e.target.closest(".lb-close")) closeLightbox();
     });
+
+    /* whisky card popup */
+    $("#wcard-close").addEventListener("click", closeCard);
+    $("#wcard").addEventListener("click", (e) => { if (e.target.id === "wcard") closeCard(); });
+    $("#wcard-prev").addEventListener("click", () => stepCard(-1));
+    $("#wcard-next").addEventListener("click", () => stepCard(1));
+    $("#wcard-flip").addEventListener("click", flipCard);
+    let swiped = false, sx = 0, sy = 0;
+    const scene = $("#wcard-scene");
+    scene.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiped = false;
+    }, { passive: true });
+    scene.addEventListener("touchend", (e) => {
+      const t = (e.changedTouches && e.changedTouches[0]);
+      if (!t) return;
+      const dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        swiped = true;
+        stepCard(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+    $("#wcard-3d").addEventListener("click", () => { if (!swiped) flipCard(); });
     document.addEventListener("keydown", (e) => {
+      if (!$("#wcard").hidden) {
+        if (e.key === "Escape") { e.preventDefault(); closeCard(); return; }
+        if (e.key === "ArrowLeft") { e.preventDefault(); stepCard(-1); return; }
+        if (e.key === "ArrowRight") { e.preventDefault(); stepCard(1); return; }
+        if (e.key === " " && e.target.closest && e.target.closest("#wcard-3d")) { e.preventDefault(); flipCard(); return; }
+      }
       if (e.key === "Escape" && !$("#lb").hidden) closeLightbox();
     });
   }

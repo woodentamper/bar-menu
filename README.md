@@ -13,14 +13,16 @@ language is used on a first visit.
 ```
 index.html                     the page
 styles.css                     all styling (dark by default, light theme toggle top right)
-app.js                         tabs, search, language picker, guide, best collection, picture viewer
+whisky-card.css                the 63 x 88 mm whisky tasting card popup (front / QR back)
+app.js                         tabs, search, language picker, guide, best collection, picture viewer, whisky card
 data/menu.json                 every menu item, section, info card, tabs and UI wording  ← edit this
 print.html                     the A4 full menu (20 pages, Korean) with a print / PDF button
 assets/img/                    food and bottle photos used by the menu and the print menu
+assets/img/watercolors/        watercolour bottle illustrations (600 x 800 WebP) for the 59 whiskies
 assets/woodenTAMPER_Menu_KO.pdf  the printed 26-page Korean menu (linked from Guide and the footer)
 assets/woodenTAMPER_Menu_EN.pdf  the printed 26-page English menu (linked from Guide and the footer)
 assets/woodenTAMPER_Full_Menu_A4_Auto.pdf  the A4 full menu PDF (20 pages), regenerated from data/menu.json
-assets/fonts/                  Cormorant Garamond, Gowun Batang, Pretendard (print page)
+assets/fonts/                  Cormorant Garamond, Gowun Batang, Pretendard, Noto Serif KR card subsets
 tools/build_full_menu_print.py builds print.html and the A4 PDF from data/menu.json
 ```
 
@@ -69,6 +71,7 @@ English lives in the base fields; every other language is a block with the same 
   "pours": ["Ardbeg 10", "Lagavulin 16"],  // tasting sets only
   "tags": ["peat", "sweet"],      // search and section chips
   "image": "assets/img/name.jpg",
+  "watercolor": "assets/img/watercolors/w-sig-new-drink.webp",  // whisky card bottle (optional)
   "rec": true,                    // shows the gold ★
   "ko": {
     "name": "새 술",
@@ -93,6 +96,24 @@ To add a photo, drop a JPEG in `assets/img/` and point `image` at it. Nothing el
 
 A limited-time tab ("Event") can be removed later by deleting its section, its items
 and its entry in `tabs` / the `all` tab list.
+
+## Whisky tasting card popup (63 x 88 mm)
+
+Every whisky (the six whisky sections plus the two Japanese event pours that share a bottle)
+carries a `"watercolor": "assets/img/watercolors/w-<id>.webp"` field. Tapping the
+`🃏 카드 보기` button — or the row itself — opens a Pokémon-card-size (63 x 88 mm) tasting
+card built from the same `data/menu.json` fields, in the language picked in the menu:
+badge and origin style, Korean and English names, ABV medallion, watercolour bottle,
+price and pour, flavour chips, one-line description, `★` ribbon for `rec: true`, and the
+card number `NN/59`. Tap the card or the flip button for the 3D back (woodenTAMPER
+wordmark, full-menu QR, hours, address, `@bar_wdtp`); ← / → (or swipe) walk through the
+59 cards. The one-line description is the item's own `note` when it has one, otherwise a
+sentence assembled only from that item's flavour words from the original tasting line.
+There is no automatic recommendation.
+
+To add a whisky, drop its 600 x 800 WebP in `assets/img/watercolors/` and set `watercolor`.
+The 59 bottle images are the owner-approved watercolours (sources in
+`documents/bar-menu-whisky-watercolors/`); the card wording lives in `CARD_UI` in `app.js`.
 
 ## Printing the full menu (A4)
 

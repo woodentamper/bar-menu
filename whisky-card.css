@@ -1,0 +1,492 @@
+/* woodenTAMPER — whisky tasting card popup (포켓몬카드 규격 63 x 88 mm, 비율 63:88)
+   지훈 님 승인 시안(documents/bar-menu-tasting-card-v2-pokemon/assets/cards.css)을
+   화면용으로 옮겼다. 치수는 calc(N * var(--u)) 단위이며 --u = 설계 1mm
+   (.wcard-3d 의 --u = --cw / 63). 가운데 온점(·, •)은 쓰지 않는다. */
+
+@font-face {
+  font-family: "Card Serif";
+  src: url("assets/fonts/NotoSerifKR-card-600.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Card Serif";
+  src: url("assets/fonts/NotoSerifKR-card-800.woff2") format("woff2");
+  font-weight: 800; font-style: normal; font-display: swap;
+}
+
+/* ---------------------------------------------- 목록 안의 카드 보기 힌트 */
+.item.has-card { cursor: pointer; }
+.item.has-card:hover { background: rgba(200, 155, 84, .045); }
+.card-cta { margin-top: 9px; }
+.wcard-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 30px; padding: 0 12px 0 10px;
+  border: 1px solid var(--gold);
+  border-color: color-mix(in srgb, var(--gold) 50%, transparent);
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold-2);
+  font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .01em;
+  line-height: 1; white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .16s, color .16s, border-color .16s;
+}
+.wcard-btn:hover { background: var(--gold); color: #17130F; border-color: var(--gold); }
+html[data-theme="light"] .wcard-btn:hover { color: #FFFDF8; }
+.wcard-btn .wcard-ico { font-size: 14px; line-height: 1; }
+
+/* ---------------------------------------------------------------- 모달 */
+.wcard-modal {
+  --esp: #241a13;
+  --esp-2: #2b2018;
+  --gold: #8e6226;
+  --gold-lt: #c9a45c;
+  --gold-pale: #f0d18d;
+  --ivory: #f8f2e5;
+  --paper: #fdf9f0;
+  position: fixed; inset: 0; z-index: 96;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px 10px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(10, 8, 7, .94);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  animation: wcard-fade .18s ease;
+  --cw: min(380px, calc((100vh - 176px) * 63 / 88), calc(100vw - 36px));
+  --cw: min(380px, calc((100dvh - 176px) * 63 / 88), calc(100vw - 36px));
+}
+.wcard-modal[hidden] { display: none; }
+@keyframes wcard-fade { from { opacity: 0; } to { opacity: 1; } }
+
+#wcard .wcard-close {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  right: 12px;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 239, 230, .3);
+  background: rgba(20, 17, 15, .6);
+  color: #F5EFE6;
+  font-size: 17px; line-height: 1;
+  cursor: pointer; z-index: 3;
+  -webkit-tap-highlight-color: transparent;
+}
+#wcard .wcard-close:hover { background: rgba(200, 155, 84, .28); border-color: var(--gold-lt); }
+
+#wcard .wcard-stage { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+#wcard .wcard-scene {
+  perspective: 1600px;
+  width: var(--cw);
+  height: calc(var(--cw) * 88 / 63);
+  touch-action: pan-y;
+}
+#wcard .wcard-3d {
+  --u: calc(var(--cw) / 63);
+  position: relative;
+  width: 100%; height: 100%;
+  font-size: var(--u);
+  font-family: "Card Serif", "Cormorant", Georgia, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-weight: 600;
+  color: var(--esp);
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform .62s cubic-bezier(.2, .72, .2, 1);
+  will-change: transform;
+}
+#wcard .wcard-3d.flipped { transform: rotateY(180deg); }
+
+#wcard .wcard-face {
+  position: absolute; inset: 0;
+  border-radius: calc(3 * var(--u));
+  overflow: hidden;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 62%),
+    linear-gradient(180deg, #f9f3e6 0%, #f5ecdb 100%);
+  color: var(--esp);
+  box-shadow: 0 calc(.7 * var(--u)) calc(2.4 * var(--u)) rgba(0, 0, 0, .55);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+#wcard .wcard-face.wcard-back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(95% 62% at 50% 40%, #2c2119 0%, #1c1511 62%, #130e0c 100%);
+  color: #f2e6cd;
+}
+
+/* ------------------------------------------------------------- 카드 프레임 */
+#wcard .fr-esp { position: absolute; inset: calc(1.05 * var(--u)); border-radius: calc(2.42 * var(--u)); border: calc(.30 * var(--u)) solid var(--esp-2); z-index: 2; }
+#wcard .fr-gold-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 3; pointer-events: none; }
+#wcard .fr-hair { position: absolute; inset: calc(2.44 * var(--u)); border-radius: calc(1.42 * var(--u)); border: calc(.10 * var(--u)) solid rgba(158, 119, 55, .62); z-index: 3; }
+
+#wcard .corn {
+  position: absolute; width: calc(1.5 * var(--u)); height: calc(1.5 * var(--u));
+  background: linear-gradient(135deg, #f6e4ae 0%, #c79a45 45%, #8c6a33 100%);
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 calc(.16 * var(--u)) #f8f2e5, 0 0 0 calc(.30 * var(--u)) rgba(43, 32, 24, .85);
+  z-index: 4;
+}
+#wcard .corn.tl { top: calc(.52 * var(--u)); left: calc(.52 * var(--u)); }
+#wcard .corn.tr { top: calc(.52 * var(--u)); right: calc(.52 * var(--u)); }
+#wcard .corn.bl { bottom: calc(.52 * var(--u)); left: calc(.52 * var(--u)); }
+#wcard .corn.br { bottom: calc(.52 * var(--u)); right: calc(.52 * var(--u)); }
+#wcard .wcard-back .fr-esp { border-color: #0c0907; }
+#wcard .wcard-back .fr-hair { border-color: rgba(201, 164, 92, .58); }
+#wcard .wcard-back .corn { box-shadow: 0 0 0 calc(.16 * var(--u)) #1a1310, 0 0 0 calc(.30 * var(--u)) rgba(201, 164, 92, .85); }
+
+/* --------------------------------------------------------------- 앞면 헤더 */
+#wcard .topline {
+  position: absolute; top: calc(3.35 * var(--u)); left: calc(3.55 * var(--u)); right: calc(15.2 * var(--u));
+  height: calc(3.05 * var(--u));
+  display: flex; align-items: center; gap: calc(1.25 * var(--u));
+  z-index: 6;
+}
+#wcard .badge {
+  flex: none;
+  height: calc(3.05 * var(--u)); padding: 0 calc(1.45 * var(--u)) 0 calc(1.62 * var(--u));
+  display: inline-flex; align-items: center;
+  background: linear-gradient(180deg, #2f231a 0%, #1e1611 100%);
+  color: #f0d18d;
+  border-radius: calc(1.55 * var(--u));
+  border: calc(.15 * var(--u)) solid rgba(214, 178, 108, .75);
+  font-family: "Cormorant", "Card Serif", serif;
+  font-weight: 700; font-size: calc(1.62 * var(--u)); letter-spacing: .2em;
+  line-height: 1; padding-top: calc(.06 * var(--u));
+  white-space: nowrap;
+  box-shadow: 0 calc(.14 * var(--u)) calc(.3 * var(--u)) rgba(40, 26, 12, .25);
+}
+#wcard .topline .rule {
+  flex: 1 1 auto; min-width: calc(1 * var(--u)); height: calc(.12 * var(--u));
+  background: linear-gradient(to right, rgba(158, 119, 55, .75), rgba(158, 119, 55, .20));
+}
+#wcard .topline .cat {
+  flex: 0 1 auto; min-width: 0;
+  font-family: "Card Serif", serif; font-weight: 600; font-size: calc(1.6 * var(--u));
+  letter-spacing: .08em; color: #7b5a2b; line-height: 1;
+  padding-top: calc(.06 * var(--u)); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; text-align: right;
+}
+
+#wcard .wc-name-wrap { position: absolute; top: calc(6.95 * var(--u)); left: calc(3.5 * var(--u)); right: calc(16.6 * var(--u)); z-index: 6; }
+#wcard .wc-name {
+  margin: 0;
+  font-family: "Card Serif", serif;
+  font-weight: 800;
+  font-size: calc(4.3 * var(--u));
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+  color: #20160f;
+  white-space: nowrap;
+}
+html[lang="en"] #wcard .wc-name,html[lang="de"] #wcard .wc-name,html[lang="es"] #wcard .wc-name,html[lang="ru"] #wcard .wc-name,html[lang="mn"] #wcard .wc-name {
+  font-family: "Cormorant", "Card Serif", serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.0;
+}
+#wcard .wc-sub-wrap { position: absolute; top: calc(11.85 * var(--u)); left: calc(3.55 * var(--u)); right: calc(15 * var(--u)); z-index: 6; }
+#wcard .wc-sub {
+  font-family: "Card Serif", serif;
+  font-weight: 600; font-size: calc(2.42 * var(--u)); letter-spacing: .025em;
+  line-height: 1.0;
+  color: var(--gold);
+  white-space: nowrap;
+}
+html[lang="en"] #wcard .wc-sub,html[lang="de"] #wcard .wc-sub,html[lang="es"] #wcard .wc-sub,html[lang="ru"] #wcard .wc-sub,html[lang="mn"] #wcard .wc-sub {
+  font-family: "Cormorant", "Card Serif", serif; font-weight: 600; letter-spacing: .02em;
+}
+
+/* 도수 메달리온 */
+#wcard .abv {
+  position: absolute; top: calc(3.15 * var(--u)); right: calc(3.3 * var(--u));
+  width: calc(11.3 * var(--u)); height: calc(11.3 * var(--u)); border-radius: 50%;
+  padding: calc(.5 * var(--u));
+  background: linear-gradient(135deg, #8c6a33 0%, #edd595 20%, #b88b43 42%, #f9eab8 58%, #c49a4e 78%, #86622d 100%);
+  box-shadow: 0 calc(.3 * var(--u)) calc(.7 * var(--u)) rgba(40, 26, 12, .32), 0 0 0 calc(.15 * var(--u)) rgba(43, 32, 24, .55);
+  z-index: 8;
+}
+#wcard .abv-in {
+  width: 100%; height: 100%; border-radius: 50%;
+  background: radial-gradient(90% 90% at 38% 30%, #fdf8ec 0%, #f4e9d2 55%, #e6d4ae 100%);
+  border: calc(.12 * var(--u)) solid rgba(140, 100, 42, .55);
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+#wcard .abv-txt { display: inline-flex; align-items: baseline; line-height: 1; transform: translateY(-calc(0.12 * var(--u))); }
+#wcard .abv-num {
+  font-family: "Cormorant", "Card Serif", serif; font-weight: 700;
+  font-size: calc(4.0 * var(--u)); letter-spacing: -0.01em; color: #231810; line-height: 1;
+}
+#wcard .abv.long .abv-num { font-size: calc(3.14 * var(--u)); }
+#wcard .abv-unit {
+  font-family: "Card Serif", serif; font-weight: 800;
+  font-size: calc(2.36 * var(--u)); color: #231810; margin-left: calc(.3 * var(--u)); line-height: 1;
+}
+#wcard .abv.long .abv-unit { font-size: calc(2.1 * var(--u)); margin-left: calc(.22 * var(--u)); }
+
+/* --------------------------------------------------------------- 아트 박스 */
+#wcard .art {
+  position: absolute; left: calc(3.5 * var(--u)); right: calc(3.5 * var(--u)); top: calc(14.9 * var(--u)); height: calc(41.3 * var(--u));
+  border-radius: calc(1.15 * var(--u));
+  overflow: hidden;
+  background: #faf7ee;
+  border: calc(.16 * var(--u)) solid rgba(140, 100, 42, .55);
+  box-shadow: inset 0 0 calc(2.0 * var(--u)) rgba(70, 46, 20, .10), 0 calc(.16 * var(--u)) calc(.4 * var(--u)) rgba(40, 25, 10, .16);
+  z-index: 5;
+}
+#wcard .art img {
+  display: block; width: 100%; height: 100%;
+  object-fit: contain; object-position: 50% 50%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%),
+                      linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%),
+              linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
+  mask-composite: intersect;
+}
+#wcard .art::after {
+  content: ""; position: absolute; inset: calc(.72 * var(--u)); border-radius: calc(.62 * var(--u));
+  border: calc(.11 * var(--u)) solid rgba(255, 246, 220, .62);
+  box-shadow: 0 0 0 calc(.11 * var(--u)) rgba(120, 86, 36, .22);
+  pointer-events: none;
+}
+#wcard .ribbon {
+  position: absolute; top: calc(1.5 * var(--u)); left: calc(1.5 * var(--u));
+  display: inline-flex; align-items: center; gap: calc(.4 * var(--u));
+  height: calc(3.1 * var(--u)); padding: 0 calc(1.5 * var(--u)) 0 calc(1.25 * var(--u));
+  border-radius: calc(.95 * var(--u));
+  background: linear-gradient(135deg, #f7e6b4 0%, #dfb96c 38%, #c1923f 70%, #e9cd8a 100%);
+  border: calc(.16 * var(--u)) solid #fff4d2;
+  box-shadow: 0 calc(.24 * var(--u)) calc(.55 * var(--u)) rgba(40, 26, 12, .32), inset 0 0 0 calc(.1 * var(--u)) rgba(120, 84, 28, .45);
+  font-family: "Card Serif", serif; font-weight: 800; font-size: calc(2.02 * var(--u));
+  color: #2a1a0c; letter-spacing: .01em; line-height: 1;
+  z-index: 2;
+  white-space: nowrap;
+  max-width: calc(100% - calc(3 * var(--u)));
+  overflow: hidden; text-overflow: ellipsis;
+}
+#wcard .ribbon .star { font-size: calc(1.04 * var(--u)); line-height: 1; margin-top: -calc(.15 * var(--u)); }
+
+/* ----------------------------------------------------------------- 미니 바 */
+#wcard .minibar {
+  position: absolute; left: calc(3.5 * var(--u)); right: calc(3.5 * var(--u)); top: calc(56.95 * var(--u)); height: calc(5.45 * var(--u));
+  display: flex; align-items: center; justify-content: space-between; gap: calc(1 * var(--u));
+  padding: 0 calc(1.9 * var(--u));
+  background: linear-gradient(180deg, #2c2118 0%, #1d1610 100%);
+  border-radius: calc(.95 * var(--u));
+  border: calc(.16 * var(--u)) solid rgba(206, 168, 100, .68);
+  box-shadow: 0 calc(.2 * var(--u)) calc(.5 * var(--u)) rgba(40, 25, 10, .22);
+  z-index: 6;
+}
+#wcard .minibar .price { white-space: nowrap; line-height: 1; margin: 0; flex: none; text-align: left; color: inherit; font-variant-numeric: normal; }
+#wcard .minibar .price b {
+  font-family: "Card Serif", serif; font-weight: 800; font-size: calc(2.52 * var(--u));
+  color: var(--gold-pale); letter-spacing: .005em;
+}
+#wcard .minibar .price span {
+  font-family: "Card Serif", serif; font-weight: 600; font-size: calc(1.92 * var(--u));
+  color: #ece2ce;
+}
+#wcard .minibar .origin {
+  font-family: "Card Serif", serif; font-weight: 600; font-size: calc(1.76 * var(--u));
+  color: #f1e7d4; letter-spacing: .005em; white-space: nowrap; line-height: 1;
+  margin: 0; padding: calc(.05 * var(--u)) 0 0 0;
+  overflow: hidden; text-overflow: ellipsis; min-width: 0;
+}
+
+/* ------------------------------------------------------------- 테이스팅 노트 */
+#wcard .notes {
+  position: absolute; left: calc(3.5 * var(--u)); right: calc(3.5 * var(--u)); top: calc(63.55 * var(--u));
+  z-index: 6;
+}
+#wcard .notes-in { --su: calc(var(--u) * var(--ns, 1)); }
+#wcard .notes-head { display: flex; align-items: center; gap: calc(1.1 * var(--su)); height: calc(1.75 * var(--su)); }
+#wcard .notes-head .k {
+  font-family: "Cormorant", "Card Serif", serif; font-weight: 700; font-size: calc(1.62 * var(--su));
+  letter-spacing: .24em; color: #9a7433; line-height: 1;
+  white-space: nowrap;
+}
+#wcard .notes-head .rule {
+  flex: 1; height: calc(.11 * var(--su));
+  background: linear-gradient(to right, rgba(154, 116, 51, .55), rgba(154, 116, 51, .06));
+}
+#wcard .chips { margin-top: calc(.95 * var(--su)); display: flex; flex-wrap: wrap; gap: calc(.5 * var(--su)) calc(.42 * var(--su)); }
+#wcard .chip {
+  display: inline-flex; align-items: center;
+  height: calc(3.3 * var(--su)); padding: 0 calc(.72 * var(--su)) 0 calc(.72 * var(--su));
+  border-radius: calc(.82 * var(--su));
+  background: linear-gradient(180deg, #fefbf4 0%, #fbf5e8 100%);
+  border: calc(.15 * var(--su)) solid rgba(156, 117, 54, .58);
+  box-shadow: 0 calc(.12 * var(--su)) calc(.26 * var(--su)) rgba(60, 40, 20, .10);
+  font-family: "Card Serif", serif; font-weight: 600; font-size: calc(1.92 * var(--su));
+  color: #2c2017; letter-spacing: -0.008em; line-height: 1;
+  white-space: nowrap;
+  padding-top: calc(.05 * var(--su));
+}
+#wcard .chip.spec {
+  background: linear-gradient(180deg, #f4e6c5 0%, #e9d3a3 100%);
+  border-color: rgba(184, 138, 66, .85);
+  color: #46300f;
+  font-weight: 800;
+}
+#wcard .desc {
+  margin: calc(.95 * var(--su)) 0 0 0;
+  font-family: "Card Serif", serif; font-weight: 600; font-size: calc(2.0 * var(--su));
+  line-height: 1.36; letter-spacing: -0.012em; color: #3a2b1e;
+  word-break: keep-all;
+  text-align: left;
+}
+
+/* ------------------------------------------------------------------- 푸터 */
+#wcard .foot-rule {
+  position: absolute; left: calc(3.5 * var(--u)); right: calc(3.5 * var(--u)); bottom: calc(6.05 * var(--u)); height: calc(.12 * var(--u));
+  background: linear-gradient(to right, rgba(154, 116, 51, .08), rgba(154, 116, 51, .65) 28%, rgba(154, 116, 51, .65) 72%, rgba(154, 116, 51, .08));
+  z-index: 6;
+}
+#wcard .foot {
+  position: absolute; left: calc(3.5 * var(--u)); right: calc(3.5 * var(--u)); bottom: calc(2.72 * var(--u)); height: calc(2.95 * var(--u));
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 0; padding: 0; border: 0; background: none; max-width: none; text-align: left;
+  z-index: 6;
+}
+#wcard .foot .brand {
+  display: inline-block; flex: none; min-width: 0;
+  font-family: "Cormorant", "Card Serif", serif; font-weight: 700; font-size: calc(2.92 * var(--u));
+  letter-spacing: .055em; color: var(--gold); line-height: 1;
+}
+#wcard .foot .backhint {
+  display: inline-flex; align-items: center; gap: calc(.5 * var(--u));
+  font-family: "Card Serif", serif; font-weight: 600; font-size: calc(1.42 * var(--u));
+  letter-spacing: .08em; color: #7a6547; line-height: 1; white-space: nowrap;
+}
+#wcard .foot .backhint svg { width: calc(1.75 * var(--u)); height: calc(1.75 * var(--u)); display: block; }
+#wcard .foot .idx {
+  font-family: "Cormorant", "Card Serif", serif; font-weight: 700; font-size: calc(2.94 * var(--u));
+  letter-spacing: .04em; color: #4a3620; line-height: 1;
+  white-space: nowrap;
+}
+#wcard .foot .idx b { font-weight: 700; color: #a67a32; }
+
+/* ------------------------------------------------------------------- 뒷면 */
+#wcard .bk-top {
+  position: absolute; top: calc(8.9 * var(--u)); left: 0; right: 0; text-align: center;
+  font-family: "Cormorant", "Card Serif", serif; font-weight: 700; font-size: calc(1.72 * var(--u));
+  letter-spacing: .42em; color: #c9a45c; line-height: 1; text-indent: .42em;
+  z-index: 6; white-space: nowrap;
+}
+#wcard .bk-top::before,#wcard .bk-top::after {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: calc(7.2 * var(--u)); height: calc(.11 * var(--u)); margin: 0 calc(1.8 * var(--u));
+  background: linear-gradient(to right, rgba(201, 164, 92, 0), rgba(201, 164, 92, .8));
+}
+#wcard .bk-top::after { background: linear-gradient(to left, rgba(201, 164, 92, 0), rgba(201, 164, 92, .8)); }
+#wcard .bk-word {
+  position: absolute; top: calc(12.1 * var(--u)); left: 0; right: 0; text-align: center;
+  font-family: "Cormorant", "Card Serif", serif; font-weight: 700; font-size: calc(7.55 * var(--u));
+  letter-spacing: .035em; line-height: 1; text-indent: .035em;
+  background: linear-gradient(180deg, #f9e9bd 0%, #e2bd74 38%, #b98c43 62%, #efd79c 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 calc(.16 * var(--u)) calc(.28 * var(--u)) rgba(0, 0, 0, .55));
+  z-index: 6; white-space: nowrap;
+}
+#wcard .bk-sub {
+  position: absolute; top: calc(20.75 * var(--u)); left: 0; right: 0; text-align: center;
+  font-family: "Cormorant", "Card Serif", serif; font-weight: 600; font-size: calc(1.95 * var(--u));
+  letter-spacing: .38em; color: #e7d3a6; line-height: 1; text-indent: .38em;
+  z-index: 6; white-space: nowrap;
+}
+#wcard .bk-div {
+  position: absolute; left: calc(3.5 * var(--u)); right: calc(3.5 * var(--u)); height: calc(.11 * var(--u)); z-index: 6;
+  background: linear-gradient(to right, rgba(201, 164, 92, 0), rgba(201, 164, 92, .75) 30%, rgba(201, 164, 92, .75) 70%, rgba(201, 164, 92, 0));
+}
+#wcard .bk-div.d1 { top: calc(24.05 * var(--u)); }
+#wcard .qr-tile {
+  position: absolute; top: calc(26.35 * var(--u)); left: calc(17.5 * var(--u)); width: calc(28 * var(--u)); height: calc(28 * var(--u));
+  padding: calc(1.65 * var(--u));
+  background: linear-gradient(180deg, #fdfaf2 0%, #f8f2e4 100%);
+  border-radius: calc(1.6 * var(--u));
+  box-shadow: 0 0 0 calc(.16 * var(--u)) rgba(201, 164, 92, .9), 0 0 0 calc(.75 * var(--u)) rgba(201, 164, 92, .22), 0 calc(.5 * var(--u)) calc(1.4 * var(--u)) rgba(0, 0, 0, .5);
+  z-index: 7;
+}
+#wcard .qr-tile img { display: block; width: 100%; height: 100%; }
+#wcard .bk-menu {
+  position: absolute; top: calc(56.45 * var(--u)); left: 0; right: 0; text-align: center;
+  font-family: "Card Serif", serif; font-weight: 800; font-size: calc(2.42 * var(--u));
+  letter-spacing: .12em; color: #f4e8cf; line-height: 1; text-indent: .12em;
+  z-index: 6; padding: 0 calc(3 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#wcard .bk-url {
+  position: absolute; top: calc(59.45 * var(--u)); left: 0; right: 0; text-align: center;
+  font-family: "Cormorant", "Card Serif", serif; font-weight: 600; font-size: calc(1.98 * var(--u));
+  letter-spacing: .05em; color: #c9a45c; line-height: 1;
+  z-index: 6; white-space: nowrap;
+}
+#wcard .bk-div.d2 { top: calc(63.5 * var(--u)); }
+#wcard .bk-hours {
+  position: absolute; top: calc(65.3 * var(--u)); left: 0; right: 0; text-align: center;
+  font-family: "Card Serif", serif; font-weight: 600; font-size: calc(2.12 * var(--u));
+  letter-spacing: .04em; color: #f2e6cd; line-height: 1;
+  z-index: 6; white-space: nowrap;
+}
+#wcard .bk-addr {
+  position: absolute; top: calc(68.75 * var(--u)); left: 0; right: 0; text-align: center;
+  font-family: "Card Serif", serif; font-weight: 600; font-size: calc(1.76 * var(--u));
+  letter-spacing: .005em; color: #cdbfa4; line-height: 1;
+  z-index: 6; white-space: nowrap;
+}
+#wcard .bk-ig {
+  position: absolute; top: calc(71.6 * var(--u)); left: 0; right: 0; text-align: center;
+  font-family: "Cormorant", "Card Serif", serif; font-weight: 700; font-size: calc(1.86 * var(--u));
+  letter-spacing: .1em; color: #c9a45c; line-height: 1;
+  z-index: 6;
+}
+#wcard .bk-flourish {
+  position: absolute; top: calc(79.3 * var(--u)); left: calc(3.5 * var(--u)); right: calc(3.5 * var(--u)); text-align: center;
+  color: rgba(201, 164, 92, .85); z-index: 6; line-height: 1;
+  font-size: calc(1.4 * var(--u)); letter-spacing: .5em; text-indent: .5em;
+}
+#wcard .bk-flourish::before,#wcard .bk-flourish::after {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: calc(13 * var(--u)); height: calc(.11 * var(--u)); margin: 0 calc(1.6 * var(--u));
+  background: linear-gradient(to right, rgba(201, 164, 92, 0), rgba(201, 164, 92, .7));
+}
+#wcard .bk-flourish::after { background: linear-gradient(to left, rgba(201, 164, 92, 0), rgba(201, 164, 92, .7)); }
+
+/* --------------------------------------------------------------- 조작 버튼 */
+#wcard .wcard-controls {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: var(--cw);
+}
+#wcard .wcard-ctl {
+  height: 44px;
+  border: 1px solid rgba(245, 239, 230, .26);
+  border-radius: 999px;
+  background: rgba(28, 24, 21, .82);
+  color: #F5EFE6;
+  font-family: "Pretendard", var(--sans);
+  font-size: 13px; font-weight: 600; letter-spacing: .01em;
+  line-height: 1; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .16s, border-color .16s, color .16s;
+}
+#wcard .wcard-ctl:hover { border-color: var(--gold-lt); color: #fff; background: rgba(142, 98, 38, .42); }
+#wcard .wcard-ctl.nav { flex: 0 0 52px; width: 52px; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+#wcard .wcard-ctl.nav svg { width: 18px; height: 18px; display: block; }
+#wcard .wcard-ctl.flip { flex: 1 1 auto; padding: 0 16px; white-space: nowrap; }
+
+/* 360px 이하 아주 작은 화면 */
+@media (max-width: 370px) {
+  .wcard-modal { --cw: min(320px, calc((100vh - 168px) * 63 / 88), calc(100vw - 24px));
+                 --cw: min(320px, calc((100dvh - 168px) * 63 / 88), calc(100vw - 24px)); }
+  .wcard-ctl { height: 40px; font-size: 12px; }
+  .wcard-ctl.nav { flex-basis: 46px; width: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #wcard .wcard-3d { transition: none !important; }
+  .wcard-modal { animation: none !important; }
+}

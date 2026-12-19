@@ -8646,7 +8646,6 @@
     "yuzu",
     "peach"
    ],
-   "note": "Scarlet (fruit herb) · Organic lavender mint herb · Peach oolong · Organic Earl Grey lavender · Moonlight jasmine green · Organic yuzu peach green",
    "ko": {
     "name": "티",
     "lines": [
@@ -8657,50 +8656,43 @@
     "name": "Tee",
     "lines": [
      "Wir haben verschiedene Tees — fragen Sie einfach, wenn Sie einen Favoriten haben :)"
-    ],
-    "note": "Scarlet (Fruchtkräuter) · Bio-Lavendel-Minze · Pfirsich-Oolong · Bio-Earl-Grey-Lavendel · Moonlight-Jasmin-Grüntee · Bio-Yuzu-Pfirsich-Grüntee"
+    ]
    },
    "ja": {
     "name": "ティー",
     "lines": [
      "紅茶やハーブティーなど数種類あります — 好きなものがあればお尋ねください :)"
-    ],
-    "note": "スカーレット（フルーツハーブ）· オーガニック ラベンダーミント · ピーチ烏龍 · オーガニック アールグレイ ラベンダー · ムーンライト ジャスミングリーン · オーガニック 柚子ピーチグリーン"
+    ]
    },
    "zh-CN": {
     "name": "茶",
     "lines": [
      "有几款茶 — 有喜欢的直接问我们 :)"
-    ],
-    "note": "Scarlet（水果草本）· 有机薰衣草薄荷 · 蜜桃乌龙 · 有机伯爵薰衣草 · 月光茉莉绿茶 · 有机柚子蜜桃绿茶"
+    ]
    },
    "zh-TW": {
     "name": "茶",
     "lines": [
      "有幾款茶 — 有喜歡的直接問我們 :)"
-    ],
-    "note": "Scarlet（水果草本）· 有機薰衣草薄荷 · 蜜桃烏龍 · 有機伯爵薰衣草 · 月光茉莉綠茶 · 有機柚子蜜桃綠茶"
+    ]
    },
    "mn": {
     "name": "Цай",
     "lines": [
      "Хэд хэдэн төрлийн цай байна — дуртай цай байвал асуугаарай :)"
-    ],
-    "note": "Scarlet (жимсэн ургамал) · Органик лаванда гаа · Тоор улуун цай · Органик Эрл Грей лаванда · Сарны гэрэл жасмин ногоон цай · Органик юзу тоор ногоон цай"
+    ]
    },
    "es": {
     "name": "Té",
     "lines": [
      "Tenemos varios tés — pregunta si tienes uno favorito :)"
-    ],
-    "note": "Scarlet (hierbas frutales) · Lavanda y menta ecológica · Oolong de melocotón · Earl Grey con lavanda ecológico · Té verde jazmín Moonlight · Té verde, yuzu y melocotón ecológico"
+    ]
    },
    "ru": {
     "name": "Чай",
     "lines": [
      "У нас несколько видов чая — если есть любимый, просто спросите :)"
-    ],
-    "note": "Scarlet (фруктовые травы) · органическая лаванда и мята · персиковый улун · органический Earl Grey с лавандой · зелёный чай «Лунный жасмин» · органический зелёный чай с юдзу и персиком"
+    ]
    }
   },
   {
@@ -10633,7 +10625,8 @@
      "Аромат и вкус: цветы, ваниль, груша, вишня, дыня, дым, лесной орех, дуб."
     ],
     "origin": "(Strathisla и другие)"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-royal-salute-21.webp"
   },
   {
    "id": "w-old-parr-12",
@@ -10702,7 +10695,8 @@
      "Аромат и вкус: дуб, шери, корица, травы, тоффи, орехи, карамель, дым, фрукты, пряность."
     ],
     "origin": "(Cragganmore и другие)"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-old-parr-12.webp"
   },
   {
    "id": "w-jw-blue",
@@ -10773,7 +10767,8 @@
      "Аромат и вкус: изюм, дым, тёмный шоколад, лесной орех, мёд, роза, шери, апельсин, чёрный перец."
     ],
     "blurb": "Шедевр премиального виски"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-jw-blue.webp"
   },
   {
    "id": "w-jw-black-12",
@@ -10841,7 +10836,8 @@
      "Аромат и вкус: дым, белый перец, цитрус, тоффи, солод, ваниль, фрукты."
     ],
     "origin": "(Talisker, Caol Ila, Glendullan и другие)"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-jw-black-12.webp"
   },
   {
    "id": "w-jw-green-15",
@@ -10900,7 +10896,8 @@
     "lines": [
      "Аромат и вкус: трава, дерево, дым, перец, ваниль, фрукты, эспрессо, зерно, шоколад, пряность."
     ]
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-jw-green-15.webp"
   },
   {
    "id": "w-monkey-shoulder",
@@ -10969,7 +10966,8 @@
      "Аромат и вкус: какао, солод, ваниль, бадьян, гвоздика, ирис, мёд, яблоко."
     ],
     "origin": "Спейсайд (Balvenie, Glenfiddich, Kininvie)"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-monkey-shoulder.webp"
   },
   {
    "id": "w-macnairs-lum-reek-10",
@@ -11039,7 +11037,8 @@
      "Аромат и вкус: мёд, ваниль, дым, корица, имбирь, тёмный шоколад, цитрус, пряность."
     ],
     "note": "Шедевр Билли Уокера: лучшие односолодовые с Айлы, Хайленда и Спейсайда, финиш в шери, винной баррике и новом дубе."
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-macnairs-lum-reek-10.webp"
   },
   {
    "id": "w-glenfiddich-15",
@@ -11114,7 +11113,8 @@
     ],
     "origin": "Спейсайд / бочка бурбона, португальский шери, новый дуб, солера",
     "blurb": "Спейсайд / бочка из-под бурбона, португальский шери, новый дуб, солера"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-glenfiddich-15.webp"
   },
   {
    "id": "w-glenfiddich-18",
@@ -11182,7 +11182,8 @@
      "Аромат и вкус: курага, корица, тоффи, имбирь, грейпфрутовая корка, фрукты, насыщенно."
     ],
     "origin": "Спейсайд / бочка шери Oloroso, бочка из-под бурбона"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-glenfiddich-18.webp"
   },
   {
    "id": "w-macallan-12-double-cask",
@@ -11258,7 +11259,8 @@
     ],
     "origin": "Спейсайд / европейский и американский шери-дуб",
     "blurb": "Спейсайд / европейский и американский шери-дуб"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-macallan-12-double-cask.webp"
   },
   {
    "id": "w-balvenie-12-doublewood",
@@ -11326,7 +11328,8 @@
      "Аромат и вкус: пряность, орехи, мёд, бурбон, ваниль, мускатный орех, корица, сладкий, хорошее тело."
     ],
     "origin": "Спейсайд / бочка шери Oloroso"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-balvenie-12-doublewood.webp"
   },
   {
    "id": "w-glenallachie-12",
@@ -11394,7 +11397,8 @@
      "Аромат и вкус: жареный банан, свежеспиленный дуб, миндаль, имбирь в сиропе, ваниль со сливками, фрукты."
     ],
     "origin": "Спейсайд / бочки шери Pedro Ximénez и Oloroso"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-glenallachie-12.webp"
   },
   {
    "id": "w-glenallachie-15",
@@ -11462,7 +11466,8 @@
      "Аромат и вкус: грецкий орех, изюм, имбирь, кофе, турецкий лукум."
     ],
     "origin": "Спейсайд / бочки шери Pedro Ximénez и Oloroso"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-glenallachie-15.webp"
   },
   {
    "id": "w-glen-grant-15",
@@ -11530,7 +11535,8 @@
      "Аромат и вкус: фрукты, ваниль, дуб, лимонный безе, печенье, коричневый сахар, банановые чипсы, курага, цитрус, имбирь, персик, яблоко, пряность."
     ],
     "origin": "Спейсайд"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-glen-grant-15.webp"
   },
   {
    "id": "w-benriach-12",
@@ -11598,7 +11604,8 @@
      "Аромат и вкус: густой кленовый мёд, какао, вишня мараскино, жареный апельсин, лесной орех, пряный мокко."
     ],
     "origin": "Спейсайд / бочки шери, бурбона и порто"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-benriach-12.webp"
   },
   {
    "id": "w-aberlour-12",
@@ -11666,7 +11673,8 @@
      "Аромат и вкус: мёд, груша, ванильное тоффи, цитрус, яркий апельсин, красное яблоко, лакрица, корица, миндаль, мягко."
     ],
     "origin": "Спейсайд / бочка из-под шери"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-aberlour-12.webp"
   },
   {
    "id": "w-aberlour-abunadh",
@@ -11735,7 +11743,8 @@
      "Аромат и вкус: апельсин в компоте, сливочное масло, карамель, пряность, сухофрукты, шери, мармелад, пряник, перец, изюм, какао-порошок, долгий финиш."
     ],
     "origin": "Спейсайд / бочка шери Oloroso"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-aberlour-abunadh.webp"
   },
   {
    "id": "w-benromach-10",
@@ -11803,7 +11812,8 @@
      "Аромат и вкус: сладкий, сливочное масло, зелёное яблоко, тоффи, дым, пряность, кардамон, финиш из фруктов и пряностей."
     ],
     "origin": "Спейсайд / бочки бурбона и шери первого наполнения / торф и шери"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-benromach-10.webp"
   },
   {
    "id": "w-benromach-2014-cs",
@@ -11872,7 +11882,8 @@
      "Аромат и вкус: насыщенный шери, корица, апельсин, компот из фруктов, долгий финиш, сладость, дым."
     ],
     "origin": "Спейсайд / торф и шери"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-benromach-2014-cs.webp"
   },
   {
    "id": "w-dalmore-12",
@@ -11940,7 +11951,8 @@
      "Аромат и вкус: пряность, тропические фрукты, шоколад, ваниль, шери, жареный кофе, дым."
     ],
     "origin": "Хайленд / 9 лет бурбон, 3 года шери"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-dalmore-12.webp"
   },
   {
    "id": "w-dalmore-15",
@@ -12008,7 +12020,8 @@
      "Аромат и вкус: зимняя пряность, апельсиновая цедра, шоколад, шери, кюрасао, бадьян, дымный эспрессо."
     ],
     "origin": "Хайленд / бочки шери Matusalem, Apostoles и Amoroso"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-dalmore-15.webp"
   },
   {
    "id": "w-glenmorangie-12-original",
@@ -12076,7 +12089,8 @@
      "Аромат и вкус: цитрус, апельсин, спелый персик, ваниль, цветы, мёд, фрукты, миндаль, кленовый сироп, долгий финиш."
     ],
     "origin": "Хайленд / бочка из-под бурбона"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-glenmorangie-12-original.webp"
   },
   {
    "id": "w-glenmorangie-15-lasanta",
@@ -12151,7 +12165,8 @@
     ],
     "origin": "Хайленд / бочка бурбона, бочка шери Oloroso",
     "blurb": "Хайленд / бочка из-под бурбона, бочка шери Oloroso"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-glenmorangie-15-lasanta.webp"
   },
   {
    "id": "w-glenmorangie-14-quinta-ruban",
@@ -12219,7 +12234,8 @@
      "Аромат и вкус: фрукты, жареный миндаль, изюм, ягоды в компоте."
     ],
     "origin": "Хайленд / финиш в бочке рубинового порто"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-glenmorangie-14-quinta-ruban.webp"
   },
   {
    "id": "w-glenmorangie-16-nectar",
@@ -12287,7 +12303,8 @@
      "Аромат и вкус: бриошь, жареный абрикос, ванильный пудинг, миндаль, травы, изюм, жареный каштан, мускатный орех, свежий хлеб, медовые соты, лимонная корка, дуб."
     ],
     "origin": "Хайленд / бочки Сотерн, Ривесальт, Мускат и Токай"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-glenmorangie-16-nectar.webp"
   },
   {
    "id": "w-glendronach-12",
@@ -12355,7 +12372,8 @@
      "Аромат и вкус: изюм, корица, карамельный сахар, фрукты, маслянисто, дымный тоффи."
     ],
     "origin": "Хайленд / бочки Oloroso и Pedro Ximénez"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-glendronach-12.webp"
   },
   {
    "id": "w-royal-brackla-12",
@@ -12423,7 +12441,8 @@
      "Аромат и вкус: вишня, изюм, тёмный шоколад, персик, карамель, корица."
     ],
     "origin": "Хайленд / финиш в бочке шери Oloroso"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-royal-brackla-12.webp"
   },
   {
    "id": "w-glenfarclas-105",
@@ -12492,7 +12511,8 @@
      "Аромат и вкус: дуб, яблоко, тоффи, фрукты, шери, пряность."
     ],
     "origin": "Хайленд / бочка из-под шери"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-glenfarclas-105.webp"
   },
   {
    "id": "w-glenfarclas-12",
@@ -12560,7 +12580,8 @@
      "Аромат и вкус: корица, слива, инжир, апельсин, ваниль, изюм, яблоко, мёд, вишня, шоколад, карамель, пряность."
     ],
     "origin": "Хайленд / 100 % бочка шери Oloroso"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-glenfarclas-12.webp"
   },
   {
    "id": "w-glenfarclas-heritage",
@@ -12628,7 +12649,8 @@
      "Аромат и вкус: орехи, цветы, шери, апельсин, пряность, ваниль, персик, яблоко, сладкий, чисто."
     ],
     "origin": "Хайленд / бочки бурбона и шери"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-glenfarclas-heritage.webp"
   },
   {
    "id": "w-glenfarclas-12-cs-b5",
@@ -12697,7 +12719,8 @@
      "Аромат и вкус: спелые фрукты, шоколад, изюм, мандарин, кофе, шери-дуб, корица, яблоко, перец."
     ],
     "origin": "Хайленд / эксклюзив для Японии — всего 3 600 бутылок"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-glenfarclas-12-cs-b5.webp"
   },
   {
    "id": "w-aberfeldy-16",
@@ -12765,7 +12788,8 @@
      "Аромат и вкус: шери, пряность, гвоздика, апельсин, цитрус, мёд, изюм, тёмный шоколад, дуб, ваниль, тропические фрукты."
     ],
     "origin": "Хайленд / бочка бурбона, бочка шери Oloroso"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-aberfeldy-16.webp"
   },
   {
    "id": "w-highland-park-12",
@@ -12834,7 +12858,8 @@
      "Аромат и вкус: дымный, мёд, фрукты, солод, долгий финиш, хорошо сбалансированно."
     ],
     "origin": "Оркнейские острова / торф и шери"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-highland-park-12.webp"
   },
   {
    "id": "w-oban-14",
@@ -12902,7 +12927,8 @@
      "Аромат и вкус: мармелад, груша, орехи, инжир, мёд, соль, дым, сложный."
     ],
     "origin": "Хайленд / бочка из-под бурбона"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-oban-14.webp"
   },
   {
    "id": "w-arran-sherry-cask",
@@ -12971,7 +12997,8 @@
      "Аромат и вкус: тоффи, шоколад, изюм, мандарин, вишня, инжир, тёмный шоколад, лесной орех. (натуральный цвет, без холодной фильтрации.)"
     ],
     "origin": "остров Арран, Лохранза"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-arran-sherry-cask.webp"
   },
   {
    "id": "w-arran-port-cask",
@@ -13039,7 +13066,8 @@
      "Аромат и вкус: корица, печёное яблоко, карамель, сухофрукты, ваниль, мёд, цитрус, орехи, шоколад, вишня, пряность, апельсин, лёгкая горчинка."
     ],
     "origin": "остров Арран, Лохранза"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-arran-port-cask.webp"
   },
   {
    "id": "w-kilchoman-sanaig",
@@ -13116,7 +13144,8 @@
     ],
     "origin": "Айла / торф и шери",
     "blurb": "★ Мой №1"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-kilchoman-sanaig.webp"
   },
   {
    "id": "w-ardbeg-10",
@@ -13185,7 +13214,8 @@
      "Аромат и вкус: ваниль, цитрус, лимон, лайм, дым, карамель с морской солью, сбалансированно. (без холодной фильтрации.)"
     ],
     "origin": "Айла / бочка из-под бурбона / торфяной"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-ardbeg-10.webp"
   },
   {
    "id": "w-ardbeg-corryvreckan",
@@ -13254,7 +13284,8 @@
      "Аромат и вкус: плотный торф, тёмный шоколад, жареное мясо, пряность, ваниль, морская соль, маслянистый, перец, чили, карамель, обожжённый дуб."
     ],
     "origin": "Айла / бочка из-под бурбона / торфяной"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-ardbeg-corryvreckan.webp"
   },
   {
    "id": "w-laphroaig-quarter-cask",
@@ -13323,7 +13354,8 @@
      "Аромат и вкус: маслянистый, маслянисто, тоффи, орехи, ром, сладкий, зерно, сироп колы, средний финиш, фрукты, заварной крем, сигарный дым."
     ],
     "origin": "Айла / торфяной / последние 7 месяцев в бочках quarter cask"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-laphroaig-quarter-cask.webp"
   },
   {
    "id": "w-lagavulin-16",
@@ -13392,7 +13424,8 @@
      "Аромат и вкус: дым, чёрный чай, шери, ваниль, бекон, водоросли, сладость сухофруктов, пряность."
     ],
     "origin": "Айла / торфяной"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-lagavulin-16.webp"
   },
   {
    "id": "w-octomore-15-1",
@@ -13461,7 +13494,8 @@
      "Аромат и вкус: карамель, цитрус, торф, анис, ваниль, заварной крем, тропические фрукты, манго, банан, абрикосовый джем, тоффи, солод, обожжённый дуб, дым, морской воздух."
     ],
     "origin": "Айла / Bruichladdich — самый торфяной виски в мире"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-octomore-15-1.webp"
   },
   {
    "id": "w-kavalan-oloroso",
@@ -13528,7 +13562,8 @@
      "Аромат и вкус: киви, манго, дыня, сладость, тропические фрукты, цитрус, мандарин, перец, сложный, мягко, насыщенно, тонко."
     ],
     "origin": "Тайвань"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-kavalan-oloroso.webp"
   },
   {
    "id": "w-morris-muscat",
@@ -13595,7 +13630,8 @@
      "Аромат и вкус: спелая ежевика, сушёный инжир, сладкий парфюм, изюм, плотность тёмного шоколада, дуб и фрукты в финише."
     ],
     "origin": "Австралия / выдержано в бочках муската"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-morris-muscat.webp"
   },
   {
    "id": "w-amrut-cs",
@@ -13662,7 +13698,8 @@
      "Аромат и вкус: печенье, кофе, сахар, сладкий, горький, ячмень, цитрус, сливочное масло, маслянистый, коричневый сахар, какао. (шестирядный ячмень из северной Индии, двурядный из Шотландии.)"
     ],
     "origin": "Индия / без торфа"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-amrut-cs.webp"
   },
   {
    "id": "w-hibiki-blenders-choice",
@@ -13739,7 +13776,8 @@
     ],
     "origin": "Япония / купажированный виски",
     "note": "Мягкие, тонкие фрукты с оттенком сладости винной бочки — верхний купаж Hibiki."
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-hibiki-blenders-choice.webp"
   },
   {
    "id": "w-hakushu-forest",
@@ -13816,7 +13854,8 @@
     ],
     "origin": "Япония / односолодовый виски",
     "note": "Лесной воздух, лёгкий дым и горько-сладкий след, который остаётся."
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-hakushu-forest.webp"
   },
   {
    "id": "w-woodford-reserve",
@@ -13877,7 +13916,8 @@
     "lines": [
      "Аромат и вкус: сливки, мёд, пряность, кожа, какао, лёгкий дым, ирис, поджаренный дуб, рожь, имбирь, миндальное масло, ром."
     ]
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-woodford-reserve.webp"
   },
   {
    "id": "w-russells-reserve",
@@ -13947,7 +13987,8 @@
      "Аромат и вкус: тоффи, ваниль, дуб, пряность, лакрица, солодовый, коричневый сахар, корица, орехи."
     ],
     "blurb": "Мой любимый бурбон :)"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-russells-reserve.webp"
   },
   {
    "id": "w-wild-turkey-8",
@@ -14008,7 +14049,8 @@
     "lines": [
      "Аромат и вкус: коричневый сахар, ваниль, пряность, дуб."
     ]
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-wild-turkey-8.webp"
   },
   {
    "id": "w-wild-turkey-rare-breed",
@@ -14078,7 +14120,8 @@
      "Аромат и вкус: гвоздика, дуб, масло / карамель, шоколад, травы, коричневый сахар, белый перец в финише."
     ],
     "origin": "barrel proof / купаж 6, 8 и 12 лет"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-wild-turkey-rare-breed.webp"
   },
   {
    "id": "w-jack-daniels-old7",
@@ -14148,7 +14191,8 @@
      "Аромат и вкус: банановый милкшейк, ваниль, орехи, карамель, поджаренный дуб."
     ],
     "origin": "виски из Теннесси, фильтрация через кленовый уголь"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-jack-daniels-old7.webp"
   },
   {
    "id": "w-jack-daniels-single-barrel",
@@ -14218,7 +14262,8 @@
      "Аромат и вкус: дубовая пряность, мёд, дым, грецкий орех, сухофрукты, корица, перец, карамель."
     ],
     "origin": "неразбавленный, прямо из бочки"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-jack-daniels-single-barrel.webp"
   },
   {
    "id": "w-four-roses-single-barrel",
@@ -14288,7 +14333,8 @@
      "Аромат и вкус: кленовый сироп, груша, какао, пряность, спелая слива, ваниль, вишня — мягко и долго."
     ],
     "origin": "выбрано мастером-дистиллятором"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-four-roses-single-barrel.webp"
   },
   {
    "id": "w-barrell-seagrass",
@@ -14357,7 +14403,8 @@
      "Аромат и вкус: фрукты, дыня, слива, абрикос, бузина, груша, личи, грейпфрут, корица."
     ],
     "note": "Финиш в бочках мартиникского рома, мадеры и абрикосового бренди"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-barrell-seagrass.webp"
   },
   {
    "id": "w-bulleit-rye",
@@ -14426,7 +14473,8 @@
      "Аромат и вкус: изюм, курага, кожа, табак, ваниль, персик, вишня, апельсин, мёд, кленовый сироп, корица, пряность, дым, свежесть."
     ],
     "note": "95 % ржи, 5 % солодового ячменя / 6 лет в американском дубе"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-bulleit-rye.webp"
   },
   {
    "id": "w-whistlepig-10",
@@ -14504,7 +14552,8 @@
     ],
     "note": "95 % или 100 % ржи — один из самых высоко оценённых ржаных виски в истории (96 баллов)",
     "blurb": "Хотите узнать вкус ржи? Берите это!!"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-whistlepig-10.webp"
   },
   {
    "id": "w-russells-rye",
@@ -14564,7 +14613,8 @@
     "lines": [
      "Аромат и вкус: лимон, ваниль, дуб, апельсиновая корка, перец, сигара, табак, груша, пряность."
     ]
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-russells-rye.webp"
   },
   {
    "id": "w-aberlour-abunadh-b77",
@@ -14633,7 +14683,8 @@
      "Аромат и вкус: апельсин в компоте, сливочное масло, карамель, пряность, сухофрукты, шери, фруктовый кекс, мармелад, пряник, перец, изюм, какао-порошок."
     ],
     "origin": "Спейсайд / бочка шери Oloroso"
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-aberlour-abunadh.webp"
   },
   {
    "id": "sp-martell-vsop",
@@ -15523,7 +15574,8 @@
     "lines": [
      "Знаковый купажированный виски Suntory, выдержанный в винных бочках — спелые фрукты, мёд и мягкий дым."
     ]
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-hibiki-blenders-choice.webp"
   },
   {
    "id": "ev-hakushu-bittersweet",
@@ -15587,7 +15639,8 @@
     "lines": [
      "Лимитированный Hakushu: тонкий торф, горько-сладкое какао и тёмный шоколад, к ним цитрус и свежий лесной финал."
     ]
-   }
+   },
+   "watercolor": "assets/img/watercolors/w-hakushu-forest.webp"
   },
   {
    "id": "ev-hakushu-12",

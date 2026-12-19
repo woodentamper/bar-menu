@@ -12,6 +12,7 @@
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="whisky-card.css">
 </head>
 <body>
 
@@ -80,6 +81,24 @@
     <img id="lbimg" alt="">
     <figcaption id="lbcap"></figcaption>
   </figure>
+</div>
+
+<!-- 위스키 수채화 테이스팅 카드 팝업 (포켓몬카드 규격 63 x 88 mm) -->
+<div id="wcard" class="wcard-modal" role="dialog" aria-modal="true" aria-labelledby="wcard-title" hidden>
+  <button id="wcard-close" class="wcard-close" type="button" aria-label="Close">✕</button>
+  <div class="wcard-stage">
+    <div class="wcard-scene" id="wcard-scene">
+      <div class="wcard-3d" id="wcard-3d">
+        <div class="wcard-face wcard-front" id="wcard-front"></div>
+        <div class="wcard-face wcard-back" id="wcard-back"></div>
+      </div>
+    </div>
+    <div class="wcard-controls">
+      <button id="wcard-prev" class="wcard-ctl nav" type="button" aria-label="Previous whisky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="wcard-flip" class="wcard-ctl flip" type="button">See back</button>
+      <button id="wcard-next" class="wcard-ctl nav" type="button" aria-label="Next whisky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
 </div>
 
 <script type="application/ld+json">
