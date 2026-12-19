@@ -290,6 +290,18 @@ html[lang="en"] #wcard .wc-sub,html[lang="de"] #wcard .wc-sub,html[lang="es"] #w
   font-family: "Card Serif", serif; font-weight: 600; font-size: calc(1.92 * var(--u));
   color: #ece2ce;
 }
+/* 15ml / 30ml 병행 위스키: 두 용량 가격을 미니 바에 나란히 (넘치면 fitCard 가 글자 크기를 줄인다) */
+#wcard .minibar .price.dual { display: flex; align-items: baseline; gap: calc(.5 * var(--u)); font-size: calc(2.3 * var(--u)); }
+#wcard .minibar .price.dual .pv { display: inline-flex; align-items: baseline; gap: calc(.42 * var(--u)); white-space: nowrap; font-size: 1em; }
+#wcard .minibar .price.dual .vol {
+  font-family: "Card Serif", serif; font-style: normal; font-weight: 600;
+  font-size: .74em; color: #ece2ce; letter-spacing: .005em;
+}
+#wcard .minibar .price.dual b { font-size: 1em; }
+#wcard .minibar .price.dual .slash {
+  font-family: "Card Serif", serif; font-weight: 600; font-size: .8em; color: #ece2ce;
+  padding: 0 calc(.1 * var(--u));
+}
 #wcard .minibar .origin {
   font-family: "Card Serif", serif; font-weight: 600; font-size: calc(1.76 * var(--u));
   color: #f1e7d4; letter-spacing: .005em; white-space: nowrap; line-height: 1;

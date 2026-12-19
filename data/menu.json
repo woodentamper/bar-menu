@@ -773,46 +773,46 @@
    "tab": "whisky",
    "title": "Single Malt Whisky (Scotch)",
    "subtitle": "Made only from malted barley at a single distillery",
-   "note": "15 ml is a single dram. A 30 ml price is shown where you can order a double.",
+   "note": "Whisky is served as a 30 ml pour. Where two prices are shown (15 ml / 30 ml), you can order either.",
    "ko": {
     "title": "싱글 몰트 위스키 (스카치)",
     "subtitle": "싱글 증류소에서 몰트보리만을 사용해 만든 위스키",
-    "note": "15ml는 한 드램입니다. 30ml 가격이 표시된 위스키는 더블로 주문하실 수 있습니다."
+    "note": "위스키는 30ml로 드립니다. 15ml와 30ml 가격이 함께 표시된 위스키는 두 가지 중에서 고르실 수 있습니다."
    },
    "de": {
     "title": "Single Malt Whisky (Schottland)",
     "subtitle": "Nur aus gemalzter Gerste einer einzigen Brennerei",
-    "note": "15 ml sind ein Dram. Wo ein 30-ml-Preis steht, können Sie einen Doppelten bestellen."
+    "note": "Whisky wird als 30-ml-Portion serviert. Wo zwei Preise stehen (15 ml / 30 ml), können Sie beides bestellen."
    },
    "ja": {
     "title": "シングルモルトウイスキー（スコッチ）",
     "subtitle": "ひとつの蒸溜所でモルト麦芽だけから造ったウイスキー",
-    "note": "15mlが1ドラムです。30mlの価格が表示されているものは、ダブルでご注文いただけます。"
+    "note": "ウイスキーは30mlでお出しします。15mlと30mlの価格が両方表示されているものは、どちらでもご注文いただけます。"
    },
    "zh-CN": {
     "title": "单一麦芽威士忌（苏格兰）",
     "subtitle": "只用同一家蒸馏厂的麦芽酿造",
-    "note": "15ml 为一杯（dram）。标有 30ml 价格的可以点双份。"
+    "note": "威士忌按 30ml 一杯提供。同时标有 15ml 和 30ml 价格的，可以任选其一。"
    },
    "zh-TW": {
     "title": "單一麥芽威士忌（蘇格蘭）",
     "subtitle": "只使用同一家蒸餾廠的麥芽釀造",
-    "note": "15ml 為一杯（dram）。標有 30ml 價格的可以點雙份。"
+    "note": "威士忌以 30ml 一杯提供。同時標有 15ml 與 30ml 價格的，可任選其一。"
    },
    "mn": {
     "title": "Сингл молт виски (Шотланд)",
     "subtitle": "Нэг л үйлдвэрт ганцхан молт арвайгаар хийсэн",
-    "note": "15 мл бол нэг хундага (драм). 30 мл-ийн үнэ бичсэн бол давхар захиалж болно."
+    "note": "Виски 30 мл-ээр өгнө. 15 мл болон 30 мл-ийн үнэ хоёулаа бичсэн бол аль нэгийг сонгож болно."
    },
    "es": {
     "title": "Single malt (Escocia)",
     "subtitle": "Solo de malta de cebada, en una única destilería",
-    "note": "15 ml es un dram. Donde aparece el precio de 30 ml puedes pedir doble."
+    "note": "Los whiskies se sirven en porción de 30 ml. Donde aparecen dos precios (15 ml / 30 ml) puedes elegir cualquiera."
    },
    "ru": {
     "title": "Односолодовый виски (Шотландия)",
     "subtitle": "Только из солодового ячменя одной винокурни",
-    "note": "15 мл — один драм. Где указана цена за 30 мл, можно заказать двойную порцию."
+    "note": "Виски подаём порцией 30 мл. Там, где указаны две цены (15 мл / 30 мл), можно выбрать любую."
    }
   },
   {
@@ -2181,7 +2181,7 @@
    "lines": [
     "◆ = about the strength of one shot of soju.",
     "★ Starred items are our recommendations.",
-    "Prices are in Korean won (₩). Whiskies are priced per 15 ml; a 30 ml price is shown where you can order a double.",
+    "Prices are in Korean won (₩). Whisky is priced per 30 ml; where a 15 ml price is shown, you can order that too.",
     "Highballs: choose soda (dry), tonic (bright) or ginger ale (cocktail-like).",
     "Tasting sets are served neat only. On the rocks is available for single drams only."
    ],
@@ -2190,7 +2190,7 @@
     "lines": [
      "◆ = 소주 1잔과 같은 강도입니다.",
      "★ 표시는 추천 메뉴입니다.",
-     "가격은 원(₩)입니다. 위스키는 15ml 기준이며, 30ml 가격이 표시된 경우 더블로 주문하실 수 있습니다.",
+     "가격은 원(₩)입니다. 위스키는 30ml 기준이며, 15ml 가격이 표시된 경우 15ml로도 주문하실 수 있습니다.",
      "하이볼은 탄산수(드라이), 토닉(밝은 맛), 진저에일(칵테일 같은 맛) 중에서 선택하실 수 있습니다.",
      "테이스팅 세트는 니트로만 제공되며, 온더락은 싱글 드램 주문 시 가능합니다."
     ]
@@ -2200,7 +2200,7 @@
     "lines": [
      "◆ = etwa die Stärke eines Shots Soju.",
      "★ markierte Einträge sind unsere Empfehlungen.",
-     "Preise in koreanischen Won (₩). Whiskys gelten pro 15 ml; wo ein 30-ml-Preis steht, können Sie einen Doppelten bestellen.",
+     "Preise in koreanischen Won (₩). Whiskys gelten pro 30 ml; wo ein 15-ml-Preis steht, können Sie auch den bestellen.",
      "Highballs: wählen Sie Soda (trocken), Tonic (hell) oder Ginger Ale (cocktaillig).",
      "Tasting-Sets gibt es nur pur. On the rocks ist nur bei einzelnen Drams möglich."
     ]
@@ -2210,7 +2210,7 @@
     "lines": [
      "◆ = 焼酎1杯くらいの強さです。",
      "★ の付いたメニューはおすすめです。",
-     "価格は韓国ウォン（₩）です。ウイスキーは15ml基準で、30mlの価格が表示されている場合はダブルでご注文いただけます。",
+     "価格は韓国ウォン（₩）です。ウイスキーは30ml基準で、15mlの価格が表示されている場合は15mlでもご注文いただけます。",
      "ハイボールはソーダ（ドライ）、トニック（明るい味）、ジンジャーエール（カクテル風）からお選びいただけます。",
      "テイスティングセットはストレートのみのご提供です。オン・ザ・ロックスは1杯注文のときにお選びいただけます。"
     ]
@@ -2220,7 +2220,7 @@
     "lines": [
      "◆ = 约等于一杯烧酒的强度。",
      "★ 标记的是我们的推荐。",
-     "价格单位为韩元（₩）。威士忌按 15ml 计价；标有 30ml 价格的可以点双份。",
+     "价格单位为韩元（₩）。威士忌按 30ml 计价；标有 15ml 价格的可点 15ml。",
      "嗨棒可选苏打水（干爽）、汤力水（明亮）或姜汁汽水（像鸡尾酒）。",
      "品鉴套装只提供纯饮，加冰仅限单杯点单。"
     ]
@@ -2230,7 +2230,7 @@
     "lines": [
      "◆ = 約等於一杯燒酒的強度。",
      "★ 標記的是我們的推薦。",
-     "價格單位為韓元（₩）。威士忌以 15ml 計價；標有 30ml 價格的可以點雙份。",
+     "價格單位為韓元（₩）。威士忌以 30ml 計價；標有 15ml 價格的可點 15ml。",
      "嗨棒可選蘇打水（乾爽）、通寧水（明亮）或薑汁汽水（像雞尾酒）。",
      "品飲組合只提供純飲，加冰僅限單杯點單。"
     ]
@@ -2240,7 +2240,7 @@
     "lines": [
      "◆ = нэг хундага сожутай ойролцоо хүчтэй.",
      "★ тэмдэгтэй зүйл бол бидний зөвлөмж.",
-     "Үнэ солонгос воноор (₩). Виски 15 мл-ээр; 30 мл-ийн үнэ бичсэн бол давхар захиалж болно.",
+     "Үнэ солонгос воноор (₩). Виски 30 мл-ээр; 15 мл-ийн үнэ бичсэн бол 15 мл-ээр ч захиалж болно.",
      "Хайболыг сод (хуурай), тоник (тод) эсвэл цагаан гаатай алимны шүүс (коктейльтай төстэй) -аас сонгоно.",
      "Амталгын сет зөвхөн цэвэр байдлаар; мөс нэмэх нь ганц хундага захиалах үед л боломжтой."
     ]
@@ -2250,7 +2250,7 @@
     "lines": [
      "◆ = más o menos la fuerza de un chupito de soju.",
      "Los platos con ★ son nuestras recomendaciones.",
-     "Precios en wones coreanos (₩). Los whiskies van por 15 ml; donde aparece el precio de 30 ml puedes pedir doble.",
+     "Precios en wones coreanos (₩). Los whiskies van por 30 ml; donde aparece el precio de 15 ml, también puedes pedirlo.",
      "Highballs: elige soda (seco), tónica (luminoso) o ginger ale (con aire de cóctel).",
      "Los sets de cata se sirven solo puros; con hielo, solo en drams sueltos."
     ]
@@ -2260,7 +2260,7 @@
     "lines": [
      "◆ = примерно крепость одной стопки соджу.",
      "Позиции со ★ — наши рекомендации.",
-     "Цены в вонах (₩). Виски — за 15 мл; где указана цена за 30 мл, можно заказать двойную порцию.",
+     "Цены в вонах (₩). Виски — за 30 мл; где указана цена за 15 мл, можно взять и 15 мл.",
      "Хайболы: содовая (сухой), тоник (яркий) или джинджер-эль (как коктейль).",
      "Сеты подаём только в чистом виде; со льдом — только отдельные дримы."
     ]
@@ -10576,7 +10576,7 @@
     "nutty",
     "luxury"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "로얄살루트 21",
     "lines": [
@@ -10646,7 +10646,7 @@
     "smoky",
     "spice"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "올드 파 12",
     "lines": [
@@ -10718,7 +10718,7 @@
     "luxury",
     "smoke"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "조니워커 블루라벨",
     "lines": [
@@ -10787,7 +10787,7 @@
     "pepper",
     "toffee"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "조니워커 블랙라벨 12",
     "lines": [
@@ -10855,7 +10855,7 @@
     "grassy",
     "espresso"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "조니워커 그린라벨 15",
     "lines": [
@@ -10917,7 +10917,7 @@
     "honey",
     "smooth"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "몽키숄더",
     "lines": [
@@ -10987,7 +10987,7 @@
     "sherry",
     "cask strength"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "맥네어스 럼릭 10 피티드 CS",
     "lines": [
@@ -11057,7 +11057,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "글렌피딕 15",
     "lines": [
@@ -11133,7 +11133,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "글렌피딕 18",
     "lines": [
@@ -11203,7 +11203,7 @@
     "scotch",
     "macallan"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "맥켈란 12 더블 캐스크",
     "lines": [
@@ -11279,7 +11279,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "발베니 12 더블 우드",
     "lines": [
@@ -11348,7 +11348,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "글렌알라키 12",
     "lines": [
@@ -11417,7 +11417,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "글렌알라키 15",
     "lines": [
@@ -11486,7 +11486,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "글렌그란트 15 배치 스트렝스 1st 에디션",
     "lines": [
@@ -11555,7 +11555,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "벤리악 12",
     "lines": [
@@ -11624,7 +11624,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "아벨라워 12",
     "lines": [
@@ -11694,7 +11694,7 @@
     "scotch",
     "cask strength"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "아벨라워 CS 아부나흐",
     "lines": [
@@ -11763,7 +11763,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "벤로막 10",
     "lines": [
@@ -11833,7 +11833,7 @@
     "scotch",
     "cask strength"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "벤로막 빈티지 2014 Cask Strength 배치03",
     "lines": [
@@ -11902,7 +11902,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "달모어 12",
     "lines": [
@@ -11971,7 +11971,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "달모어 15",
     "lines": [
@@ -12040,7 +12040,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "글렌모렌지 12 디 오리지널",
     "lines": [
@@ -12109,7 +12109,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "글렌모렌지 15 더 라산타",
     "lines": [
@@ -12185,7 +12185,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "글렌모렌지 14 퀸타루반",
     "lines": [
@@ -12254,7 +12254,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "글렌모렌지 16 넥타",
     "lines": [
@@ -12323,7 +12323,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "글렌드로낙 12",
     "lines": [
@@ -12392,7 +12392,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "로얄 브라클라 12",
     "lines": [
@@ -12462,7 +12462,7 @@
     "scotch",
     "cask strength"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "글렌파클라스 105 CS 캐스크 스트랭스",
     "lines": [
@@ -12531,7 +12531,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "글렌파클라스 12",
     "lines": [
@@ -12600,7 +12600,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "글렌파클라스 헤리티지",
     "lines": [
@@ -12739,7 +12739,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "애버펠디 16",
     "lines": [
@@ -12809,7 +12809,7 @@
     "scotch",
     "peat"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "하이랜드파크 12",
     "lines": [
@@ -12878,7 +12878,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "오반 14",
     "lines": [
@@ -12948,7 +12948,7 @@
     "scotch",
     "cask strength"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "아란 셰리캐스크 CS",
     "lines": [
@@ -13017,7 +13017,7 @@
     "single malt",
     "scotch"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "아란 포트 캐스크 피니쉬",
     "lines": [
@@ -13087,7 +13087,7 @@
     "scotch",
     "peat"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "킬호만 사닉",
     "lines": [
@@ -13165,7 +13165,7 @@
     "scotch",
     "peat"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "아드벡 10",
     "lines": [
@@ -13235,7 +13235,7 @@
     "scotch",
     "peat"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "아드벡 코리브레칸",
     "lines": [
@@ -13305,7 +13305,7 @@
     "scotch",
     "peat"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "라프로익 쿼터캐스크",
     "lines": [
@@ -13375,7 +13375,7 @@
     "scotch",
     "peat"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "라가불린 16",
     "lines": [
@@ -13581,7 +13581,7 @@
     "single malt",
     "australia"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "모리스 머스캣 배럴",
     "lines": [
@@ -13649,7 +13649,7 @@
     "single malt",
     "india"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "암룻 인디안 CS 캐스크스트랭스",
     "lines": [
@@ -13875,7 +13875,7 @@
     "oak"
    ],
    "rec": false,
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "우드포드 리저브",
     "lines": [
@@ -13938,7 +13938,7 @@
    ],
    "rec": false,
    "blurb": "My favourite bourbon :)",
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "러셀 리저브 싱글배럴",
     "lines": [
@@ -14008,7 +14008,7 @@
     "oak"
    ],
    "rec": false,
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "와일드터키 8",
     "lines": [
@@ -14071,7 +14071,7 @@
    ],
    "rec": false,
    "origin": "barrel proof / a blend of 6, 8 and 12 year old",
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "와일드터키 레어 브리드",
     "lines": [
@@ -14142,7 +14142,7 @@
    ],
    "rec": false,
    "origin": "Tennessee whiskey, maple-charcoal filtered",
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "잭 다니엘 올드넘버세븐 Old No.7",
     "lines": [
@@ -14213,7 +14213,7 @@
    ],
    "rec": false,
    "origin": "undiluted from the barrel",
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "잭 다니엘 싱글배럴 배럴스트렝스",
     "lines": [
@@ -14284,7 +14284,7 @@
    ],
    "rec": false,
    "origin": "chosen by the master distiller",
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "포 로지스 싱글배럴",
     "lines": [
@@ -14424,7 +14424,7 @@
     "pepper"
    ],
    "note": "95% rye, 5% malted barley / 6 years in American oak",
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "불렛라이",
     "lines": [
@@ -14495,7 +14495,7 @@
    ],
    "note": "95% or 100% rye — one of the highest-rated rye whiskies ever (96 points)",
    "blurb": "Want to know what rye tastes like? Pick this!!",
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "휘슬피그 10",
     "lines": [
@@ -14572,7 +14572,7 @@
     "spicy",
     "pepper"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "러셀 리저브 싱글배럴 라이",
     "lines": [
@@ -14634,7 +14634,7 @@
     "cask strength",
     "limited"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "아벨라워 CS 아부나흐 배치 77번",
     "lines": [
@@ -14700,7 +14700,7 @@
     "brandy",
     "fruit"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "마르텔 V.S.O.P",
     "lines": [
@@ -14760,7 +14760,7 @@
     "luxury",
     "chocolate"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "헤네시 X.O",
     "lines": [
@@ -14825,7 +14825,7 @@
     "brandy",
     "honey"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "헤네시 V.S.O.P",
     "lines": [
@@ -14885,7 +14885,7 @@
     "chocolate",
     "vanilla"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "(럼) 솔레라 5 골드 오브 모리셔스 다크 럼",
     "lines": [
@@ -14958,7 +14958,7 @@
     "white rum",
     "light"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "바카디 카르타 블랑카",
     "lines": [
@@ -15015,7 +15015,7 @@
     "molasses",
     "spice"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "(럼) 고슬링 블랙 실 럼",
     "lines": [
@@ -15071,7 +15071,7 @@
     "agave",
     "silver"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "호세 쿠엘보 실버",
     "lines": [
@@ -15126,7 +15126,7 @@
     "vodka",
     "clean"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "스미노프 레드",
     "lines": [
@@ -15183,7 +15183,7 @@
     "rice",
     "traditional"
    ],
-   "price_label": "15 ml",
+   "price_label": "30 ml",
    "ko": {
     "name": "화요",
     "lines": [

@@ -554,9 +554,16 @@
 
     const priceNum = Number(it.price).toLocaleString("en-US");
     const price = l === "ko" ? priceNum + "원" : "₩" + priceNum;
+    const wonStr = (n) => {
+      const s = Number(n).toLocaleString("en-US");
+      return l === "ko" ? s + "원" : "₩" + s;
+    };
+    const price30 = it.price_30 != null ? wonStr(it.price_30) : "";
     return {
       nameMain, nameSub, badge: cardBadge(it), cat: cardProfile(it, origin),
       abvNum, abvUnit, abvLong, ribbon, price, vol: it.price_label || "",
+      dual: !!price30, price30,
+      vol15Txt: l === "ko" ? "15ml" : "15 ml", vol30Txt: l === "ko" ? "30ml" : "30 ml",
       style, notes: fl.notes, specs: fl.specs, desc,
       idx: pad2((pos || 0) + 1), total: pad2(total || 0),
     };
@@ -579,7 +586,9 @@
       <div class="wc-sub-wrap"><div class="wc-sub">${esc(m.nameSub)}</div></div>
       <div class="abv${m.abvLong ? " long" : ""}"><div class="abv-in"><span class="abv-txt"><span class="abv-num">${esc(m.abvNum)}</span><span class="abv-unit">${esc(m.abvUnit)}</span></span></div></div>
       <div class="art"><img src="${esc(it.watercolor)}" alt="${esc(m.nameMain)}" decoding="async">${m.ribbon}</div>
-      <div class="minibar"><div class="price"><b>${esc(m.price)}</b> <span>/ ${esc(m.vol)}</span></div><div class="origin">${esc(m.style)}</div></div>
+      <div class="minibar"><div class="price${m.dual ? " dual" : ""}">${m.dual
+        ? `<span class="pv"><i class="vol">${esc(m.vol15Txt)}</i> <b>${esc(m.price)}</b></span><span class="slash" aria-hidden="true">/</span><span class="pv"><i class="vol">${esc(m.vol30Txt)}</i> <b>${esc(m.price30)}</b></span>`
+        : `<b>${esc(m.price)}</b> <span>/ ${esc(m.vol)}</span>`}</div><div class="origin">${esc(m.style)}</div></div>
       <section class="notes"><div class="notes-in">
         <div class="notes-head"><span class="k">TASTING NOTES</span><span class="rule"></span></div>
         <div class="chips">${chips}</div>
@@ -631,6 +640,26 @@
     shrink(front.querySelector(".wc-name"), 1.85);
     shrink(front.querySelector(".wc-sub"), 1.5);
     shrink(front.querySelector(".topline .cat"), 1.1);
+
+    /* 15ml/30ml 병행 위스키: 미니 바에 두 용량 가격을 나란히, 넘치면 글자 크기 자동 축소 */
+    const dual = front.querySelector(".minibar .price.dual");
+    if (dual) {
+      dual.style.fontSize = "";
+      const bar = dual.closest(".minibar");
+      const org = bar ? bar.querySelector(".origin") : null;
+      const cs = bar ? getComputedStyle(bar) : null;
+      if (bar && cs) {
+        const pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+        const gap = parseFloat(cs.columnGap || cs.gap) || 0;
+        const orgW = org ? org.getBoundingClientRect().width : 0;
+        const avail = bar.clientWidth - pad - gap - orgW;
+        const w = dual.getBoundingClientRect().width;
+        if (avail > 0 && w > avail) {
+          const base = parseFloat(getComputedStyle(dual).fontSize) || 10;
+          dual.style.fontSize = Math.max(base * 0.62, base * avail / w * 0.97) + "px";
+        }
+      }
+    }
 
     const notes = front.querySelector(".notes");
     const notesIn = front.querySelector(".notes-in");
